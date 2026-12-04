@@ -10,7 +10,7 @@ data "archive_file" "app" {
     "data/top_sites.txt", "data/phishing_domains.txt", "data/impersonated.txt", "data/risky_tlds.txt",
     "data/public_suffix_list.dat", "data/updated.txt", "scans.db", ".env", ".gitignore",
     # not used by the servers: editing them must not mean new servers
-    "README.md", ".github", ".github/**", "test", "test/**", ".DS_Store", "**/.DS_Store", ".impeccable", ".impeccable/**",
+    "README.md", ".github", ".github/**", ".DS_Store", "**/.DS_Store", ".impeccable", ".impeccable/**",
   ]
 }
 

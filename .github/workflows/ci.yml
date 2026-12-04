@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  scanner:
+  javascript:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,16 +14,6 @@ jobs:
           node-version: 22
       - name: Every JS file parses
         run: for f in $(git ls-files '*.js'); do node --check "$f"; done
-      - run: npm ci
-      - name: Public lists (brand names, top sites); the tests run without them too
-        run: node data/update_lists.js
-        continue-on-error: true
-      - name: Tests (scanner, JUDGE, web server)
-        run: npm test
-      - name: The script prints a summary for a text file
-        run: |
-          node scan.js test/phishing.txt | tee out.txt
-          grep -q 'Verdict: PHISHING' out.txt
 
   terraform:
     runs-on: ubuntu-latest

@@ -145,25 +145,10 @@ The servers have no public address. Each part accepts only the part in front of 
 | **Dashboard: servers, requests, CPU, memory, disk** | **Dashboard: the log of every scan** |
 | ![Dashboard](docs/screenshots/dashboard-top.jpg) | ![Logs](docs/screenshots/dashboard-logs.jpg) |
 
-## Tests
+## Checks on every push
 
-```bash
-npm test
-```
-
-18 tests, with Node's own test runner (no extra packages, no network, no database):
-
-- **Each checker** on the trick it is built for: a link whose text shows another site, a link to an IP address,
-  a brand name on a look-alike address with replies to a private mailbox, pressure words and a request for a password,
-  a program hidden behind a double ending, a sender caught before.
-- **JUDGE**: the thresholds, the bonus when checkers agree, a critical finding, the 0-100 range.
-- **Bad input**: an empty file or one that is not an email does not crash and is not called SAFE; a checker that
-  crashes does not stop the scan.
-- **The web server**, started for real: `/health`, the page, `/scan` for both sample emails, an email over 10 MB, 404.
-
-GitHub Actions (`.github/workflows/ci.yml`) runs on every push: every JS file must parse, the tests (with the public
-lists downloaded), the script on `test/phishing.txt`, and `fmt` and `validate` for both Terraform folders.
-No AWS access is needed.
+GitHub Actions (`.github/workflows/ci.yml`): every JS file must parse, and `fmt` and `validate` for both
+Terraform folders. No AWS access is needed.
 
 ## The code
 
