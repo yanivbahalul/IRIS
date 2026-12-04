@@ -14,6 +14,7 @@
     "lists": "node data/update_lists.js",
     "scan": "node scan.js",
     "start": "node server.js",
-    "gmail": "node gmail/build.js"
+    "gmail": "node gmail/build.js",
+    "test": "node --test test/"
   }
 }

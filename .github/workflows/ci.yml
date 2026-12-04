@@ -14,14 +14,16 @@ jobs:
           node-version: 22
       - name: Every JS file parses
         run: for f in $(git ls-files '*.js'); do node --check "$f"; done
-      - name: A phishing email is caught
+      - run: npm ci
+      - name: Public lists (brand names, top sites); the tests run without them too
+        run: node data/update_lists.js
+        continue-on-error: true
+      - name: Tests (scanner, JUDGE, web server)
+        run: npm test
+      - name: The script prints a summary for a text file
         run: |
           node scan.js test/phishing.txt | tee out.txt
           grep -q 'Verdict: PHISHING' out.txt
-      - name: A normal email passes
-        run: |
-          node scan.js test/safe.txt | tee out.txt
-          grep -q 'Verdict: SAFE' out.txt
 
   terraform:
     runs-on: ubuntu-latest
