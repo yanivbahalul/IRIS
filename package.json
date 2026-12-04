@@ -15,6 +15,6 @@
     "scan": "node scan.js",
     "start": "node server.js",
     "gmail": "node gmail/build.js",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   }
 }
