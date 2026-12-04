@@ -157,8 +157,28 @@ function dotGif(rgb) {
   return 'data:image/gif;base64,' + base64Of(gif([{ raster: r, delay: 0 }]));
 }
 
+/** A status light: a solid core with a soft glow. blink: the glow pulses, over and over, like a LED that is on. */
+function ledGif(rgb, blink) {
+  const S = 48, C = 24, CORE = 8, GLOW = 9;
+  const frame = (t, halo = true) => { // t: 0 = dim, 1 = full glow
+    const r = new Raster(S, S, [rgb]);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const d = Math.hypot(x + 0.5 - C, y + 0.5 - C);
+      const glow = halo && d > CORE && d < CORE + GLOW ? t * 0.5 * (1 - (d - CORE) / GLOW) ** 2 : 0;
+      const core = (0.6 + 0.4 * t) * Math.min(1, Math.max(0, CORE + 0.5 - d));
+      const cover = Math.max(glow, core);
+      if (cover > 0.04) r.set(y * S + x, 0, cover); // below that it would print as a faint ring
+    }
+    return r;
+  };
+  if (!blink) return 'data:image/gif;base64,' + base64Of(gif([{ raster: frame(0.6, false), delay: 0 }]));
+  const STEPS = 12;
+  const frames = Array.from({ length: STEPS }, (_, i) => ({ raster: frame((1 - Math.cos((2 * Math.PI * i) / STEPS)) / 2), delay: 8 }));
+  return 'data:image/gif;base64,' + base64Of(gif(frames, true));
+}
+
 // --- a small GIF89a writer: LZW-compressed frames; later frames store only the pixels that changed ---
-function gif(frames) {
+function gif(frames, loop = false) {
   const { w, h } = frames[0].raster;
   const palette = frames[0].raster.palette();
   let bits = 1;
@@ -169,6 +189,7 @@ function gif(frames) {
   const u16 = (n) => [n & 255, n >> 8];
   out.push(...u16(w), ...u16(h), 0xf0 | (bits - 1), 0, 0);
   for (let i = 0; i < size; i++) out.push(...(palette[i] || [0, 0, 0]));
+  if (loop) out.push(0x21, 0xff, 11, ...[...'NETSCAPE2.0'].map((c) => c.charCodeAt(0)), 3, 1, 0, 0, 0); // play forever
   let prev = null;
   for (const { raster, delay } of frames) {
     let [x0, y0, x1, y1] = [0, 0, w, h];

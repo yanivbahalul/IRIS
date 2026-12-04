@@ -93,7 +93,7 @@ function awsIsUp() {
 /** One line that says where IRIS runs right now: Connected to AWS, or Offline mode (the scan runs in Gmail). */
 function statusLine(onAws) {
   return CardService.newDecoratedText()
-    .setStartIcon(CardService.newIconImage().setIconUrl(dotGif(onAws ? RGB.SAFE : [122, 134, 154])))
+    .setStartIcon(CardService.newIconImage().setIconUrl(ledGif(onAws ? RGB.SAFE : [122, 134, 154], onAws)))
     .setText(`<b>${onAws ? color('Connected to AWS', COLORS.SAFE) : color('Offline mode', DIM)}</b>`)
     .setBottomLabel(onAws ? 'The IRIS server scans, with live checks and history in RDS' : 'Scanning here in Gmail, without the live checks')
     .setWrapText(true);
