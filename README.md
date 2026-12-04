@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/iris-logo-dark.png">
+    <img src="docs/logo/iris-logo-light.png" width="560" alt="IRIS: an iris flower whose five petals are the five checkers, with an eye in the middle">
+  </picture>
+</p>
+
 <p align="center"><img src="docs/hero.svg" width="100%" alt="IRIS scans an email and stamps it PHISHING"></p>
 
 <p align="center"><b>Give it an email. It answers SAFE, SUSPICIOUS or PHISHING, with every reason.</b><br>
