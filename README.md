@@ -98,6 +98,22 @@ terraform destroy && cd ../database && terraform destroy    # at the end: app fi
 The certificate is self-signed (no domain), so the browser warns once. The Terraform state holds the certificate
 key and the Safe Browsing key; it stays on your machine and Git ignores it.
 
+## Screenshots
+
+| The web page | JUDGE adds the points |
+|---|---|
+| ![Scan result](docs/screenshots/web-result.jpg) | ![JUDGE](docs/screenshots/web-judge.jpg) |
+| **Both servers healthy behind the load balancer** | **CloudWatch alarms** |
+| ![Target health](docs/screenshots/target-health.jpg) | ![Alarms](docs/screenshots/alarms.jpg) |
+| **Dashboard: servers, requests, CPU, memory, disk** | **Dashboard: the log of every scan** |
+| ![Dashboard](docs/screenshots/dashboard-top.jpg) | ![Logs](docs/screenshots/dashboard-logs.jpg) |
+
+## Tests
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push: every JS file must parse, `test/phishing.txt` must
+come out PHISHING and `test/safe.txt` SAFE, and both Terraform folders must pass `fmt` and `validate`.
+No AWS access is needed.
+
 ## The code
 
 ```

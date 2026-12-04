@@ -1,0 +1,14 @@
+From: "PayPal Support" <support@paypa1-security.xyz>
+Reply-To: helpdesk.paypal@gmail.com
+To: you@example.com
+Subject: URGENT: your account will be suspended today
+Content-Type: text/plain; charset=utf-8
+
+Dear customer,
+
+We noticed unusual activity. Your account will be suspended within 24 hours
+unless you verify your password now:
+
+http://paypal.com.account-verify.xyz/login
+
+PayPal Security Team
