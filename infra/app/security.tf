@@ -8,7 +8,7 @@ data "aws_ec2_managed_prefix_list" "cloudfront" {
 
 resource "aws_security_group" "alb" {
   name        = "iris-alb"
-  description = "Load balancer: only CloudFront"
+  description = "Load balancer: HTTPS from the internet" # AWS cannot rename it in place; the rule below is what counts
   vpc_id      = local.vpc_id
 
   ingress {

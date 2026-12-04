@@ -8,7 +8,7 @@
     "https://www.googleapis.com/auth/script.external_request"
   ],
   "urlFetchWhitelist": [
-    "https://*.eu-north-1.elb.amazonaws.com/"
+    "https://*.cloudfront.net/"
   ],
   "addOns": {
     "common": {
