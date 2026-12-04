@@ -18,7 +18,7 @@ npm ci --omit=dev --no-audit --no-fund
 mkdir -p gmail   # update_lists.js also writes the add-on's copy there
 node data/update_lists.js
 curl -fsSL https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -o /opt/iris/rds-ca.pem
-# the start script (infra/app/start.sh) is not in the code zip: it is part of the AWS setup
+# the start script (aws/app/start.sh) is not in the code zip: it is part of the AWS setup
 cat > /opt/iris/start.sh <<'START'
 ${start_sh}
 START

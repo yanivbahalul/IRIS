@@ -60,7 +60,7 @@ checks and keeps the history in RDS. The card shows **Connected to AWS** or **Of
 
 `terraform apply` sets `IRIS_URL` itself. Once: deploy the project as a web app (Deploy → New deployment → Web app,
 execute as me, anyone), add a script property `IRIS_TOKEN` with a long random secret, and put the web app URL and the
-same secret in `infra/app/terraform.tfvars` as `addon_webhook` and `addon_token`. Without them, set `IRIS_URL` by hand
+same secret in `aws/app/terraform.tfvars` as `addon_webhook` and `addon_token`. Without them, set `IRIS_URL` by hand
 to the `url` that `terraform apply` prints.
 
 ## No brand names in the code
@@ -88,37 +88,37 @@ The servers have no public address. Each part accepts only the part in front of 
 
 ### Run it
 
-1. In `infra/database`, create `terraform.tfvars` with your email for the alarms.
+1. In `aws/database`, create `terraform.tfvars` with your email for the alarms.
 
 2. Create the database and the alarm email (ahead of time, the database takes the longest):
 
    ```bash
-   cd infra/database && terraform init && terraform apply
+   cd aws/database && terraform init && terraform apply
    ```
 
 3. Confirm the email AWS sends you, so the alarms reach you. Once is enough: rebuilding the app keeps it.
 
 4. Create the rest. It prints the URL and the dashboard link, and tells the Gmail add-on the new URL
-   (when `infra/app/terraform.tfvars` has `addon_webhook` and `addon_token`, see `infra/app/gmail.tf`):
+   (when `aws/app/terraform.tfvars` has `addon_webhook` and `addon_token`, see `aws/app/gmail.tf`):
 
    ```bash
-   cd infra/app && terraform init && terraform apply
+   cd aws/app && terraform init && terraform apply
    ```
 
 5. At the end, remove everything (app first, then the database):
 
    ```bash
-   cd infra/app && terraform destroy
+   cd aws/app && terraform destroy
    ```
 
    ```bash
-   cd infra/database && terraform destroy
+   cd aws/database && terraform destroy
    ```
 
 6. Check that nothing that costs money is left. It asks AWS for each kind and exits 1 if something is still there:
 
    ```bash
-   sh infra/check-removed.sh
+   sh aws/check-removed.sh
    ```
 
    ```
@@ -175,8 +175,8 @@ src/email.js      read the email (MIME)    src/text.js       undo text tricks
 src/html.js       read HTML like a person  src/checkers/     the five checkers
 node/iris.js      Node: lists + SQLite     gmail/            the add-on
 node/live.js      live checks (AWS)        node/pg-history.js  history in RDS (AWS)
-node/cache.js     ElastiCache or memory    infra/app/start.sh  starts IRIS on a server
-infra/database    VPC + RDS (made first)   infra/app           everything else (AWS)
+node/cache.js     ElastiCache or memory    aws/app/start.sh    starts IRIS on a server
+aws/database      VPC + RDS (made first)   aws/app             everything else (AWS)
 ```
 
 **Add a checker:** a new class in `src/checkers/` that extends `Checker` and writes `check(mail)`,
