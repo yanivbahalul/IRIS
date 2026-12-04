@@ -76,7 +76,7 @@ The servers have no public address. Each part accepts only the part in front of 
 
 ### Run it
 
-1. Create the database (before the demo, it takes the longest):
+1. Create the database (ahead of time, it takes the longest):
 
    ```bash
    cd infra/database && terraform init && terraform apply
@@ -131,7 +131,7 @@ src/html.js       read HTML like a person  src/checkers/     the five checkers
 node/iris.js      Node: lists + SQLite     gmail/            the add-on
 node/live.js      live checks (AWS)        node/pg-history.js  history in RDS (AWS)
 node/cache.js     ElastiCache or memory    deploy/start.sh     starts IRIS on a server
-infra/database    VPC + RDS (before demo)  infra/app           everything else (demo)
+infra/database    VPC + RDS (made first)   infra/app           everything else      
 ```
 
 **Add a checker:** a new class in `src/checkers/` that extends `Checker` and writes `check(mail)`,
