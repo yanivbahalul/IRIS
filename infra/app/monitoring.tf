@@ -68,16 +68,7 @@ resource "aws_cloudwatch_log_metric_filter" "asked" {
 }
 
 # --- alarms, by email ---
-resource "aws_sns_topic" "alarms" {
-  name = "iris-alarms"
-}
-
-resource "aws_sns_topic_subscription" "email" {
-  count     = var.alarm_email == "" ? 0 : 1
-  topic_arn = aws_sns_topic.alarms.arn
-  protocol  = "email"
-  endpoint  = var.alarm_email
-}
+# the alarm topic and its email are made with the database (../database), so they stay confirmed across rebuilds
 
 locals {
   lb = aws_lb.main.arn_suffix
@@ -96,8 +87,8 @@ resource "aws_cloudwatch_metric_alarm" "server_down" {
   comparison_operator = "LessThanThreshold"
   threshold           = 2
   treat_missing_data  = "breaching"
-  alarm_actions       = [aws_sns_topic.alarms.arn]
-  ok_actions          = [aws_sns_topic.alarms.arn]
+  alarm_actions       = [local.base.alarms_topic_arn]
+  ok_actions          = [local.base.alarms_topic_arn]
 }
 
 resource "aws_cloudwatch_metric_alarm" "errors" {
@@ -112,7 +103,7 @@ resource "aws_cloudwatch_metric_alarm" "errors" {
   comparison_operator = "GreaterThanThreshold"
   threshold           = 5
   treat_missing_data  = "notBreaching"
-  alarm_actions       = [aws_sns_topic.alarms.arn]
+  alarm_actions       = [local.base.alarms_topic_arn]
 }
 
 # --- one dashboard with everything ---

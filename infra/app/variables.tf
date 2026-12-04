@@ -4,12 +4,6 @@ variable "region" {
   default     = "eu-north-1"
 }
 
-variable "alarm_email" {
-  description = "Where CloudWatch alarms are sent. AWS emails a confirmation link first."
-  type        = string
-  default     = ""
-}
-
 variable "safe_browsing_key" {
   description = "Google Safe Browsing API key. Goes into Secrets Manager only. Set it in terraform.tfvars (Git ignores that file)."
   type        = string

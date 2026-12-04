@@ -1,5 +1,5 @@
-# Made BEFORE the demo (the assignment allows it: RDS takes the longest to create).
-# The private network and the database in it. Everything else is in ../app and is made during the demo.
+# Made ahead of time (the assignment allows it: RDS takes the longest to create).
+# The private network, the database in it, and the alarm email (alarms.tf). Everything else is in ../app.
 
 variable "region" {
   type    = string

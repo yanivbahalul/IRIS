@@ -77,21 +77,21 @@ The servers have no public address. Each part accepts only the part in front of 
 
 ### Run it
 
-1. Create the database (ahead of time, it takes the longest):
+1. In `infra/database`, create `terraform.tfvars` with your email for the alarms.
+
+2. Create the database and the alarm email (ahead of time, the database takes the longest):
 
    ```bash
    cd infra/database && terraform init && terraform apply
    ```
 
-2. In `infra/app`, create `terraform.tfvars` with your email for the alarms.
+3. Confirm the email AWS sends you, so the alarms reach you. Once is enough: rebuilding the app keeps it.
 
-3. Create the rest. It prints the URL and the dashboard link:
+4. Create the rest. It prints the URL and the dashboard link:
 
    ```bash
    cd infra/app && terraform init && terraform apply
    ```
-
-4. Confirm the email AWS sends you, so the alarms reach you.
 
 5. At the end, remove everything (app first, then the database):
 

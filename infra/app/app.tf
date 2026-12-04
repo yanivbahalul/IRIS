@@ -9,6 +9,8 @@ data "archive_file" "app" {
     ".git", ".git/**", "node_modules", "node_modules/**", "infra", "infra/**", "gmail", "gmail/**", "docs", "docs/**",
     "data/top_sites.txt", "data/phishing_domains.txt", "data/impersonated.txt", "data/risky_tlds.txt",
     "data/public_suffix_list.dat", "data/updated.txt", "scans.db", ".env", ".gitignore",
+    # not used by the servers: editing them must not mean new servers
+    "README.md", ".github", ".github/**", "test", "test/**", ".DS_Store", "**/.DS_Store", ".impeccable", ".impeccable/**",
   ]
 }
 

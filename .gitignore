@@ -7,7 +7,7 @@ gmail/dist/
 *.db
 node_modules/
 .env
-# Terraform: state (has the certificate key and the Safe Browsing key), local settings, the code zip
+# Terraform: state (has the CloudFront secret and the Safe Browsing key), local settings, the code zip
 *.tfstate*
 .terraform/
 terraform.tfvars

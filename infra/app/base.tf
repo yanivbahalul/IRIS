@@ -1,4 +1,4 @@
-# The part made before the demo (../database): the VPC and the RDS database. Read from its Terraform state.
+# The part made ahead of time (../database): the VPC, the RDS database and the alarm topic. Read from its Terraform state.
 data "terraform_remote_state" "database" {
   backend = "local"
   config  = { path = "${path.module}/../database/terraform.tfstate" }

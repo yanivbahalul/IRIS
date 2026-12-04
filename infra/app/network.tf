@@ -1,4 +1,4 @@
-# Made during the demo, inside the VPC from ../database: in each of the 2 data centers a public subnet
+# Made with the app, inside the VPC from ../database: in each of the 2 data centers a public subnet
 # (load balancer, NAT) and a private subnet for a server.
 
 resource "aws_internet_gateway" "main" {
