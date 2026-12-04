@@ -48,9 +48,13 @@ node gmail/build.js        # writes gmail/dist: Code.gs, Lists.gs, appsscript.js
 
 Open any email in Gmail and click the IRIS icon on the right.
 
-**With the AWS server (part 2):** in Project settings → Script properties add `IRIS_URL` = the `url` that
-`terraform apply` prints. The add-on then sends the open email to the server, which adds the live checks and keeps the
-history in RDS; the card says where it was scanned. If the server is off or does not answer, the scan runs in Gmail.
+**With the AWS server (part 2):** the add-on sends the open email to the server at `IRIS_URL`, which adds the live
+checks and keeps the history in RDS. The card shows **Connected to AWS** or **Offline mode** (the scan runs in Gmail).
+
+`terraform apply` sets `IRIS_URL` itself. Once: deploy the project as a web app (Deploy → New deployment → Web app,
+execute as me, anyone), add a script property `IRIS_TOKEN` with a long random secret, and put the web app URL and the
+same secret in `infra/app/terraform.tfvars` as `addon_webhook` and `addon_token`. Without them, set `IRIS_URL` by hand
+to the `url` that `terraform apply` prints.
 
 ## No brand names in the code
 
@@ -87,7 +91,8 @@ The servers have no public address. Each part accepts only the part in front of 
 
 3. Confirm the email AWS sends you, so the alarms reach you. Once is enough: rebuilding the app keeps it.
 
-4. Create the rest. It prints the URL and the dashboard link:
+4. Create the rest. It prints the URL and the dashboard link, and tells the Gmail add-on the new URL
+   (when `infra/app/terraform.tfvars` has `addon_webhook` and `addon_token`, see `infra/app/gmail.tf`):
 
    ```bash
    cd infra/app && terraform init && terraform apply

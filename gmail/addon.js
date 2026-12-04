@@ -77,6 +77,17 @@ function scanOnAws(raw) {
   }
 }
 
+/** terraform apply calls this (the project is also deployed as a web app) to set IRIS_URL to the new address,
+ *  so nobody has to paste it. Only with the secret IRIS_TOKEN, and only a CloudFront address. */
+function doPost(e) {
+  const props = PropertiesService.getScriptProperties();
+  const p = (e && e.parameter) || {};
+  const token = props.getProperty('IRIS_TOKEN');
+  const ok = !!token && p.token === token && /^https:\/\/[a-z0-9]+\.cloudfront\.net$/.test(p.url || '');
+  if (ok) props.setProperty('IRIS_URL', p.url);
+  return ContentService.createTextOutput(ok ? 'IRIS_URL updated' : 'refused');
+}
+
 /** Is the IRIS server on AWS up? A quick GET /health, for the home screen. */
 function awsIsUp() {
   const url = PropertiesService.getScriptProperties().getProperty('IRIS_URL');
@@ -116,7 +127,8 @@ function onGmailMessage(e) {
     const { verdict, score, findings } = buildScanner(History).scanEmail(mail);
     result = { verdict, score, findings, where: 'Gmail' };
   }
-  cache.put('scan:' + id, JSON.stringify(result), 600);
+  // remember only answers from AWS: an offline scan tries AWS again next time (the servers may have just come up)
+  if (result.where === 'AWS') cache.put('scan:' + id, JSON.stringify(result), 600);
   return [resultCard(result)];
 }
 
