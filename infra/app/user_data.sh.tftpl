@@ -18,11 +18,15 @@ npm ci --omit=dev --no-audit --no-fund
 mkdir -p gmail   # update_lists.js also writes the add-on's copy there
 node data/update_lists.js
 curl -fsSL https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -o /opt/iris/rds-ca.pem
-chmod +x deploy/start.sh
+# the start script (infra/app/start.sh) is not in the code zip: it is part of the AWS setup
+cat > /opt/iris/start.sh <<'START'
+${start_sh}
+START
+chmod +x /opt/iris/start.sh
 chown -R iris:iris /opt/iris
 mkdir -p /var/log/iris && chown iris:iris /var/log/iris
 
-# settings that are not secret; the secrets themselves are read by deploy/start.sh at start
+# settings that are not secret; the secrets themselves are read by start.sh at start
 cat > /etc/iris.env <<'ENV'
 PORT=8080
 IRIS_SERVER=${server}
@@ -45,7 +49,7 @@ Wants=network-online.target
 User=iris
 WorkingDirectory=/opt/iris
 EnvironmentFile=/etc/iris.env
-ExecStart=/opt/iris/deploy/start.sh
+ExecStart=/opt/iris/start.sh
 Restart=always
 RestartSec=3
 StandardOutput=append:/var/log/iris/app.log

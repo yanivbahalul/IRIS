@@ -95,6 +95,7 @@ resource "aws_instance" "app" {
     node_version  = var.node_version
     app_zip       = "s3://${aws_s3_bucket.app.id}/${aws_s3_object.app.key}"
     app_md5       = data.archive_file.app.output_md5
+    start_sh      = file("${path.module}/start.sh")
     db_host       = local.base.db_address
     db_name       = local.base.db_name
     db_secret_arn = local.base.db_secret_arn

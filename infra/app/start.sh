@@ -2,7 +2,7 @@
 # Starts IRIS on an AWS server. The secrets are read here with the server's IAM role:
 # they live only in the memory of the running process, never in a file or in Git.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd /opt/iris
 
 secret() { aws secretsmanager get-secret-value --region "$AWS_REGION" --secret-id "$1" --query SecretString --output text; }
 

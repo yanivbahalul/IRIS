@@ -175,8 +175,8 @@ src/email.js      read the email (MIME)    src/text.js       undo text tricks
 src/html.js       read HTML like a person  src/checkers/     the five checkers
 node/iris.js      Node: lists + SQLite     gmail/            the add-on
 node/live.js      live checks (AWS)        node/pg-history.js  history in RDS (AWS)
-node/cache.js     ElastiCache or memory    deploy/start.sh     starts IRIS on a server
-infra/database    VPC + RDS (made first)   infra/app           everything else      
+node/cache.js     ElastiCache or memory    infra/app/start.sh  starts IRIS on a server
+infra/database    VPC + RDS (made first)   infra/app           everything else (AWS)
 ```
 
 **Add a checker:** a new class in `src/checkers/` that extends `Checker` and writes `check(mail)`,
