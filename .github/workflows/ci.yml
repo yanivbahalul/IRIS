@@ -21,15 +21,12 @@ jobs:
 
   terraform:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        dir: [infra/database, infra/app]
-    defaults:
-      run:
-        working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - run: terraform fmt -check -recursive
-      - run: terraform init -backend=false
-      - run: terraform validate
+      - name: Format
+        run: terraform fmt -check -recursive infra
+      - name: Validate infra/database
+        run: terraform -chdir=infra/database init -backend=false && terraform -chdir=infra/database validate
+      - name: Validate infra/app
+        run: terraform -chdir=infra/app init -backend=false && terraform -chdir=infra/app validate

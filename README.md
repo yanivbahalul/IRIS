@@ -61,42 +61,48 @@ the top 20,000 sites plus the 1,000 leading Israeli ones.
 
 ## On AWS (part 2)
 
-Terraform in two folders, in `eu-north-1`:
+Everything is built with Terraform, in `eu-north-1`.
 
-- **`infra/database`, made before the demo** (the assignment allows it, RDS takes the longest): the VPC and
-  **RDS PostgreSQL**, which keeps the scan history (MEMO). AWS creates the password and keeps it in Secrets Manager.
-- **`infra/app`, made during the demo**, everything else:
-  - **Network:** in each of 2 data centers a public subnet (load balancer, NAT gateway) and a private subnet for a
-    server. The servers have no public address; they go out through the NAT gateway, nothing comes in that way.
-  - **Load balancer (ALB):** HTTPS on 443 (HTTP redirects to it). It checks `/health` on each server every 10 seconds
-    and stops sending to a server after 2 missed checks.
-  - **2 EC2 servers**, one per data center, run `server.js`. At boot each one downloads the code from a private S3
-    bucket, installs Node and its two packages, fetches today's public lists and starts IRIS (`deploy/start.sh`).
-  - **Live checks** (server only): how new a link's domain is (RDAP) and, if a key is set, whether Google Safe
-    Browsing lists the link. Without a key that check is skipped. A service that does not answer within 2.5 seconds
-    is skipped too.
-  - **ElastiCache (Redis):** the answers of the live checks, shared by both servers, so a domain or link is asked on
-    the internet once, not once per server and email.
-  - **Secrets Manager** holds the database password (from `infra/database`) and the optional Safe Browsing key. The servers
-    read them with their IAM role when IRIS starts; they are not in the code or in Git.
-  - **Security groups:** internet → ALB (443) → servers (8080) → database (5432) and cache (6379), nothing else.
-    No SSH port: a shell is opened from the console with Session Manager.
-  - **CloudWatch:** every log line from both servers (`/iris/app`), numbers counted from them (scans, phishing,
-    errors, live answers from the cache), a dashboard (healthy servers, requests, 2xx/4xx/5xx, response time, CPU,
-    memory and disk, database, cache), and alarms by email when a server is down or the servers answer with errors.
-    Memory and disk come from the CloudWatch agent on each server (EC2 itself only reports CPU).
+| Part | What it does |
+|---|---|
+| **Load balancer** | The only door from the internet (HTTPS). Sends each scan to a healthy server. |
+| **2 servers (EC2)** | Run IRIS, one in each data center. If one fails, the other keeps working. |
+| **Database (RDS)** | Keeps the history of every scan, so MEMO remembers. |
+| **Shared memory (ElastiCache)** | Remembers answers from the internet, so both servers ask only once. |
+| **Secrets Manager** | Keeps the passwords. Nothing secret is in the code. |
+| **CloudWatch** | Dashboard, logs and email alarms: health, requests, errors, CPU, memory, disk. |
 
-```bash
-cd infra/database && terraform init && terraform apply     # before the demo
-cd ../app
-# fill in infra/app/terraform.tfvars: your email (+ a Safe Browsing key, optional). Git ignores this file
-terraform init && terraform apply                           # during the demo; prints the URL and the dashboard
-# AWS then emails you once: confirm it, or the alarms are not sent
-terraform destroy && cd ../database && terraform destroy    # at the end: app first, then the database
-```
+The servers have no public address. Each part accepts only the part in front of it.
 
-The certificate is self-signed (no domain), so the browser warns once. The Terraform state holds the certificate
-key and the Safe Browsing key; it stays on your machine and Git ignores it.
+### Run it
+
+1. Create the database (before the demo, it takes the longest):
+
+   ```bash
+   cd infra/database && terraform init && terraform apply
+   ```
+
+2. In `infra/app`, create `terraform.tfvars` with your email for the alarms.
+
+3. Create the rest. It prints the URL and the dashboard link:
+
+   ```bash
+   cd infra/app && terraform init && terraform apply
+   ```
+
+4. Confirm the email AWS sends you, so the alarms reach you.
+
+5. At the end, remove everything (app first, then the database):
+
+   ```bash
+   cd infra/app && terraform destroy
+   ```
+
+   ```bash
+   cd infra/database && terraform destroy
+   ```
+
+The browser warns once, because the certificate is self-signed (there is no domain).
 
 ## Screenshots
 
