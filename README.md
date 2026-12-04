@@ -108,11 +108,24 @@ The servers have no public address. Each part accepts only the part in front of 
    cd infra/database && terraform destroy
    ```
 
-6. Check that nothing that costs money is left (prints each kind; exits 1 if something is):
+6. Check that nothing that costs money is left. It asks AWS for each kind and exits 1 if something is still there:
 
    ```bash
    sh infra/check-removed.sh
    ```
+
+   ```
+   EC2 servers      0
+   NAT gateways     0
+   Elastic IPs      0
+   Load balancers   0
+   ElastiCache      0
+   CloudFront       0
+   RDS databases    0
+   Nothing left.
+   ```
+
+   After only the app's destroy, `RDS databases` is 1: the database stays until its own destroy.
 
 
 ## Screenshots
