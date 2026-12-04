@@ -65,7 +65,8 @@ Everything is built with Terraform, in `eu-north-1`.
 
 | Part | What it does |
 |---|---|
-| **Load balancer** | The only door from the internet (HTTPS). Sends each scan to a healthy server. |
+| **CloudFront** | The only door from the internet: HTTPS with a real certificate, no domain needed. |
+| **Load balancer** | Accepts only CloudFront. Sends each scan to a healthy server. |
 | **2 servers (EC2)** | Run IRIS, one in each data center. If one fails, the other keeps working. |
 | **Database (RDS)** | Keeps the history of every scan, so MEMO remembers. |
 | **Shared memory (ElastiCache)** | Remembers answers from the internet, so both servers ask only once. |
@@ -102,7 +103,6 @@ The servers have no public address. Each part accepts only the part in front of 
    cd infra/database && terraform destroy
    ```
 
-The browser warns once, because the certificate is self-signed (there is no domain).
 
 ## Screenshots
 

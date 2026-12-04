@@ -1,6 +1,6 @@
 output "url" {
-  description = "Open this in the browser (self-signed certificate: accept the warning once)"
-  value       = "https://${aws_lb.main.dns_name}"
+  description = "Open this in the browser, and set it as IRIS_URL in the Gmail add-on"
+  value       = "https://${aws_cloudfront_distribution.main.domain_name}"
 }
 
 output "dashboard" {

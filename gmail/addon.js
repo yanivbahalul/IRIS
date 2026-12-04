@@ -67,7 +67,6 @@ function scanOnAws(raw) {
   try {
     const res = UrlFetchApp.fetch(url.replace(/\/+$/, '') + '/scan', {
       method: 'post', contentType: 'text/plain; charset=utf-8', payload: raw, muteHttpExceptions: true,
-      validateHttpsCertificates: false, // shortcut: the load balancer's certificate is self-signed (no domain); a real domain + ACM certificate removes this
     });
     if (res.getResponseCode() !== 200) throw new Error(`answered ${res.getResponseCode()}`);
     const { verdict, score, findings } = JSON.parse(res.getContentText());
@@ -83,7 +82,7 @@ function awsIsUp() {
   const url = PropertiesService.getScriptProperties().getProperty('IRIS_URL');
   if (!url) return false;
   try {
-    const res = UrlFetchApp.fetch(url.replace(/\/+$/, '') + '/health', { muteHttpExceptions: true, validateHttpsCertificates: false });
+    const res = UrlFetchApp.fetch(url.replace(/\/+$/, '') + '/health', { muteHttpExceptions: true });
     return res.getResponseCode() === 200;
   } catch (e) {
     return false;

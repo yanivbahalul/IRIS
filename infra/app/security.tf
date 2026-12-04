@@ -1,24 +1,22 @@
-# Who can talk to whom: internet -> load balancer (443) -> servers (8080) -> database (5432) and cache (6379).
+# Who can talk to whom: internet -> CloudFront (HTTPS) -> load balancer (80, CloudFront only) -> servers (8080)
+# -> database (5432) and cache (6379).
 # Nothing else comes in.
+
+data "aws_ec2_managed_prefix_list" "cloudfront" {
+  name = "com.amazonaws.global.cloudfront.origin-facing"
+}
 
 resource "aws_security_group" "alb" {
   name        = "iris-alb"
-  description = "Load balancer: HTTPS from the internet"
+  description = "Load balancer: only CloudFront"
   vpc_id      = local.vpc_id
 
   ingress {
-    description = "HTTPS"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-  ingress {
-    description = "HTTP, only to redirect to HTTPS"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    description     = "HTTP from CloudFront only (its published address list)"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront.id]
   }
   egress {
     description = "to the servers"
