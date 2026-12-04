@@ -78,6 +78,27 @@ function scanOnAws(raw) {
   }
 }
 
+/** Is the IRIS server on AWS up? A quick GET /health, for the home screen. */
+function awsIsUp() {
+  const url = PropertiesService.getScriptProperties().getProperty('IRIS_URL');
+  if (!url) return false;
+  try {
+    const res = UrlFetchApp.fetch(url.replace(/\/+$/, '') + '/health', { muteHttpExceptions: true, validateHttpsCertificates: false });
+    return res.getResponseCode() === 200;
+  } catch (e) {
+    return false;
+  }
+}
+
+/** One line that says where IRIS runs right now: Connected to AWS, or Offline mode (the scan runs in Gmail). */
+function statusLine(onAws) {
+  return CardService.newDecoratedText()
+    .setStartIcon(CardService.newIconImage().setIconUrl(dotGif(onAws ? RGB.SAFE : RGB.SUSPICIOUS)))
+    .setText(`<b>${onAws ? color('Connected to AWS', COLORS.SAFE) : color('Offline mode', COLORS.SUSPICIOUS)}</b>`)
+    .setBottomLabel(onAws ? 'The IRIS server scans, with live checks and history in RDS' : 'Scanning here in Gmail, without the live checks')
+    .setWrapText(true);
+}
+
 /** The only entry point: Gmail calls it when an email is opened. */
 function onGmailMessage(e) {
   const id = e.gmail.messageId;
@@ -108,6 +129,7 @@ function onHomepage() {
   const checker = (name, what) => CardService.newDecoratedText().setStartIcon(face(name)).setText(`${badge(name)}<br>${what}`).setWrapText(true);
   return CardService.newCardBuilder()
     .setHeader(CardService.newCardHeader().setTitle('IRIS').setSubtitle('Phishing detector'))
+    .addSection(CardService.newCardSection().addWidget(statusLine(awsIsUp())))
     .addSection(CardService.newCardSection().addWidget(CardService.newTextParagraph().setText(
       '<b>Open any email</b> and IRIS scans it right away. The verdict shows up here, with a risk score from 0 to 100.'
       + '<br>When the IRIS server on AWS is up, it does the scan, with live checks; otherwise IRIS scans here in Gmail.')))
@@ -135,6 +157,7 @@ const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 /** The animated gauge, the verdict, and one line per checker that found something. */
 function resultCard({ verdict, score, findings, where }) {
   const section = CardService.newCardSection()
+    .addWidget(statusLine(where === 'AWS'))
     .addWidget(CardService.newImage().setImageUrl(meterGif(score)).setAltText(`Risk score ${score} of 100`))
     .addWidget(CardService.newDecoratedText()
       .setText(`<b>${color(verdict, COLORS[verdict])}</b>`)
@@ -150,8 +173,5 @@ function resultCard({ verdict, score, findings, where }) {
       .setText(`${badge(name)}  ${points}<br>${own.map((f) => escapeHtml(f.text)).join('<br>')}`)
       .setWrapText(true));
   }
-  section.addWidget(CardService.newTextParagraph().setText(color(where === 'AWS'
-    ? 'Scanned by the IRIS server on AWS, with live checks'
-    : 'Scanned here in Gmail', DIM)));
   return CardService.newCardBuilder().addSection(section).setDisplayStyle(CardService.DisplayStyle.REPLACE).build();
 }
