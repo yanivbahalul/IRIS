@@ -1,11 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/iris-logo-dark.png">
-    <img src="docs/logo/iris-logo-light.png" width="560" alt="IRIS: an iris flower whose five petals are the five checkers, with an eye in the middle">
-  </picture>
-</p>
-
-<p align="center"><img src="docs/hero.svg" width="100%" alt="IRIS scans an email and stamps it PHISHING"></p>
+<p align="center"><img src="docs/hero.svg" width="100%" alt="IRIS: an iris flower whose five petals are the five checkers. They light up one by one as IRIS scans an email, then it stamps it PHISHING"></p>
 
 <p align="center"><b>Give it an email. It answers SAFE, SUSPICIOUS or PHISHING, with every reason.</b><br>
 JavaScript only · Node 22+ · nothing to install to run it locally</p>
@@ -20,13 +13,16 @@ node scan.js email.eml        # or scan in the terminal (.eml or a plain .txt fi
 
 <p align="center"><img src="docs/pipeline.svg" width="100%" alt="email, read, five checkers, judge, verdict"></p>
 
-| Checker | Asks |
-|---|---|
-| **LINKY** | Where does each link *really* go? |
-| **POSTY** | Is the sender who the name says? |
-| **WORDY** | Is the text pushing you, or asking for a password or card? |
-| **FILO** | Is an attachment a program, a macro or a locked trap? |
-| **MEMO** | Was this sender caught before? |
+| | Checker | Asks |
+|:---:|---|---|
+| <img src="docs/checkers/linky.png" width="44" alt="LINKY"> | **LINKY** | Where does each link *really* go? |
+| <img src="docs/checkers/posty.png" width="44" alt="POSTY"> | **POSTY** | Is the sender who the name says? |
+| <img src="docs/checkers/wordy.png" width="44" alt="WORDY"> | **WORDY** | Is the text pushing you, or asking for a password or card? |
+| <img src="docs/checkers/filo.png" width="44" alt="FILO"> | **FILO** | Is an attachment a program, a macro or a locked trap? |
+| <img src="docs/checkers/memo.png" width="44" alt="MEMO"> | **MEMO** | Was this sender caught before? |
+| <img src="docs/checkers/judge.png" width="44" alt="JUDGE"> | **JUDGE** | Adds it all up and decides. |
+
+The five checkers are the five petals of the logo, in the same colors as in the app and the add-on.
 
 **JUDGE:** a CRITICAL finding means PHISHING right away. Otherwise the points add up, plus 10 for each extra checker that agrees:
 `0–29` SAFE · `30–49` SUSPICIOUS · `50–100` PHISHING.
@@ -42,7 +38,17 @@ A sender whose own domain passed DKIM/DMARC is not blamed for its own click-trac
 
 ## Gmail add-on
 
-Open an email and IRIS shows a gauge whose needle swings to the score, the verdict, and why. With no email open, a short guide in English. The same `src/` code runs inside Gmail.
+<table><tr>
+<td width="290"><img src="docs/screenshots/gmail-addon.jpg" width="270" alt="The IRIS add-on in Gmail: Connected to AWS, the gauge at 100, PHISHING"></td>
+<td>
+
+Open an email and IRIS shows a gauge whose needle swings to the score, the verdict, and why, each reason with the
+checker that found it. With no email open, a short guide.
+
+The light on top says where the scan ran: **Connected to AWS** (pulsing green: the IRIS servers, with the live checks
+and the history in RDS) or **Offline mode** (grey: the same `src/` code, inside Gmail).
+
+</td></tr></table>
 
 ```bash
 node gmail/build.js        # writes gmail/dist: Code.gs, Lists.gs, appsscript.json

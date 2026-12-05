@@ -45,40 +45,45 @@
 <g class="c0"><rect x="338" y="22" width="210" height="40" rx="9" fill="none" stroke="#F59E42" stroke-width="2"/>
 <rect x="511.4" y="32" width="28.599999999999998" height="20" rx="10" fill="#F59E42" fill-opacity=".18"/>
 <text x="525.7" y="47" class="sans" font-size="12" font-weight="700" fill="#F59E42" text-anchor="middle">+60</text></g>
-<text x="352" y="40" class="sans" font-size="13" font-weight="700" fill="#EEF1F6">LINKY</text>
-<text x="352" y="54" class="sans" font-size="10.5" fill="#A7B2C6">where links go</text>
+<rect x="347" y="31" width="4" height="22" rx="2" fill="#4F8BE0"/>
+<text x="359" y="40" class="sans" font-size="13" font-weight="700" fill="#4F8BE0">LINKY</text>
+<text x="359" y="54" class="sans" font-size="10.5" fill="#A7B2C6">where links go</text>
 <path d="M298 150 C 318 150, 318 94, 338 94" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <path d="M548 94 C 568 94, 568 150, 588 150" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <rect x="338" y="74" width="210" height="40" rx="9" fill="#182238" stroke="#2A3958"/>
 <g class="c1"><rect x="338" y="74" width="210" height="40" rx="9" fill="none" stroke="#F25C54" stroke-width="2"/>
 <rect x="470.4" y="84" width="69.6" height="20" rx="10" fill="#F25C54" fill-opacity=".18"/>
 <text x="505.2" y="99" class="sans" font-size="12" font-weight="700" fill="#F25C54" text-anchor="middle">CRITICAL</text></g>
-<text x="352" y="92" class="sans" font-size="13" font-weight="700" fill="#EEF1F6">POSTY</text>
-<text x="352" y="106" class="sans" font-size="10.5" fill="#A7B2C6">who really sent it</text>
+<rect x="347" y="83" width="4" height="22" rx="2" fill="#8B79D6"/>
+<text x="359" y="92" class="sans" font-size="13" font-weight="700" fill="#8B79D6">POSTY</text>
+<text x="359" y="106" class="sans" font-size="10.5" fill="#A7B2C6">who really sent it</text>
 <path d="M298 150 C 318 150, 318 146, 338 146" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <path d="M548 146 C 568 146, 568 150, 588 150" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <rect x="338" y="126" width="210" height="40" rx="9" fill="#182238" stroke="#2A3958"/>
 <g class="c2"><rect x="338" y="126" width="210" height="40" rx="9" fill="none" stroke="#F59E42" stroke-width="2"/>
 <rect x="511.4" y="136" width="28.599999999999998" height="20" rx="10" fill="#F59E42" fill-opacity=".18"/>
 <text x="525.7" y="151" class="sans" font-size="12" font-weight="700" fill="#F59E42" text-anchor="middle">+30</text></g>
-<text x="352" y="144" class="sans" font-size="13" font-weight="700" fill="#EEF1F6">WORDY</text>
-<text x="352" y="158" class="sans" font-size="10.5" fill="#A7B2C6">pressure &amp; asks</text>
+<rect x="347" y="135" width="4" height="22" rx="2" fill="#DA7DA7"/>
+<text x="359" y="144" class="sans" font-size="13" font-weight="700" fill="#DA7DA7">WORDY</text>
+<text x="359" y="158" class="sans" font-size="10.5" fill="#A7B2C6">pressure &amp; asks</text>
 <path d="M298 150 C 318 150, 318 198, 338 198" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <path d="M548 198 C 568 198, 568 150, 588 150" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <rect x="338" y="178" width="210" height="40" rx="9" fill="#182238" stroke="#2A3958"/>
 <g class="c3"><rect x="338" y="178" width="210" height="40" rx="9" fill="none" stroke="#F59E42" stroke-width="2"/>
 <rect x="511.4" y="188" width="28.599999999999998" height="20" rx="10" fill="#F59E42" fill-opacity=".18"/>
 <text x="525.7" y="203" class="sans" font-size="12" font-weight="700" fill="#F59E42" text-anchor="middle">+25</text></g>
-<text x="352" y="196" class="sans" font-size="13" font-weight="700" fill="#EEF1F6">FILO</text>
-<text x="352" y="210" class="sans" font-size="10.5" fill="#A7B2C6">attachments</text>
+<rect x="347" y="187" width="4" height="22" rx="2" fill="#D8A557"/>
+<text x="359" y="196" class="sans" font-size="13" font-weight="700" fill="#D8A557">FILO</text>
+<text x="359" y="210" class="sans" font-size="10.5" fill="#A7B2C6">attachments</text>
 <path d="M298 150 C 318 150, 318 250, 338 250" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <path d="M548 250 C 568 250, 568 150, 588 150" fill="none" stroke="#2A3958" stroke-width="1.5"/>
 <rect x="338" y="230" width="210" height="40" rx="9" fill="#182238" stroke="#2A3958"/>
 <g class="c4"><rect x="338" y="230" width="210" height="40" rx="9" fill="none" stroke="#5F6B80" stroke-width="2"/>
 <rect x="527.8" y="240" width="12.2" height="20" rx="10" fill="#5F6B80" fill-opacity=".18"/>
 <text x="533.9" y="255" class="sans" font-size="12" font-weight="700" fill="#5F6B80" text-anchor="middle">0</text></g>
-<text x="352" y="248" class="sans" font-size="13" font-weight="700" fill="#EEF1F6">MEMO</text>
-<text x="352" y="262" class="sans" font-size="10.5" fill="#A7B2C6">seen before?</text>
+<rect x="347" y="239" width="4" height="22" rx="2" fill="#5DB98F"/>
+<text x="359" y="248" class="sans" font-size="13" font-weight="700" fill="#5DB98F">MEMO</text>
+<text x="359" y="262" class="sans" font-size="10.5" fill="#A7B2C6">seen before?</text>
 <rect x="588" y="100" width="150" height="100" rx="12" fill="#182238" stroke="#2A3958"/>
 <rect class="flow" x="588" y="100" width="150" height="100" rx="12" fill="none" stroke="#EEF1F6" stroke-width="1.5"/>
 <text x="663" y="130" class="sans" font-size="16" font-weight="700" fill="#EEF1F6" text-anchor="middle">JUDGE</text>

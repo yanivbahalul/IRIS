@@ -6,14 +6,32 @@
     @keyframes mark  { 0%, 22% { opacity: 0 } 28%, 88% { opacity: 1 } 96%, 100% { opacity: 0 } }
     @keyframes mark2 { 0%, 34% { opacity: 0 } 40%, 88% { opacity: 1 } 96%, 100% { opacity: 0 } }
     @keyframes stamp { 0%, 52% { opacity: 0; transform: rotate(-8deg) scale(1.7) } 58% { opacity: 1; transform: rotate(-8deg) scale(1) } 88% { opacity: 1; transform: rotate(-8deg) scale(1) } 96%, 100% { opacity: 0; transform: rotate(-8deg) scale(1) } }
-    @keyframes blink { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
     .beam  { animation: beam 7s ease-in-out infinite; }
     .mark  { animation: mark 7s infinite; }
     .mark2 { animation: mark2 7s infinite; }
     .stamp { animation: stamp 7s cubic-bezier(.2,1.4,.4,1) infinite; transform-box: fill-box; transform-origin: center; }
-    .eye   { animation: blink 2.4s ease-in-out infinite; }
+@keyframes p0 { 0%, 6% { opacity: .38 } 11%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p0 { animation: p0 7s ease-out infinite; }
+@keyframes p1 { 0%, 13% { opacity: .38 } 18%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p1 { animation: p1 7s ease-out infinite; }
+@keyframes p2 { 0%, 20% { opacity: .38 } 25%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p2 { animation: p2 7s ease-out infinite; }
+@keyframes p3 { 0%, 27% { opacity: .38 } 32%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p3 { animation: p3 7s ease-out infinite; }
+@keyframes p4 { 0%, 34% { opacity: .38 } 39%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p4 { animation: p4 7s ease-out infinite; }
+    @keyframes glint { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+    .glint { animation: glint 2.4s ease-in-out infinite; }
   </style>
   <defs>
+
+<linearGradient id="p0" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2C6BC0"/><stop offset="1" stop-color="#6794D1"/></linearGradient>
+<linearGradient id="p1" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E46C7"/><stop offset="1" stop-color="#8B79D6"/></linearGradient>
+<linearGradient id="p2" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CC4B85"/><stop offset="1" stop-color="#DA7DA7"/></linearGradient>
+<linearGradient id="p3" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C98316"/><stop offset="1" stop-color="#D8A557"/></linearGradient>
+<linearGradient id="p4" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1F9E64"/><stop offset="1" stop-color="#5DB98F"/></linearGradient>
+<radialGradient id="iris" cx="0" cy="0" r="50" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="#2FB98F"/><stop offset=".75" stop-color="#4CE0B3"/><stop offset="1" stop-color="#9AF0D3"/></radialGradient>
+
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4CE0B3" stop-opacity="0"/><stop offset=".5" stop-color="#4CE0B3" stop-opacity=".55"/><stop offset="1" stop-color="#4CE0B3" stop-opacity="0"/>
     </linearGradient>
@@ -21,11 +39,25 @@
   </defs>
   <rect width="900" height="250" rx="18" fill="#0F1626"/>
 
-  <circle class="eye" cx="62" cy="76" r="9" fill="#4CE0B3"/>
-  <text x="82" y="94" class="sans" font-size="58" font-weight="700" fill="#EEF1F6" letter-spacing="2">IRIS</text>
-  <text x="48" y="130" class="sans" font-size="17" fill="#A7B2C6">Inbox Risk Inspection System</text>
-  <text x="48" y="176" class="sans" font-size="21" font-weight="600" fill="#4CE0B3">spots what a person can't see</text>
-  <text x="48" y="206" class="sans" font-size="14" fill="#5F6B80">email file  →  5 checkers  →  SAFE · SUSPICIOUS · PHISHING</text>
+  <!-- the logo: five petals are the five checkers (same colors as in the app); they light up as the email is scanned -->
+  <g transform="translate(118 125) scale(.424)">
+<g transform="rotate(36)"><g class="p p0"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p0)"/><path d="M0 -46 L0 -138" stroke="#A0BCE2" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(108)"><g class="p p1"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p1)"/><path d="M0 -46 L0 -138" stroke="#B6ABE5" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(180)"><g class="p p2"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p2)"/><path d="M0 -46 L0 -138" stroke="#E8AEC8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(252)"><g class="p p3"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p3)"/><path d="M0 -46 L0 -138" stroke="#E6C796" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(324)"><g class="p p4"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p4)"/><path d="M0 -46 L0 -138" stroke="#9AD3B9" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+    <circle r="58" fill="#0F1626"/>
+    <circle r="50" fill="url(#iris)"/>
+    <circle r="50" fill="none" stroke="#0F1626" stroke-width="3" opacity=".35"/>
+    <circle r="21" fill="#0F1626"/>
+    <circle class="glint" cx="-15" cy="-17" r="8" fill="#FFFFFF"/>
+    <circle cx="13" cy="12" r="3.5" fill="#FFFFFF" opacity=".5"/>
+  </g>
+
+  <text x="212" y="108" class="sans" font-size="56" font-weight="700" fill="#EEF1F6" letter-spacing="3">IRIS</text>
+  <text x="214" y="138" class="sans" font-size="16" fill="#A7B2C6">Inbox Risk Inspection System</text>
+  <text x="214" y="178" class="sans" font-size="19" font-weight="600" fill="#4CE0B3">spots what a person can't see</text>
+  <text x="214" y="204" class="sans" font-size="13" fill="#5F6B80">5 checkers · one verdict · every reason</text>
 
   <rect x="500" y="40" width="360" height="170" rx="12" fill="#182238" stroke="#2A3958"/>
   <g class="mono" font-size="13">
