@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="A scan goes from you to CloudFront, the load balancer, server A and the database; the next one goes to server B and the cache. A request straight to the load balancer gets 403.">
+<style>
+.sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.mono{font-family:Consolas,Menlo,'Courier New',monospace}
+@keyframes a1 { 0% { transform:translate(0px,0px);opacity:0 } 1.8% { transform:translate(0px,0px);opacity:0 } 2% { transform:translate(0px,0px);opacity:1 } 3.22% { transform:translate(40px,0px);opacity:1 } 6.87% { transform:translate(160px,0px);opacity:1 } 8.39% { transform:translate(210px,0px);opacity:1 } 12.04% { transform:translate(330px,0px);opacity:1 } 12.96% { transform:translate(360px,0px);opacity:1 } 15.09% { transform:translate(360px,-70px);opacity:1 } 16% { transform:translate(390px,-70px);opacity:1 } 17% { transform:translate(390px,-70px);opacity:0 } 100% { transform:translate(390px,-70px);opacity:0 } }
+.a1{animation:a1 12s linear infinite}
+@keyframes a2 { 0% { opacity:0 } 3.5% { opacity:0 } 5% { opacity:1 } 14% { opacity:1 } 15.5% { opacity:0 } 100% { opacity:0 } }
+.a2{animation:a2 12s linear infinite}
+@keyframes a3 { 0% { opacity:0 } 7.5% { opacity:0 } 9% { opacity:1 } 16% { opacity:1 } 17.5% { opacity:0 } 100% { opacity:0 } }
+.a3{animation:a3 12s linear infinite}
+@keyframes a4 { 0% { opacity:0 } 14.5% { opacity:0 } 16% { opacity:1 } 26% { opacity:1 } 27.5% { opacity:0 } 100% { opacity:0 } }
+.a4{animation:a4 12s linear infinite}
+@keyframes a5 { 0% { transform:translate(0px,0px);opacity:0 } 17.8% { transform:translate(0px,0px);opacity:0 } 18% { transform:translate(0px,0px);opacity:1 } 22% { transform:translate(80px,0px);opacity:1 } 23% { transform:translate(80px,0px);opacity:0 } 100% { transform:translate(80px,0px);opacity:0 } }
+.a5{animation:a5 12s linear infinite}
+@keyframes a6 { 0% { opacity:0 } 20.5% { opacity:0 } 22% { opacity:1 } 30% { opacity:1 } 31.5% { opacity:0 } 100% { opacity:0 } }
+.a6{animation:a6 12s linear infinite}
+@keyframes a7 { 0% { opacity:0 } 20.5% { opacity:0 } 22% { opacity:1 } 30% { opacity:1 } 31.5% { opacity:0 } 100% { opacity:0 } }
+.a7{animation:a7 12s linear infinite}
+@keyframes a8 { 0% { transform:translate(0px,0px);opacity:0 } 33.8% { transform:translate(0px,0px);opacity:0 } 34% { transform:translate(0px,0px);opacity:1 } 35.19% { transform:translate(40px,0px);opacity:1 } 38.77% { transform:translate(160px,0px);opacity:1 } 40.26% { transform:translate(210px,0px);opacity:1 } 43.83% { transform:translate(330px,0px);opacity:1 } 44.72% { transform:translate(360px,0px);opacity:1 } 47.11% { transform:translate(360px,80px);opacity:1 } 48% { transform:translate(390px,80px);opacity:1 } 49% { transform:translate(390px,80px);opacity:0 } 100% { transform:translate(390px,80px);opacity:0 } }
+.a8{animation:a8 12s linear infinite}
+@keyframes a9 { 0% { opacity:0 } 35.5% { opacity:0 } 37% { opacity:1 } 46% { opacity:1 } 47.5% { opacity:0 } 100% { opacity:0 } }
+.a9{animation:a9 12s linear infinite}
+@keyframes a10 { 0% { opacity:0 } 39.5% { opacity:0 } 41% { opacity:1 } 48% { opacity:1 } 49.5% { opacity:0 } 100% { opacity:0 } }
+.a10{animation:a10 12s linear infinite}
+@keyframes a11 { 0% { opacity:0 } 46.5% { opacity:0 } 48% { opacity:1 } 58% { opacity:1 } 59.5% { opacity:0 } 100% { opacity:0 } }
+.a11{animation:a11 12s linear infinite}
+@keyframes a12 { 0% { transform:translate(0px,0px);opacity:0 } 49.8% { transform:translate(0px,0px);opacity:0 } 50% { transform:translate(0px,0px);opacity:1 } 54% { transform:translate(80px,0px);opacity:1 } 55% { transform:translate(80px,0px);opacity:0 } 100% { transform:translate(80px,0px);opacity:0 } }
+.a12{animation:a12 12s linear infinite}
+@keyframes a13 { 0% { opacity:0 } 52.5% { opacity:0 } 54% { opacity:1 } 62% { opacity:1 } 63.5% { opacity:0 } 100% { opacity:0 } }
+.a13{animation:a13 12s linear infinite}
+@keyframes a14 { 0% { transform:translate(0px,0px);opacity:0 } 50.8% { transform:translate(0px,0px);opacity:0 } 51% { transform:translate(0px,0px);opacity:1 } 52.04% { transform:translate(-40px,0px);opacity:1 } 55.96% { transform:translate(-40px,150px);opacity:1 } 57% { transform:translate(-80px,150px);opacity:1 } 58% { transform:translate(-80px,150px);opacity:0 } 100% { transform:translate(-80px,150px);opacity:0 } }
+.a14{animation:a14 12s linear infinite}
+@keyframes a15 { 0% { opacity:0 } 52.5% { opacity:0 } 54% { opacity:1 } 62% { opacity:1 } 63.5% { opacity:0 } 100% { opacity:0 } }
+.a15{animation:a15 12s linear infinite}
+@keyframes a16 { 0% { opacity:0 } 50.5% { opacity:0 } 52% { opacity:1 } 62% { opacity:1 } 63.5% { opacity:0 } 100% { opacity:0 } }
+.a16{animation:a16 12s linear infinite}
+@keyframes a17 { 0% { opacity:0 } 64.5% { opacity:0 } 66% { opacity:1 } 92% { opacity:1 } 93.5% { opacity:0 } 100% { opacity:0 } }
+.a17{animation:a17 12s linear infinite}
+@keyframes a18 { 0% { transform:translate(0px,0px);opacity:0 } 69.8% { transform:translate(0px,0px);opacity:0 } 70% { transform:translate(0px,0px);opacity:1 } 76% { transform:translate(0px,46px);opacity:1 } 77% { transform:translate(0px,46px);opacity:0 } 100% { transform:translate(0px,46px);opacity:0 } }
+.a18{animation:a18 12s linear infinite}
+@keyframes a19 { 0% { opacity:0 } 74.5% { opacity:0 } 76% { opacity:1 } 90% { opacity:1 } 91.5% { opacity:0 } 100% { opacity:0 } }
+.a19{animation:a19 12s linear infinite}
+@keyframes a20 { 0% { opacity:0 } 74.5% { opacity:0 } 76% { opacity:1 } 90% { opacity:1 } 91.5% { opacity:0 } 100% { opacity:0 } }
+.a20{animation:a20 12s linear infinite}
+</style>
+<rect width="900" height="420" rx="18" fill="#0F1626"/>
+<text x="30" y="36" class="sans" font-size="15" font-weight="700" fill="#EEF1F6" text-anchor="start">How a scan travels through AWS</text>
+<text x="30" y="54" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="start">Each part accepts only the part in front of it</text>
+<circle cx="75" cy="170" r="12" fill="none" stroke="#A7B2C6" stroke-width="2.5"/><path d="M52 212 C 52 192, 98 192, 98 212" fill="none" stroke="#A7B2C6" stroke-width="2.5"/>
+<text x="75" y="236" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">you</text>
+<rect x="488" y="66" width="164" height="98" rx="12" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
+<rect x="488" y="216" width="164" height="98" rx="12" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
+<text x="570" y="178" class="sans" font-size="10" font-weight="400" fill="#A7B2C6" text-anchor="middle">zone eu-north-1a</text>
+<text x="570" y="328" class="sans" font-size="10" font-weight="400" fill="#A7B2C6" text-anchor="middle">zone eu-north-1b</text>
+<path d="M110 185 L150 185" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M270 185 L320 185" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M440 185 L470 185 L470 115 L500 115" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M470 185 L470 265 L500 265" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M640 115 L720 115" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M640 265 L720 265" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M680 115 L680 265" fill="none" stroke="#2A3958" stroke-width="2" stroke-dasharray="5 5"/>
+<circle class="a1" cx="110" cy="185" r="6" fill="#4CE0B3"/>
+<circle class="a5" cx="640" cy="115" r="5" fill="#4CE0B3"/>
+<circle class="a8" cx="110" cy="185" r="6" fill="#4CE0B3"/>
+<circle class="a12" cx="640" cy="265" r="5" fill="#4CE0B3"/>
+<circle class="a14" cx="720" cy="115" r="5" fill="#8B79D6"/>
+<circle class="a18" cx="380" cy="92" r="6" fill="#F25C54"/>
+<g><rect x="150" y="140" width="120" height="90" rx="10" fill="#182238" stroke="#2A3958"/><text x="210.0" y="185.0" class="sans" font-size="14" font-weight="700" fill="#4F8BE0" text-anchor="middle">CloudFront</text><text x="210.0" y="201.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">the only door, HTTPS</text></g>
+<g><rect x="320" y="140" width="120" height="90" rx="10" fill="#182238" stroke="#2A3958"/><text x="380.0" y="185.0" class="sans" font-size="14" font-weight="700" fill="#4F8BE0" text-anchor="middle">Load balancer</text><text x="380.0" y="201.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">sends to a healthy server</text></g>
+<g><rect x="500" y="80" width="140" height="70" rx="10" fill="#182238" stroke="#2A3958"/><text x="570.0" y="115.0" class="sans" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server A</text><text x="570.0" y="131.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">IRIS on EC2</text></g>
+<g><rect x="500" y="230" width="140" height="70" rx="10" fill="#182238" stroke="#2A3958"/><text x="570.0" y="265.0" class="sans" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server B</text><text x="570.0" y="281.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">IRIS on EC2</text></g>
+<g><rect x="720" y="80" width="150" height="70" rx="10" fill="#182238" stroke="#2A3958"/><text x="795.0" y="115.0" class="sans" font-size="14" font-weight="700" fill="#8B79D6" text-anchor="middle">RDS</text><text x="795.0" y="131.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">history of every scan</text></g>
+<g><rect x="720" y="230" width="150" height="70" rx="10" fill="#182238" stroke="#2A3958"/><text x="795.0" y="265.0" class="sans" font-size="14" font-weight="700" fill="#8B79D6" text-anchor="middle">ElastiCache</text><text x="795.0" y="281.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">answers from the internet</text></g>
+<text x="380" y="248" class="sans" font-size="10" font-weight="400" fill="#F59E42" text-anchor="middle">accepts only CloudFront + its secret header</text>
+<text x="476" y="196" class="sans" font-size="10" font-weight="400" fill="#F59E42" text-anchor="start">only the LB</text>
+<text x="795" y="70" class="sans" font-size="10" font-weight="400" fill="#F59E42" text-anchor="middle">only the servers</text>
+<g><rect x="150" y="350" width="160" height="52" rx="10" fill="#182238" stroke="#2A3958"/><text x="230.0" y="376.0" class="sans" font-size="12" font-weight="700" fill="#A7B2C6" text-anchor="middle">Secrets Manager</text><text x="230.0" y="392.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">keys and passwords</text></g>
+<g><rect x="325" y="350" width="160" height="52" rx="10" fill="#182238" stroke="#2A3958"/><text x="405.0" y="376.0" class="sans" font-size="12" font-weight="700" fill="#A7B2C6" text-anchor="middle">CloudWatch</text><text x="405.0" y="392.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">dashboard, logs, alarms</text></g>
+<g><rect x="500" y="350" width="160" height="52" rx="10" fill="#182238" stroke="#2A3958"/><text x="580.0" y="376.0" class="sans" font-size="12" font-weight="700" fill="#A7B2C6" text-anchor="middle">S3</text><text x="580.0" y="392.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">Terraform's state</text></g>
+<rect class="a2" x="150" y="140" width="120" height="90" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<rect class="a3" x="320" y="140" width="120" height="90" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<rect class="a4" x="500" y="80" width="140" height="70" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<rect class="a6" x="720" y="80" width="150" height="70" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<text x="795" y="170" class="sans a7" font-size="11" font-weight="400" fill="#4CE0B3" text-anchor="middle">scan saved</text>
+<rect class="a9" x="150" y="140" width="120" height="90" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<rect class="a10" x="320" y="140" width="120" height="90" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<rect class="a11" x="500" y="230" width="140" height="70" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<rect class="a13" x="720" y="230" width="150" height="70" rx="10" fill="none" stroke="#4CE0B3" stroke-width="2"/>
+<text x="795" y="318" class="sans a15" font-size="11" font-weight="400" fill="#4CE0B3" text-anchor="middle">asked once, shared</text>
+<text x="688" y="196" class="sans a16" font-size="10" font-weight="400" fill="#8B79D6" text-anchor="start">B reads what A saved</text>
+<g class="a17"><circle cx="380" cy="80" r="11" fill="none" stroke="#F25C54" stroke-width="2.5"/><text x="380" y="62" class="sans" font-size="11" fill="#F25C54" text-anchor="middle">someone tries the load balancer directly</text></g>
+<rect class="a19" x="320" y="140" width="120" height="90" rx="10" fill="none" stroke="#F25C54" stroke-width="2"/>
+<g class="a20"><rect x="400" y="68" width="60" height="24" rx="12" fill="#F25C54" fill-opacity=".18"/><text x="430" y="85" class="sans" font-size="13" font-weight="700" fill="#F25C54" text-anchor="middle">403</text></g>
+</svg>

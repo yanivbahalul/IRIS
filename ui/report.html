@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRIS · Inbox Risk Inspection System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="/faces.js"></script>
+<style>
+  :root { --bg:#0F1626; --card:#182238; --edge:#2A3958; --teal:#4CE0B3; --orange:#F59E42; --red:#F25C54; --light:#EEF1F6; --soft:#A7B2C6; --dim:#5F6B80; --panel:#1E2A45; }
+  * { box-sizing: border-box; }
+  html { background:var(--bg); }
+  body { margin:0; background:radial-gradient(1200px 600px at 80% -10%, #1B2A4A 0%, var(--bg) 60%) fixed; color:var(--light); font:15px/1.45 Inter, 'Segoe UI', Arial, sans-serif; }
+  .mono { font-family:'JetBrains Mono', Consolas, monospace; }
+  .display { font-family:'Space Grotesk', Inter, Arial, sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:22px 22px 44px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .logo { font-size:30px; font-weight:700; letter-spacing:2px; }
+  .eye { width:12px; height:12px; border-radius:50%; background:var(--teal); animation:blink 2.4s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity:.3 } }
+  .tag { color:var(--soft); font-size:13px; }
+  .status { margin-left:auto; display:flex; align-items:center; gap:10px; padding:8px 16px; border-radius:999px; background:var(--card); border:1px solid var(--edge); font-weight:700; font-size:14px; }
+  .status .dot { width:9px; height:9px; border-radius:50%; background:var(--teal); animation:blink .8s infinite; }
+  button { font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--edge); background:var(--panel); color:var(--light); padding:9px 16px; transition:border-color .2s, transform .1s; }
+  button:hover { border-color:var(--teal); }
+  button:active { transform:scale(.97); }
+  button.primary { background:var(--teal); color:#0B1220; border:0; font-weight:700; padding:12px 24px; }
+  .hidden { display:none !important; }
+  .label { font-size:11px; font-weight:700; letter-spacing:2px; color:var(--soft); margin-bottom:10px; }
+
+  /* ---------- upload: the crew on a break ---------- */
+  .room { position:relative; border-radius:22px; padding:26px 24px 30px; background:linear-gradient(180deg, #1A2540 0%, #16203A 62%, #121B31 62%, #101828 100%); border:2px dashed transparent; overflow:hidden; transition:border-color .2s, box-shadow .3s; }
+  .room.over { border-color:var(--teal); box-shadow:0 0 0 6px rgba(76,224,179,.08) inset; }
+  .room .sign { text-align:center; }
+  .room h2 { margin:4px 0 4px; font-size:28px; }
+  .crew { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:8px; margin:34px 0 8px; align-items:end; }
+  @media (max-width:820px) { .crew { grid-template-columns:repeat(3, minmax(0,1fr)); row-gap:28px; } }
+  .spot { position:relative; height:170px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; }
+  .spot .who { position:relative; width:86px; height:86px; }
+  .spot .who img { width:86px; height:86px; border-radius:50%; border:3px solid var(--c); background:var(--panel); display:block; transition:transform .4s, filter .4s; }
+  .spot .name { margin-top:30px; font-size:11px; font-weight:700; letter-spacing:1.5px; color:var(--c); }
+  .spot .doing { font-size:11.5px; color:var(--soft); min-height:16px; transition:opacity .3s; }
+  .prop { position:absolute; pointer-events:none; transition:opacity .35s, transform .45s cubic-bezier(.5,-0.4,.7,1); }
+  .room.awake .prop { opacity:0; transform:translateY(30px) rotate(25deg) scale(.6); }
+  /* knitting */
+  .knit .needles { animation:knit .5s ease-in-out infinite alternate; transform-origin:50% 80%; }
+  @keyframes knit { to { transform:rotate(-14deg) } }
+  .knit .yarn { animation:roll 3s ease-in-out infinite alternate; }
+  @keyframes roll { to { transform:translateX(6px) rotate(40deg) } }
+  /* sleeping */
+  .sleep .who img { transform:rotate(-16deg) translateY(6px); filter:brightness(.8) saturate(.8); }
+  .z { position:absolute; font:700 16px 'Space Grotesk', Arial, sans-serif; color:#9FB4E8; opacity:0; animation:zz 3s linear infinite; }
+  .z:nth-of-type(2) { animation-delay:1s; font-size:13px } .z:nth-of-type(3) { animation-delay:2s; font-size:11px }
+  @keyframes zz { 0% { transform:translate(0,0); opacity:0 } 15% { opacity:1 } 100% { transform:translate(26px,-60px); opacity:0 } }
+  .room.awake .z { display:none; }
+  /* gaming */
+  .game .who img { animation:jitter .25s ease-in-out infinite alternate; }
+  @keyframes jitter { to { transform:translateY(-2px) rotate(2deg) } }
+  .game .btn { animation:press .7s steps(1) infinite; } .game .btn.b2 { animation-delay:.35s }
+  @keyframes press { 50% { opacity:.25 } }
+  .game .tv rect.scr { animation:tv 1.2s steps(1) infinite; }
+  @keyframes tv { 0% { fill:#3A7BD5 } 33% { fill:#E0567A } 66% { fill:#4CE0B3 } }
+  /* coffee */
+  .steam path { animation:steam 2.2s ease-in-out infinite; opacity:0; }
+  .steam path:nth-child(2) { animation-delay:.7s }
+  @keyframes steam { 0% { transform:translateY(6px); opacity:0 } 40% { opacity:.8 } 100% { transform:translateY(-14px); opacity:0 } }
+  /* music */
+  .note { position:absolute; font-size:16px; color:var(--c); opacity:0; animation:note 2.6s ease-out infinite; }
+  .note:nth-of-type(2) { animation-delay:1.3s }
+  @keyframes note { 0% { transform:translate(0,0) rotate(0); opacity:0 } 20% { opacity:1 } 100% { transform:translate(-22px,-56px) rotate(-20deg); opacity:0 } }
+  .room.awake .note { display:none; }
+  .music .who img { animation:nod 1s ease-in-out infinite; }
+  @keyframes nod { 50% { transform:rotate(6deg) } }
+  /* newspaper */
+  .paper { animation:sway 3.4s ease-in-out infinite; transform-origin:50% 100%; }
+  @keyframes sway { 50% { transform:rotate(3deg) } }
+  /* waking up */
+  .bang { position:absolute; top:-30px; left:50%; margin-left:-13px; width:26px; height:26px; border-radius:50%; background:var(--orange); color:#0B1220; font-weight:700; display:grid; place-items:center; transform:scale(0); transition:transform .3s cubic-bezier(.3,1.7,.5,1); }
+  .room.awake .bang { transform:scale(1); }
+  .room.awake .spot .who img { animation:jump .55s cubic-bezier(.3,1.6,.5,1) both; transform:none; filter:none; }
+  @keyframes jump { 0% { transform:translateY(0) } 45% { transform:translateY(-26px) scale(1.06) } 100% { transform:translateY(0) } }
+  .lens { position:absolute; right:-14px; bottom:-8px; width:34px; height:34px; opacity:0; transform:scale(.4); transition:opacity .3s, transform .3s; }
+  .room.working .lens { opacity:1; transform:none; animation:scan 0.9s ease-in-out infinite alternate; }
+  @keyframes scan { to { transform:translate(-12px,-6px) rotate(-12deg) } }
+  .room.working .bang { transform:scale(0); }
+  .room.leaving { opacity:0; transform:scale(.97); transition:opacity .45s, transform .45s; }
+  .cta { display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:22px; }
+  .cta .hint { color:var(--soft); font-size:13px; }
+  .error { color:var(--red); margin-top:12px; text-align:center; }
+  kbd { font:12px 'JetBrains Mono', monospace; background:var(--panel); border:1px solid var(--edge); border-radius:5px; padding:1px 6px; color:var(--light); }
+
+  /* ---------- the email, as a mail app shows it ---------- */
+  .stage { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:22px; align-items:start; }
+  @media (max-width:900px) { .stage { grid-template-columns:1fr; } }
+  .window { background:#fff; color:#202124; border-radius:16px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.45); opacity:0; transform:translateY(14px) scale(.98); transition:opacity .5s, transform .5s; }
+  .window.on { opacity:1; transform:none; }
+  .bar { display:flex; align-items:center; gap:7px; padding:10px 14px; background:#EEF1F6; border-bottom:1px solid #DDE2EA; }
+  .bar i { width:11px; height:11px; border-radius:50%; background:#F25C54; } .bar i:nth-child(2) { background:#F5B942 } .bar i:nth-child(3) { background:#4CC77A }
+  .bar span { margin-left:10px; font-size:12px; color:#5F6B80; font-weight:600; }
+  .head { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:12px; padding:16px 18px 6px; align-items:start; border-radius:10px; margin:6px; transition:box-shadow .4s, background .4s; }
+  .avatar { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:700; font-size:18px; }
+  .who .name { font-weight:700; } .who .addr { color:#5F6368; font-size:13px; word-break:break-all; } .who .to { color:#80868B; font-size:12px; margin-top:2px; }
+  .date { color:#80868B; font-size:12px; white-space:nowrap; }
+  .subject { font-size:20px; font-weight:600; padding:4px 18px 8px; margin:0 6px; border-radius:10px; transition:box-shadow .4s, background .4s; word-break:break-word; }
+  .files { display:flex; flex-wrap:wrap; gap:8px; padding:0 18px 10px; }
+  .files span { font-size:12px; padding:5px 10px; border-radius:8px; border:1px solid #DADCE0; background:#F8F9FA; transition:box-shadow .4s, background .4s; }
+  .bodywrap { position:relative; border-top:1px solid #E8EAED; margin:0 6px; border-radius:10px; transition:box-shadow .4s; }
+  .imgbar { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px; color:#5F6368; background:#F1F3F4; padding:7px 12px; }
+  .imgbar button { background:#fff; color:#1A73E8; border:1px solid #DADCE0; padding:4px 10px; font-size:12px; }
+  iframe { display:block; width:100%; height:380px; border:0; background:#fff; }
+  .beam { position:absolute; left:0; right:0; top:0; height:70px; background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--bc, #4CE0B3) 35%, transparent), transparent); pointer-events:none; opacity:0; }
+  .beam.go { animation:sweep .8s ease-in-out forwards; }
+  @keyframes sweep { 0% { top:-70px; opacity:0 } 10% { opacity:1 } 90% { opacity:1 } 100% { top:100%; opacity:0 } }
+  .linkrow { padding:10px 18px 14px; border-top:1px solid #E8EAED; border-radius:10px; transition:box-shadow .4s, background .4s; }
+  .linkrow .label { color:#80868B; margin-bottom:6px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; }
+  .pill { font-size:12px; padding:4px 10px; border-radius:999px; background:#F1F3F4; color:#3C4043; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; transition:box-shadow .4s, background .4s; }
+  /* each checker lights what it is reading in its own color (--sc), and what it flagged stays in that color (--fc) */
+  .flag { box-shadow:0 0 0 2px var(--fc, var(--orange)) !important; background:color-mix(in srgb, var(--fc, var(--orange)) 12%, transparent) !important; }
+  .flag.crit { box-shadow:0 0 0 2px var(--red) !important; background:rgba(242,92,84,.12) !important; }
+  .ring { box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--fc); }
+  #fromAddr.flag { border-radius:4px; padding:0 3px; }
+  .scanning { outline:3px solid var(--sc); outline-offset:-1px; background:color-mix(in srgb, var(--sc) 9%, transparent) !important; animation:scanpulse .7s ease-in-out infinite alternate; }
+  @keyframes scanpulse { to { outline-offset:2px; outline-color:color-mix(in srgb, var(--sc) 50%, transparent) } }
+
+  /* ---------- the checkers ---------- */
+  .checker { display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:14px; align-items:center; padding:11px 14px; border-radius:14px; border:1px solid var(--edge); background:var(--card); margin-bottom:10px; opacity:.4; transition:opacity .35s, border-color .35s, transform .35s; cursor:pointer; }
+  .checker.look, .checker.on { opacity:1; }
+  .checker.look { transform:translateX(-6px); border-color:var(--c); }
+  .checker.on.hit { border-color:var(--c); } .checker.on.crit { border-color:var(--red); } .checker.on.clean { border-color:rgba(76,224,179,.45); }
+  .face { position:relative; width:56px; height:56px; }
+  .face img, .face .fallback { width:56px; height:56px; border-radius:50%; border:3px solid var(--c); background:var(--panel); display:grid; place-items:center; font-weight:700; }
+  .checker.look .face img { animation:peek .5s ease-in-out infinite alternate; }
+  @keyframes peek { to { transform:rotate(-8deg) translateY(-3px) } }
+  .checker.look .face::after { content:''; position:absolute; inset:-5px; border-radius:50%; border:2px solid var(--c); animation:ring 1s ease-out infinite; }
+  @keyframes ring { from { transform:scale(.85); opacity:1 } to { transform:scale(1.25); opacity:0 } }
+  .face .ok { position:absolute; right:-4px; bottom:-4px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; color:#0B1220; transform:scale(0); transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .checker.on .face .ok { transform:scale(1); }
+  .cname { font-weight:700; letter-spacing:1px; color:var(--c); }
+  .csub { color:var(--soft); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .checker.look .csub::after { content:'…'; animation:blink .6s infinite; }
+  .pts { font-weight:700; font-size:13px; padding:4px 11px; border-radius:999px; background:var(--panel); color:var(--dim); min-width:46px; text-align:center; opacity:0; transform:scale(.6); transition:opacity .3s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .checker.on .pts { opacity:1; transform:none; }
+  .checker.on.hit .pts { color:var(--c); background:color-mix(in srgb, var(--c) 18%, transparent); }
+  .checker.on.crit .pts { color:var(--red); background:rgba(242,92,84,.15); }
+  .checker.on.clean .pts { color:var(--teal); background:rgba(76,224,179,.12); }
+  .details { grid-column:1 / -1; display:none; border-top:1px solid var(--edge); padding-top:8px; margin-top:2px; font-size:13px; }
+  .checker.open .details { display:block; }
+  .details .f { display:flex; justify-content:space-between; gap:12px; padding:3px 0; }
+  .details .f b { white-space:nowrap; }
+  .details .cmp { color:var(--soft); font-size:12px; margin-top:6px; }
+  .details .cmp div::before { content:'· '; color:var(--dim); }
+
+  /* ---------- the judge ---------- */
+  .judge { margin-top:24px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:22px; align-items:stretch; opacity:.2; transition:opacity .4s; }
+  .judge.on { opacity:1; }
+  @media (max-width:900px) { .judge { grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--edge); border-radius:16px; padding:18px; position:relative; }
+  .jhead { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .jhead img { width:64px; height:64px; border-radius:50%; border:3px solid #C9583A; background:var(--panel); }
+  .sum { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:48px; }
+  .chip { display:flex; align-items:center; gap:8px; padding:5px 12px 5px 5px; border-radius:999px; background:var(--panel); border:1px solid var(--edge); font-weight:700; opacity:0; transform:translateY(8px) scale(.9); transition:opacity .3s, transform .35s cubic-bezier(.3,1.5,.5,1); }
+  .chip.in { opacity:1; transform:none; }
+  .chip img { width:30px; height:30px; border-radius:50%; border:2px solid var(--c); }
+  .chip.plain { padding:6px 12px; }
+  .op { color:var(--dim); font-weight:700; opacity:0; transition:opacity .3s; } .op.in { opacity:1; }
+  .chip.total { font-size:18px; padding:6px 16px; }
+  .meter { position:relative; padding-top:44px; margin-top:16px; }
+  .needle { position:absolute; top:0; left:2%; width:60px; margin-left:-30px; text-align:center; transition:left 1.1s cubic-bezier(.2,1.3,.4,1); }
+  .needle b { font-size:22px; display:block; line-height:1; }
+  .zones { display:grid; grid-template-columns:30fr 20fr 50fr; height:38px; border-radius:10px; overflow:hidden; }
+  .zones div { display:flex; align-items:center; padding-left:10px; font-size:12px; font-weight:700; letter-spacing:1px; color:var(--bg); opacity:.35; transition:opacity .4s; }
+  .zones div.lit { opacity:1; }
+  .ticks { position:relative; height:20px; font-size:12px; color:var(--soft); margin-top:4px; }
+  .ticks span { position:absolute; transform:translateX(-50%); }
+
+  .court { position:relative; min-height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
+  .stamp { width:240px; height:104px; border:5px solid; outline:2px solid; outline-offset:-12px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(-5deg) scale(2.2); opacity:0; }
+  .stamp .n { font-family:"Space Grotesk", Inter, Arial, sans-serif; font-weight:700; font-size:28px; letter-spacing:2px; }
+  .stamp .r { font-size:13px; }
+  .court.hit .stamp { animation:stamp .45s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes stamp { 0% { transform:rotate(-5deg) scale(2.2); opacity:0 } 60% { opacity:1 } 75% { transform:rotate(-5deg) scale(.94); opacity:1 } 100% { transform:rotate(-5deg) scale(1); opacity:1 } }
+  .advice { margin-top:18px; font-weight:600; text-align:center; opacity:0; transition:opacity .4s .3s; }
+  .court.hit .advice { opacity:1; }
+  .gavel { position:absolute; top:12px; left:50%; width:210px; height:90px; margin-left:-60px; transform-origin:202px 44px; opacity:0; transform:rotate(-55deg); }
+  .gavel.up { opacity:1; transition:opacity .3s; }
+  .gavel.down { animation:slam 1.1s ease-in-out forwards; }
+  @keyframes slam { 0% { transform:rotate(-55deg); opacity:1 } 17% { transform:rotate(4deg) } 40% { transform:rotate(-10deg); opacity:1 } 100% { transform:rotate(-45deg) translateY(-20px); opacity:0 } }
+  .shake { animation:shake .35s; }
+  @keyframes shake { 20% { transform:translate(-7px,3px) } 40% { transform:translate(6px,-2px) } 60% { transform:translate(-3px,0) } }
+  .foot { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eye"></div>
+    <div><div class="logo display">IRIS</div><div class="tag">spots what a person can't see</div></div>
+    <div class="status hidden" id="status"><span class="dot"></span><span id="statusText">Scanning…</span></div>
+  </header>
+
+  <section id="upload" class="hidden">
+    <div class="room" id="room">
+      <div class="sign">
+        <div class="label" id="roomLabel">THE CREW IS ON A BREAK</div>
+        <h2 class="display" id="roomTitle">Drop an email file to wake them up</h2>
+        <div class="tag" id="roomHint">a saved <b>.eml</b> or <b>.txt</b> file · in Gmail: open the email, <kbd>⋮</kbd> → <b>Download message</b></div>
+      </div>
+      <div class="crew" id="crew"></div>
+      <div class="cta" id="cta">
+        <button class="primary" id="pick">Choose an email file</button>
+        <span class="hint">or drag it anywhere onto this room</span>
+        <input type="file" id="file" class="hidden" accept=".eml,.txt,message/rfc822,text/plain">
+      </div>
+      <div class="error" id="err"></div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="stage">
+      <div class="window" id="mail">
+        <div class="bar"><i></i><i></i><i></i><span>Inbox</span></div>
+        <div class="head" id="head">
+          <div class="avatar" id="avatar"></div>
+          <div class="who"><div class="name" id="fromName"></div><div class="addr mono" id="fromAddr"></div><div class="to" id="toLine"></div></div>
+          <div class="date" id="date"></div>
+        </div>
+        <div class="subject" id="subject"></div>
+        <div class="files" id="files"></div>
+        <div class="bodywrap" id="bodyWrap">
+          <div class="imgbar" id="imgBar"><span>Outside images are blocked, so the sender can't tell you opened it.</span><button id="showImgs">Show images</button></div>
+          <iframe id="frame" sandbox="allow-same-origin" title="The email, shown safely: no scripts, links do nothing"></iframe>
+          <div class="beam" id="beam"></div>
+        </div>
+        <div class="linkrow" id="linkRow"><div class="label">WHERE THE LINKS REALLY GO</div><div class="pills" id="links"></div></div>
+      </div>
+      <div>
+        <div class="label">THE CHECKERS <span style="font-weight:400;letter-spacing:0">· click one to see what it compared</span></div>
+        <div id="checkers"></div>
+      </div>
+    </div>
+
+    <div class="judge" id="judge">
+      <div class="panel">
+        <div class="jhead"><img id="judgeFace" alt=""><div><div class="label" style="margin:0">THE JUDGE</div><div class="tag">adds up only what the checkers found</div></div></div>
+        <div class="sum" id="sum"></div>
+        <div class="meter"><div class="needle" id="needle"><b class="mono" id="needleNum">0</b><svg width="22" height="14" viewBox="0 0 22 14"><path d="M1 1 H21 L11 13 Z" id="needleTip" fill="#A7B2C6"/></svg></div>
+          <div class="zones"><div style="background:#4CE0B3">SAFE</div><div style="background:#F59E42">SUSP.</div><div style="background:#F25C54">PHISHING</div></div>
+          <div class="ticks mono"><span style="left:0;transform:none">0</span><span style="left:30%">30</span><span style="left:50%">50</span><span style="left:100%;transform:translateX(-100%)">100</span></div>
+        </div>
+      </div>
+      <div class="panel court" id="court">
+        <div class="stamp" id="stamp"><div class="n" id="stampName"></div><div class="r mono" id="stampRange"></div></div>
+        <div class="advice" id="advice"></div>
+        <svg class="gavel" id="gavel" viewBox="0 0 210 90"><rect x="78" y="38" width="128" height="13" rx="6.5" fill="#8A5A33"/><rect x="196" y="36" width="12" height="17" rx="5" fill="#6B4425"/><rect x="8" y="10" width="76" height="62" rx="10" fill="#A8693D"/><rect x="8" y="10" width="76" height="62" rx="10" fill="none" stroke="#6B4425" stroke-width="3"/><rect x="20" y="10" width="9" height="62" fill="#6B4425"/><rect x="63" y="10" width="9" height="62" fill="#6B4425"/><rect x="14" y="16" width="6" height="40" rx="3" fill="#FFFFFF" fill-opacity="0.18"/></svg>
+      </div>
+    </div>
+    <div class="foot"><button id="skip">Skip to the verdict</button><button id="again" class="hidden">Scan another email</button></div>
+  </section>
+</div>
+
+<script>
+const VERDICTS = {
+  SAFE: { range: '0–29', c: '#4CE0B3', advice: 'Nothing worth worrying about.' },
+  SUSPICIOUS: { range: '30–49', c: '#F59E42', advice: 'Check the sender before you click anything.' },
+  PHISHING: { range: '50–100', c: '#F25C54', advice: "Don't click, reply or open attachments." },
+};
+const ORDER = ['SAFE', 'SUSPICIOUS', 'PHISHING'];
+// the bright checker colors from the presentation: what a checker reads and finds in the email is marked in its color
+const MARK = { LINKY: '#5AA9FF', POSTY: '#A78BFA', WORDY: '#FF7EB3', FILO: '#FFB547', MEMO: '#4ADE9B' };
+const crew = (name) => (typeof CREW !== 'undefined' && CREW[name]) || { color: '#A7B2C6', face: '' };
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const img = (name, cls) => { const i = el('img', cls); i.alt = name; if (crew(name).face) i.src = crew(name).face; return i; };
+let timers = [];
+const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+function show(view) {
+  for (const id of ['upload', 'result']) $(id).classList.toggle('hidden', id !== view);
+}
+
+/* ---------- the picture of the email ---------- */
+// the email's own HTML, made harmless: no scripts, forms, frames or refreshes, and links that go nowhere
+function safeHtml(m) {
+  const doc = new DOMParser().parseFromString(m.html || `<pre>${(m.text || m.snippet || '(no text)').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</pre>`, 'text/html');
+  doc.querySelectorAll('script, iframe, object, embed, form, meta, link, base').forEach((x) => x.remove());
+  doc.querySelectorAll('*').forEach((x) => { for (const a of [...x.attributes]) if (/^on/i.test(a.name)) x.removeAttribute(a.name); });
+  doc.querySelectorAll('a[href]').forEach((a) => {
+    let host = '';
+    try { host = new URL(a.getAttribute('href')).hostname.toLowerCase(); } catch (e) { /* mailto, #, broken */ }
+    a.dataset.host = host;
+    a.title = host ? `really goes to ${host}` : '';
+    a.removeAttribute('href');
+    a.style.cursor = 'help';
+  });
+  return doc.documentElement.outerHTML;
+}
+
+function paintFrame(m, images) {
+  const csp = `default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:${images ? ' https: http:' : ''}`;
+  const style = '<style>body{margin:16px;font:14px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#202124;word-wrap:break-word}img{max-width:100%;height:auto}pre{white-space:pre-wrap;font:inherit}'
+    + '.iris-flag{outline:3px solid #F59E42;outline-offset:2px;border-radius:4px;background:rgba(245,158,66,.15)}.iris-flag.crit{outline-color:#F25C54;background:rgba(242,92,84,.15)}</style>';
+  const frame = $('frame');
+  frame.onload = () => {
+    const d = frame.contentDocument;
+    if (d) frame.style.height = Math.min(560, Math.max(220, d.documentElement.scrollHeight + 8)) + 'px';
+    (frame._marks || []).forEach((f) => f());
+  };
+  frame.srcdoc = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}">${style}${safeHtml(m)}`;
+}
+
+// a finding's own words in the email, wrapped in its checker's color (the email window, or the email body frame)
+const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function markText(root, terms, color) {
+  terms = [...new Set(terms.map((t) => t.trim()).filter((t) => t.length > 1))].sort((a, b) => b.length - a.length);
+  if (!root || !terms.length) return 0;
+  const doc = root.ownerDocument;
+  const re = new RegExp(terms.map(escRe).join('|'), 'gi');
+  const walk = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement && !n.parentElement.closest('script,style,mark.hitmark') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  let count = 0;
+  for (const n of nodes) {
+    const text = n.nodeValue;
+    re.lastIndex = 0;
+    if (!re.test(text)) continue;
+    re.lastIndex = 0;
+    const frag = doc.createDocumentFragment();
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      frag.append(text.slice(last, m.index));
+      const mk = doc.createElement('mark');
+      mk.className = 'hitmark';
+      mk.textContent = m[0];
+      mk.style.cssText = `background:color-mix(in srgb, ${color} 22%, transparent);box-shadow:0 0 0 2px ${color};border-radius:3px;color:inherit;padding:0 1px`;
+      frag.append(mk);
+      last = m.index + m[0].length;
+      count++;
+    }
+    frag.append(text.slice(last));
+    n.replaceWith(frag);
+  }
+  return count;
+}
+
+// runs now and again whenever the email frame reloads (e.g. "show images")
+function inFrame(fn) {
+  const frame = $('frame');
+  (frame._marks = frame._marks || []).push(fn);
+  if (frame.contentDocument && frame.contentDocument.body) fn();
+}
+
+function flagLinks(hosts, color) {
+  inFrame(() => {
+    $('frame').contentDocument.querySelectorAll('a[data-host]').forEach((a) => {
+      // a link that wraps a whole block (often the entire email) would outline everything: the link row shows it instead
+      if (!hosts.has(a.dataset.host) || a.getBoundingClientRect().height > 80) return;
+      a.style.cssText += `;outline:2px solid ${color};outline-offset:2px;border-radius:3px;background:color-mix(in srgb, ${color} 15%, transparent)`;
+    });
+  });
+}
+
+// the words a WORDY finding lists after its colon ("Pressure words: payment failed, act now")
+const WORD_LIST = /^(?:Pressure words|Asks for|Money bait|Prize or points bait|Delivery or invoice bait|Look-alike letters from other alphabets): (.+)$/;
+
+function avatarColor(s) {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `hsl(${h} 55% 45%)`;
+}
+
+function build(r) {
+  const m = r.mail;
+  const byChecker = (name) => r.findings.filter((f) => f.checker === name);
+  const name = m.displayName || (m.sender || '?').split('@')[0];
+  $('avatar').textContent = name.trim().charAt(0).toUpperCase() || '?';
+  $('avatar').style.background = avatarColor(m.sender || name);
+  $('fromName').textContent = name;
+  $('fromAddr').textContent = m.sender ? `<${m.sender}>` : '';
+  $('toLine').textContent = m.to && m.to !== '(not read)' ? `to ${m.to}` : '';
+  const when = m.date ? new Date(m.date) : null;
+  $('date').textContent = when && !isNaN(when) ? when.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  $('subject').textContent = m.subject || '(no subject)';
+  const files = $('files');
+  files.replaceChildren(...m.attachments.map((a) => el('span', '', '📎 ' + a)));
+  $('imgBar').classList.toggle('hidden', !/<img/i.test(m.html || ''));
+  $('showImgs').onclick = () => { paintFrame(m, true); $('imgBar').classList.add('hidden'); };
+  $('frame')._marks = [];
+  paintFrame(m, false);
+
+  // the link row: each real destination once
+  const links = $('links');
+  const hosts = [...new Set(m.links.map((l) => l.host).filter(Boolean))];
+  links.replaceChildren(...hosts.slice(0, 12).map((h) => { const p = el('span', 'pill mono', h); p.dataset.host = h; return p; }));
+  $('linkRow').classList.toggle('hidden', !hosts.length);
+
+  // which link addresses LINKY named: the full host, or the domain it belongs to
+  const linkyNames = (byChecker('LINKY').map((f) => f.text).join(' ').toLowerCase().match(/[a-z0-9-]+(?:\.[a-z0-9-]+)+/g)) || [];
+  const flagged = new Set(hosts.filter((h) => linkyNames.some((t) => h === t || h.endsWith('.' + t))));
+  // FILO: the files it named (all of them when a finding names none, e.g. a password written in the email)
+  const filoText = byChecker('FILO').map((f) => f.text).join(' ');
+  const named = [...files.children].filter((c, i) => filoText.includes(m.attachments[i]));
+  // what each checker found, outlined in its color; WORDY's words are marked one by one in lightRow
+  const marks = {
+    POSTY: [$('fromAddr')], MEMO: [$('avatar')],
+    LINKY: [...links.children].filter((p) => flagged.has(p.dataset.host)), FILO: named.length ? named : [...files.children],
+  };
+  const wordyTerms = byChecker('WORDY').flatMap((f) => ((f.text.match(WORD_LIST) || [])[1] || '').split(', ')).filter(Boolean);
+  // what each checker reads while it is looking (lit in its own color), found something or not
+  const zones = {
+    POSTY: [$('head')], MEMO: [$('head')], WORDY: [$('subject'), $('bodyWrap')],
+    LINKY: hosts.length ? [$('linkRow')] : [], FILO: [...files.children],
+  };
+
+  const list = $('checkers');
+  list.replaceChildren();
+  const rows = r.checkers.map((c) => {
+    const fs = byChecker(c.name);
+    const crit = fs.some((f) => f.critical);
+    const pts = fs.reduce((s, f) => s + f.points, 0);
+    const state = crit ? 'crit' : fs.length ? 'hit' : 'clean';
+    const row = el('div', 'checker');
+    row.style.setProperty('--c', crew(c.name).color);
+    const face = el('div', 'face');
+    face.append(crew(c.name).face ? img(c.name) : el('div', 'fallback', c.name[0]));
+    const ok = el('span', 'ok', state === 'clean' ? '✓' : '!');
+    ok.style.background = state === 'clean' ? 'var(--teal)' : state === 'crit' ? 'var(--red)' : crew(c.name).color;
+    if (state === 'hit') ok.style.color = '#fff';
+    face.append(ok);
+    const mid = el('div');
+    const sub = el('div', 'csub', 'waiting');
+    mid.append(el('div', 'cname', c.name), sub);
+    const badge = el('div', 'pts mono', crit ? 'CRITICAL' : fs.length ? '+' + pts : '0');
+    const det = el('div', 'details');
+    for (const f of fs) { const line = el('div', 'f'); line.append(el('span', '', f.text), el('b', 'mono', f.critical ? 'CRITICAL' : '+' + f.points)); det.append(line); }
+    if (!fs.length) det.append(el('div', '', 'Nothing suspicious here.'));
+    det.append(el('div', 'label', 'WHAT IT COMPARED'));
+    const cmp = el('div', 'cmp');
+    for (const x of c.compares) cmp.append(el('div', '', x));
+    det.append(cmp);
+    row.append(face, mid, badge, det);
+    row.onclick = () => row.classList.toggle('open');
+    list.append(row);
+    return {
+      name: c.name, row, state, crit, pts, sub,
+      result: fs.length ? fs[0].text + (fs.length > 1 ? `  (+${fs.length - 1} more)` : '') : 'nothing found',
+      marks: marks[c.name] || [], zone: zones[c.name] || [], color: MARK[c.name] || crew(c.name).color,
+    };
+  });
+
+  // the judge only sees the checkers that found something
+  const sum = $('sum');
+  sum.replaceChildren();
+  const parts = [];
+  const voters = rows.filter((x) => x.state !== 'clean');
+  if (r.math.critical) {
+    const x = voters.find((v) => v.crit);
+    const chip = el('div', 'chip'); chip.style.setProperty('--c', crew(x.name).color);
+    chip.append(img(x.name), el('span', '', `${x.name} · CRITICAL`)); chip.style.color = 'var(--red)';
+    parts.push(chip, el('span', 'op', '→'), Object.assign(el('div', 'chip plain total mono', '100'), { style: 'color:var(--red)' }));
+  } else if (!voters.length) {
+    parts.push(el('div', 'chip plain', 'No checker found anything'), el('span', 'op', '='), el('div', 'chip plain total mono', '0'));
+  } else {
+    voters.forEach((x, i) => {
+      if (i) parts.push(el('span', 'op', '+'));
+      const chip = el('div', 'chip'); chip.style.setProperty('--c', crew(x.name).color);
+      chip.append(img(x.name), el('span', 'mono', '+' + x.pts));
+      parts.push(chip);
+    });
+    if (r.math.bonus) parts.push(el('span', 'op', '+'), el('div', 'chip plain mono', `${r.math.bonus} · ${voters.length} agree`));
+    parts.push(el('span', 'op', '='), el('div', 'chip plain total mono', String(r.score)));
+  }
+  sum.append(...parts);
+  const v = VERDICTS[r.verdict];
+  $('stamp').style.borderColor = $('stamp').style.outlineColor = $('stamp').style.color = v.c;
+  $('stampName').textContent = r.verdict;
+  $('stampRange').textContent = v.range;
+  $('advice').textContent = v.advice;
+  $('advice').style.color = v.c;
+  return { rows, parts, flagged, wordyTerms };
+}
+
+function play(r, animate = true) {
+  timers.forEach(clearTimeout); timers = [];
+  show('result');
+  $('again').classList.toggle('hidden', !window.IRIS_ENDPOINT);
+  $('skip').classList.remove('hidden');
+  const { rows, parts, flagged, wordyTerms } = build(r);
+  const v = VERDICTS[r.verdict];
+  const status = $('status');
+  status.classList.remove('hidden');
+  status.querySelector('.dot').style.cssText = '';
+  $('statusText').textContent = 'Scanning…';
+  $('statusText').style.color = '';
+  for (const id of ['mail', 'judge']) $(id).classList.remove('on');
+  $('court').classList.remove('hit', 'shake');
+  $('gavel').classList.remove('up', 'down');
+  $('needle').style.left = '2%';
+  $('needleNum').textContent = '0';
+  document.querySelectorAll('.zones div').forEach((z) => z.classList.remove('lit'));
+  $('judgeFace').src = crew('JUDGE').face;
+  // the email's header, subject, body and link row stay between scans: clear the last scan's colors
+  for (const id of ['head', 'subject', 'bodyWrap', 'linkRow', 'fromAddr', 'avatar']) { $(id).classList.remove('scanning', 'flag', 'ring', 'crit'); $(id).style.removeProperty('--fc'); }
+
+  const lightRow = (x) => {
+    x.row.classList.remove('look');
+    x.zone.forEach((z) => z.classList.remove('scanning'));
+    x.row.classList.add('on', x.state);
+    x.sub.textContent = x.result;
+    if (x.state === 'clean') return;
+    const color = x.color; // a critical finding too: the card says CRITICAL in red, the mark keeps the checker's color
+    // the avatar keeps its own color, so MEMO rings it instead of tinting it
+    x.marks.forEach((m) => { m.style.setProperty('--fc', color); m.classList.add(m.id === 'avatar' ? 'ring' : 'flag'); });
+    if (x.name === 'LINKY') flagLinks(flagged, color);
+    if (x.name === 'WORDY') {
+      // the words it found; when it names none (hidden characters, a locked file's password) the whole body is its finding
+      markText($('subject'), wordyTerms, color);
+      if (wordyTerms.length) inFrame(() => markText($('frame').contentDocument.body, wordyTerms, color));
+      else { $('bodyWrap').style.setProperty('--fc', color); $('bodyWrap').classList.add('flag'); }
+    }
+  };
+  const lookRow = (x) => {
+    x.row.classList.add('look'); x.sub.textContent = 'looking';
+    x.zone.forEach((z) => { z.style.setProperty('--sc', x.color); z.classList.add('scanning'); });
+    if (x.name === 'WORDY') { const b = $('beam'); b.style.setProperty('--bc', x.color); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+  };
+  const judge = () => {
+    $('judge').classList.add('on');
+    $('needle').style.left = Math.min(97, Math.max(3, r.score)) + '%';
+    $('needleNum').style.color = v.c; $('needleTip').setAttribute('fill', v.c);
+    document.querySelectorAll('.zones div')[ORDER.indexOf(r.verdict)].classList.add('lit');
+  };
+  const finish = () => {
+    timers.forEach(clearTimeout); timers = [];
+    $('mail').classList.add('on');
+    rows.forEach(lightRow);
+    parts.forEach((p) => p.classList.add('in'));
+    judge();
+    $('needleNum').textContent = r.score;
+    $('court').classList.add('hit');
+    status.querySelector('.dot').style.cssText = `background:${v.c};animation:none`;
+    $('statusText').textContent = `${r.verdict} · ${r.score}/100`;
+    $('statusText').style.color = v.c;
+    $('skip').classList.add('hidden');
+  };
+  $('skip').onclick = finish;
+  if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+
+  at(150, () => $('mail').classList.add('on'));
+  const STEP = 850;
+  rows.forEach((x, i) => {
+    at(900 + i * STEP, () => lookRow(x));
+    at(900 + i * STEP + STEP - 150, () => lightRow(x));
+  });
+  const tJudge = 900 + rows.length * STEP + 250;
+  at(tJudge, () => $('judge').classList.add('on'));
+  parts.forEach((p, i) => at(tJudge + 300 + i * 220, () => p.classList.add('in')));
+  const tMeter = tJudge + 400 + parts.length * 220;
+  at(tMeter, () => {
+    judge();
+    let n = 0; const step = Math.max(1, Math.round(r.score / 25));
+    const tick = setInterval(() => { n = Math.min(r.score, n + step); $('needleNum').textContent = n; if (n >= r.score) clearInterval(tick); }, 40);
+    timers.push(tick);
+  });
+  at(tMeter + 1300, () => $('gavel').classList.add('up'));
+  at(tMeter + 1800, () => $('gavel').classList.add('down'));
+  at(tMeter + 1990, () => { $('court').classList.add('hit', 'shake'); });
+  at(tMeter + 2500, finish);
+}
+
+/* ---------- upload: the crew on a break ---------- */
+const LENS = '<svg class="lens" viewBox="0 0 34 34"><circle cx="13" cy="13" r="9" fill="rgba(255,255,255,.18)" stroke="#EEF1F6" stroke-width="3"/><path d="M20 20 L31 31" stroke="#EEF1F6" stroke-width="4" stroke-linecap="round"/></svg>';
+const BREAK = [
+  { name: 'LINKY', cls: 'knit', doing: 'knitting', work: 'checking the links', props:
+    '<svg class="prop" style="right:-34px;bottom:-6px" width="64" height="60" viewBox="0 0 64 60"><g class="needles"><path d="M10 52 L44 8" stroke="#C9A36B" stroke-width="3" stroke-linecap="round"/><path d="M50 52 L18 10" stroke="#C9A36B" stroke-width="3" stroke-linecap="round"/></g><path d="M26 34 q6 8 12 0 q-6 -8 -12 0z" fill="#E0567A"/></svg>'
+    + '<svg class="prop yarn" style="left:-40px;bottom:-4px" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="#E0567A"/><path d="M6 12 q11 6 22 0 M5 19 q12 7 24 0 M10 26 q8 4 15 0" stroke="#B83A5C" stroke-width="2" fill="none"/></svg>' },
+  { name: 'POSTY', cls: 'sleep', doing: 'asleep', work: 'checking the sender', props:
+    '<svg class="prop" style="left:-14px;bottom:-14px" width="114" height="26" viewBox="0 0 114 26"><ellipse cx="57" cy="14" rx="54" ry="11" fill="#E8ECF4"/><ellipse cx="57" cy="11" rx="46" ry="6" fill="#FFFFFF" opacity=".6"/></svg>'
+    + '<span class="z" style="right:-6px;top:-6px">Z</span><span class="z" style="right:-6px;top:-6px">Z</span><span class="z" style="right:-6px;top:-6px">z</span>' },
+  { name: 'WORDY', cls: 'game', doing: 'on the PlayStation', work: 'reading the words', props:
+    '<svg class="prop tv" style="left:-46px;top:-6px" width="40" height="34" viewBox="0 0 40 34"><rect x="1" y="1" width="38" height="26" rx="3" fill="#0B1220" stroke="#5F6B80" stroke-width="2"/><rect class="scr" x="5" y="5" width="30" height="18" rx="1" fill="#3A7BD5"/><path d="M14 32 h12" stroke="#5F6B80" stroke-width="3"/></svg>'
+    + '<svg class="prop" style="left:13px;bottom:-22px" width="60" height="34" viewBox="0 0 60 34"><path d="M10 6 h40 q8 0 9 10 l1 10 q0 6 -6 6 q-4 0 -7 -6 l-2 -4 h-30 l-2 4 q-3 6 -7 6 q-6 0 -6 -6 l1 -10 q1 -10 9 -10z" fill="#1E2A45" stroke="#A7B2C6" stroke-width="2"/><circle cx="17" cy="15" r="3" fill="#A7B2C6"/><circle class="btn" cx="43" cy="12" r="2.5" fill="#4CE0B3"/><circle class="btn b2" cx="48" cy="17" r="2.5" fill="#F25C54"/></svg>' },
+  { name: 'FILO', cls: 'coffee', doing: 'having coffee', work: 'opening the files', props:
+    '<svg class="prop" style="right:-30px;bottom:-4px" width="40" height="52" viewBox="0 0 40 52"><g class="steam"><path d="M12 14 q-4 -5 0 -10 q4 -5 0 -10" stroke="#A7B2C6" stroke-width="2" fill="none"/><path d="M22 14 q-4 -5 0 -10 q4 -5 0 -10" stroke="#A7B2C6" stroke-width="2" fill="none"/></g><rect x="4" y="18" width="26" height="30" rx="5" fill="#F5F0E6"/><path d="M30 24 q9 0 9 8 q0 8 -9 8" stroke="#F5F0E6" stroke-width="4" fill="none"/><rect x="4" y="18" width="26" height="6" rx="3" fill="#6B4425"/></svg>' },
+  { name: 'MEMO', cls: 'music', doing: 'listening to music', work: 'looking at past scans', props:
+    '<svg class="prop" style="left:-8px;top:-10px" width="102" height="66" viewBox="0 0 102 66"><path d="M10 52 q0 -48 41 -48 q41 0 41 48" stroke="#2B2F3A" stroke-width="6" fill="none"/><rect x="2" y="40" width="16" height="24" rx="6" fill="#1F9E64"/><rect x="84" y="40" width="16" height="24" rx="6" fill="#1F9E64"/></svg>'
+    + '<span class="note" style="left:-4px;top:4px">♪</span><span class="note" style="left:-4px;top:4px">♫</span>' },
+  { name: 'JUDGE', cls: 'read', doing: 'reading the paper', work: 'waiting to decide', props:
+    '<svg class="prop paper" style="left:6px;bottom:-24px" width="74" height="52" viewBox="0 0 74 52"><path d="M2 6 l34 -4 v46 l-34 4z" fill="#F4F1EA" stroke="#C9C2B4"/><path d="M36 2 l36 4 v46 l-36 -4z" fill="#ECE8DE" stroke="#C9C2B4"/><path d="M7 12 l24 -3 M7 18 l24 -3 M7 24 l18 -2 M41 9 l26 3 M41 15 l26 3 M41 21 l20 2 M41 27 l26 3" stroke="#9A9282" stroke-width="2"/></svg>' },
+];
+
+function sleepAgain() {
+  const room = $('room');
+  room.classList.remove('awake', 'working', 'leaving');
+  $('roomLabel').textContent = 'THE CREW IS ON A BREAK';
+  $('roomTitle').textContent = 'Drop an email file to wake them up';
+  $('cta').classList.remove('hidden');
+  document.querySelectorAll('.spot').forEach((s, i) => { s.querySelector('.doing').textContent = BREAK[i].doing; });
+}
+
+function setupUpload() {
+  show('upload');
+  $('crew').replaceChildren(...BREAK.map((b) => {
+    const spot = el('div', 'spot ' + b.cls);
+    spot.style.setProperty('--c', crew(b.name).color);
+    const who = el('div', 'who');
+    who.append(img(b.name));
+    who.insertAdjacentHTML('beforeend', b.props + LENS + '<span class="bang">!</span>');
+    spot.append(who, el('div', 'name', b.name), el('div', 'doing', b.doing));
+    return spot;
+  }));
+  sleepAgain();
+
+  const room = $('room');
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const scanFile = async (file) => {
+    if (!file) return;
+    $('err').textContent = '';
+    // wake up: drop the hobbies, jump, then get to work; the scan runs on the server meanwhile
+    room.classList.add('awake');
+    $('cta').classList.add('hidden');
+    $('roomLabel').textContent = 'EMAIL RECEIVED';
+    $('roomTitle').textContent = 'Everybody up!';
+    const request = file.arrayBuffer()
+      .then((buf) => fetch(window.IRIS_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: buf }))
+      .then(async (res) => { if (!res.ok) throw new Error(await res.text()); return res.json(); });
+    await wait(900);
+    room.classList.add('working');
+    $('roomTitle').textContent = `Checking ${file.name}`;
+    document.querySelectorAll('.spot').forEach((s, i) => { s.querySelector('.doing').textContent = BREAK[i].work; });
+    try {
+      const [result] = await Promise.all([request, wait(1500)]);
+      room.classList.add('leaving');
+      await wait(450);
+      play(result);
+    } catch (e) {
+      sleepAgain();
+      $('err').textContent = 'Scan failed: ' + e.message;
+    }
+    $('file').value = '';
+  };
+  $('pick').onclick = () => $('file').click();
+  $('file').onchange = () => scanFile($('file').files[0]);
+  room.ondragover = (e) => { e.preventDefault(); room.classList.add('over'); };
+  room.ondragleave = () => room.classList.remove('over');
+  room.ondrop = (e) => { e.preventDefault(); room.classList.remove('over'); scanFile(e.dataTransfer.files[0]); };
+  $('again').onclick = () => { $('status').classList.add('hidden'); sleepAgain(); show('upload'); };
+}
+
+setupUpload();
+</script>
+</body>
+</html>

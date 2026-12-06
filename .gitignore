@@ -1,0 +1,17 @@
+# lists downloaded by data/update_lists.js
+data/*.txt
+data/*.dat
+gmail/data.js
+gmail/dist/
+# the scan history
+*.db
+node_modules/
+.env
+# Terraform: state (has the CloudFront secret and the Safe Browsing key), local settings, the code zip
+*.tfstate*
+.terraform/
+terraform.tfvars
+aws/app/build/
+# local tool settings
+.DS_Store
+.impeccable/
