@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every JS file parses
+        run: for f in $(git ls-files '*.js'); do node --check "$f"; done
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Format
+        run: terraform fmt -check -recursive aws
+      - name: Validate aws/database
+        run: terraform -chdir=aws/database init -backend=false && terraform -chdir=aws/database validate
+      - name: Validate aws/app
+        run: terraform -chdir=aws/app init -backend=false && terraform -chdir=aws/app validate

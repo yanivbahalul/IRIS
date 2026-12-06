@@ -1,0 +1,90 @@
+#!/bin/bash
+# Runs once when the server boots. IRIS code version: ${app_md5}
+set -euxo pipefail
+
+dnf install -y jq unzip amazon-cloudwatch-agent
+
+# Node.js (IRIS needs 22.5+)
+curl -fsSL https://nodejs.org/dist/v${node_version}/node-v${node_version}-linux-x64.tar.xz | tar -xJ -C /opt
+ln -sf /opt/node-v${node_version}-linux-x64/bin/node /usr/local/bin/node
+ln -sf /opt/node-v${node_version}-linux-x64/bin/npm /usr/local/bin/npm
+
+# the code, its one package (pg), today's public lists, and the RDS certificate bundle
+useradd --system --home /opt/iris iris || true
+aws s3 cp "${app_zip}" /tmp/iris.zip --region ${region}
+mkdir -p /opt/iris && unzip -oq /tmp/iris.zip -d /opt/iris
+cd /opt/iris
+npm ci --omit=dev --no-audit --no-fund
+mkdir -p gmail   # update_lists.js also writes the add-on's copy there
+node data/update_lists.js
+curl -fsSL https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -o /opt/iris/rds-ca.pem
+# the start script (aws/app/start.sh) is not in the code zip: it is part of the AWS setup
+cat > /opt/iris/start.sh <<'START'
+${start_sh}
+START
+chmod +x /opt/iris/start.sh
+chown -R iris:iris /opt/iris
+mkdir -p /var/log/iris && chown iris:iris /var/log/iris
+
+# settings that are not secret; the secrets themselves are read by start.sh at start
+cat > /etc/iris.env <<'ENV'
+PORT=8080
+IRIS_SERVER=${server}
+AWS_REGION=${region}
+DB_HOST=${db_host}
+DB_NAME=${db_name}
+DB_CA_FILE=/opt/iris/rds-ca.pem
+DB_SECRET_ARN=${db_secret_arn}
+SB_SECRET_ARN=${sb_secret_arn}
+CACHE_URL=${cache_url}
+ENV
+
+cat > /etc/systemd/system/iris.service <<'UNIT'
+[Unit]
+Description=IRIS phishing scanner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=iris
+WorkingDirectory=/opt/iris
+EnvironmentFile=/etc/iris.env
+ExecStart=/opt/iris/start.sh
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/iris/app.log
+StandardError=append:/var/log/iris/app.log
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now iris
+
+# every log line goes to CloudWatch Logs, one stream per server; memory and disk use go to CloudWatch metrics
+# (EC2 itself reports CPU, but not memory or disk)
+cat > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'CW'
+{
+  "metrics": {
+    "namespace": "IRIS/System",
+    "append_dimensions": { "InstanceId": "$${aws:InstanceId}" },
+    "aggregation_dimensions": [["InstanceId"]],
+    "metrics_collected": {
+      "mem": { "measurement": ["mem_used_percent"], "metrics_collection_interval": 60 },
+      "disk": { "measurement": ["used_percent"], "resources": ["/"], "metrics_collection_interval": 60 }
+    }
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          { "file_path": "/var/log/iris/app.log", "log_group_name": "${log_group}", "log_stream_name": "server-${server}" }
+        ]
+      }
+    }
+  }
+}
+CW
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s \
+  -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Starts IRIS on an AWS server. The secrets are read here with the server's IAM role:
+# they live only in the memory of the running process, never in a file or in Git.
+set -euo pipefail
+cd /opt/iris
+
+secret() { aws secretsmanager get-secret-value --region "$AWS_REGION" --secret-id "$1" --query SecretString --output text; }
+
+db=$(secret "$DB_SECRET_ARN")
+DB_USER=$(jq -r .username <<<"$db")
+DB_PASSWORD=$(jq -r .password <<<"$db")
+export DB_USER DB_PASSWORD
+
+# no key yet means IRIS runs without Safe Browsing; RDAP needs no key
+SAFE_BROWSING_KEY=$(secret "$SB_SECRET_ARN" 2>/dev/null || true)
+export SAFE_BROWSING_KEY
+
+exec node server.js

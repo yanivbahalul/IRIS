@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250">
+  <style>
+    .sans { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: Consolas, Menlo, 'Courier New', monospace; }
+    @keyframes beam  { 0% { transform: translateY(0); opacity: 0 } 8% { opacity: .9 } 45% { transform: translateY(150px); opacity: .9 } 52%, 100% { transform: translateY(150px); opacity: 0 } }
+    @keyframes mark  { 0%, 22% { opacity: 0 } 28%, 88% { opacity: 1 } 96%, 100% { opacity: 0 } }
+    @keyframes mark2 { 0%, 34% { opacity: 0 } 40%, 88% { opacity: 1 } 96%, 100% { opacity: 0 } }
+    @keyframes stamp { 0%, 52% { opacity: 0; transform: rotate(-8deg) scale(1.7) } 58% { opacity: 1; transform: rotate(-8deg) scale(1) } 88% { opacity: 1; transform: rotate(-8deg) scale(1) } 96%, 100% { opacity: 0; transform: rotate(-8deg) scale(1) } }
+    .beam  { animation: beam 7s ease-in-out infinite; }
+    .mark  { animation: mark 7s infinite; }
+    .mark2 { animation: mark2 7s infinite; }
+    .stamp { animation: stamp 7s cubic-bezier(.2,1.4,.4,1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes p0 { 0%, 6% { opacity: .38 } 11%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p0 { animation: p0 7s ease-out infinite; }
+@keyframes p1 { 0%, 13% { opacity: .38 } 18%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p1 { animation: p1 7s ease-out infinite; }
+@keyframes p2 { 0%, 20% { opacity: .38 } 25%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p2 { animation: p2 7s ease-out infinite; }
+@keyframes p3 { 0%, 27% { opacity: .38 } 32%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p3 { animation: p3 7s ease-out infinite; }
+@keyframes p4 { 0%, 34% { opacity: .38 } 39%, 90% { opacity: 1 } 97%, 100% { opacity: .38 } }
+.p4 { animation: p4 7s ease-out infinite; }
+    @keyframes glint { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+    .glint { animation: glint 2.4s ease-in-out infinite; }
+  </style>
+  <defs>
+
+<linearGradient id="p0" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2C6BC0"/><stop offset="1" stop-color="#6794D1"/></linearGradient>
+<linearGradient id="p1" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E46C7"/><stop offset="1" stop-color="#8B79D6"/></linearGradient>
+<linearGradient id="p2" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CC4B85"/><stop offset="1" stop-color="#DA7DA7"/></linearGradient>
+<linearGradient id="p3" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C98316"/><stop offset="1" stop-color="#D8A557"/></linearGradient>
+<linearGradient id="p4" x1="0" y1="0" x2="0" y2="-170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1F9E64"/><stop offset="1" stop-color="#5DB98F"/></linearGradient>
+<radialGradient id="iris" cx="0" cy="0" r="50" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="#2FB98F"/><stop offset=".75" stop-color="#4CE0B3"/><stop offset="1" stop-color="#9AF0D3"/></radialGradient>
+
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4CE0B3" stop-opacity="0"/><stop offset=".5" stop-color="#4CE0B3" stop-opacity=".55"/><stop offset="1" stop-color="#4CE0B3" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card"><rect x="500" y="40" width="360" height="170" rx="12"/></clipPath>
+  </defs>
+  <rect width="900" height="250" rx="18" fill="#0F1626"/>
+
+  <!-- the logo: five petals are the five checkers (same colors as in the app); they light up as the email is scanned -->
+  <g transform="translate(118 125) scale(.424)">
+<g transform="rotate(36)"><g class="p p0"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p0)"/><path d="M0 -46 L0 -138" stroke="#A0BCE2" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(108)"><g class="p p1"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p1)"/><path d="M0 -46 L0 -138" stroke="#B6ABE5" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(180)"><g class="p p2"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p2)"/><path d="M0 -46 L0 -138" stroke="#E8AEC8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(252)"><g class="p p3"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p3)"/><path d="M0 -46 L0 -138" stroke="#E6C796" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<g transform="rotate(324)"><g class="p p4"><path d="M0 -12 C -62 -42 -84 -132 -40 -160 C -20 -172 -6 -160 0 -150 C 6 -160 20 -172 40 -160 C 84 -132 62 -42 0 -12 Z" fill="url(#p4)"/><path d="M0 -46 L0 -138" stroke="#9AD3B9" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+    <circle r="58" fill="#0F1626"/>
+    <circle r="50" fill="url(#iris)"/>
+    <circle r="50" fill="none" stroke="#0F1626" stroke-width="3" opacity=".35"/>
+    <circle r="21" fill="#0F1626"/>
+    <circle class="glint" cx="-15" cy="-17" r="8" fill="#FFFFFF"/>
+    <circle cx="13" cy="12" r="3.5" fill="#FFFFFF" opacity=".5"/>
+  </g>
+
+  <text x="212" y="108" class="sans" font-size="56" font-weight="700" fill="#EEF1F6" letter-spacing="3">IRIS</text>
+  <text x="214" y="138" class="sans" font-size="16" fill="#A7B2C6">Inbox Risk Inspection System</text>
+  <text x="214" y="178" class="sans" font-size="19" font-weight="600" fill="#4CE0B3">spots what a person can't see</text>
+  <text x="214" y="204" class="sans" font-size="13" fill="#5F6B80">5 checkers · one verdict · every reason</text>
+
+  <rect x="500" y="40" width="360" height="170" rx="12" fill="#182238" stroke="#2A3958"/>
+  <g class="mono" font-size="13">
+    <text x="520" y="70" fill="#A7B2C6">From:</text>
+    <text x="566" y="70" fill="#EEF1F6" textLength="162.8" lengthAdjust="spacingAndGlyphs">"PayPal" &lt;support@paypa</text>
+    <text x="728.8" y="70" fill="#EEF1F6" textLength="7.4" lengthAdjust="spacingAndGlyphs">1</text>
+    <text x="736.2" y="70" fill="#EEF1F6" textLength="37" lengthAdjust="spacingAndGlyphs">.com&gt;</text>
+    <text x="520" y="94" fill="#A7B2C6">Subject:</text>
+    <text x="590" y="94" fill="#EEF1F6">Your account is suspended</text>
+  </g>
+  <rect x="520" y="114" width="300" height="7" rx="3.5" fill="#2A3958"/>
+  <rect x="520" y="130" width="250" height="7" rx="3.5" fill="#2A3958"/>
+  <rect x="520" y="152" width="150" height="26" rx="13" fill="#1E2A45" stroke="#4A5F8C"/>
+  <text x="595" y="170" class="mono" font-size="12" fill="#EEF1F6" text-anchor="middle">www.paypal.com</text>
+
+  <g class="mark">
+    <rect x="726" y="56" width="13" height="19" rx="3" fill="none" stroke="#F59E42" stroke-width="2"/>
+    <text x="732.5" y="33" class="sans" font-size="12" font-weight="600" fill="#F59E42" text-anchor="middle">1, not l</text>
+  </g>
+  <g class="mark2">
+    <rect x="517" y="149" width="156" height="32" rx="16" fill="none" stroke="#F59E42" stroke-width="2"/>
+    <text x="682" y="170" class="sans" font-size="12" font-weight="600" fill="#F59E42">→ really goes to 185.23.4.11</text>
+  </g>
+
+  <g clip-path="url(#card)"><rect class="beam" x="500" y="20" width="360" height="40" fill="url(#g)"/></g>
+
+  <g class="stamp">
+    <rect x="690" y="186" width="160" height="44" rx="8" fill="#0F1626" stroke="#F25C54" stroke-width="3"/>
+    <text x="770" y="215" class="sans" font-size="19" font-weight="800" fill="#F25C54" text-anchor="middle" letter-spacing="1">PHISHING 100</text>
+  </g>
+</svg>

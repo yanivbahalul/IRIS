@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Scans go to both servers. Server A stops: EventBridge emails within seconds, the load balancer sends everything to server B, and CloudWatch shows 1 healthy server. Server A comes back: EventBridge emails again, and 2 are healthy.">
+<style>
+.sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.mono{font-family:Consolas,Menlo,'Courier New',monospace}
+@keyframes a1 { 0% { opacity:1 } 30% { opacity:1 } 31.5% { opacity:0 } 100% { opacity:0 } }
+.a1{animation:a1 14s linear infinite}
+@keyframes a2 { 0% { opacity:0 } 64.5% { opacity:0 } 66% { opacity:1 } 100% { opacity:1 } }
+.a2{animation:a2 14s linear infinite}
+@keyframes a3 { 0% { opacity:0 } 28.5% { opacity:0 } 30% { opacity:1 } 66% { opacity:1 } 67.5% { opacity:0 } 100% { opacity:0 } }
+.a3{animation:a3 14s linear infinite}
+@keyframes a4 { 0% { transform:translate(0px,0px);opacity:0 } 0.8% { transform:translate(0px,0px);opacity:0 } 1% { transform:translate(0px,0px);opacity:1 } 3.5% { transform:translate(70px,0px);opacity:1 } 4.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a4{animation:a4 14s linear infinite}
+@keyframes a5 { 0% { transform:translate(0px,0px);opacity:0 } 3.3% { transform:translate(0px,0px);opacity:0 } 3.5% { transform:translate(0px,0px);opacity:1 } 4.37% { transform:translate(60px,0px);opacity:1 } 5.28% { transform:translate(60px,-63px);opacity:1 } 6% { transform:translate(110px,-63px);opacity:1 } 7% { transform:translate(110px,-63px);opacity:0 } 100% { transform:translate(110px,-63px);opacity:0 } }
+.a5{animation:a5 14s linear infinite}
+@keyframes a6 { 0% { transform:translate(0px,0px);opacity:0 } 4.8% { transform:translate(0px,0px);opacity:0 } 5% { transform:translate(0px,0px);opacity:1 } 7.5% { transform:translate(70px,0px);opacity:1 } 8.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a6{animation:a6 14s linear infinite}
+@keyframes a7 { 0% { transform:translate(0px,0px);opacity:0 } 7.3% { transform:translate(0px,0px);opacity:0 } 7.5% { transform:translate(0px,0px);opacity:1 } 8.35% { transform:translate(60px,0px);opacity:1 } 9.29% { transform:translate(60px,67px);opacity:1 } 10% { transform:translate(110px,67px);opacity:1 } 11% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a7{animation:a7 14s linear infinite}
+@keyframes a8 { 0% { transform:translate(0px,0px);opacity:0 } 8.8% { transform:translate(0px,0px);opacity:0 } 9% { transform:translate(0px,0px);opacity:1 } 11.5% { transform:translate(70px,0px);opacity:1 } 12.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a8{animation:a8 14s linear infinite}
+@keyframes a9 { 0% { transform:translate(0px,0px);opacity:0 } 11.3% { transform:translate(0px,0px);opacity:0 } 11.5% { transform:translate(0px,0px);opacity:1 } 12.37% { transform:translate(60px,0px);opacity:1 } 13.28% { transform:translate(60px,-63px);opacity:1 } 14% { transform:translate(110px,-63px);opacity:1 } 15% { transform:translate(110px,-63px);opacity:0 } 100% { transform:translate(110px,-63px);opacity:0 } }
+.a9{animation:a9 14s linear infinite}
+@keyframes a10 { 0% { transform:translate(0px,0px);opacity:0 } 12.8% { transform:translate(0px,0px);opacity:0 } 13% { transform:translate(0px,0px);opacity:1 } 15.5% { transform:translate(70px,0px);opacity:1 } 16.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a10{animation:a10 14s linear infinite}
+@keyframes a11 { 0% { transform:translate(0px,0px);opacity:0 } 15.3% { transform:translate(0px,0px);opacity:0 } 15.5% { transform:translate(0px,0px);opacity:1 } 16.35% { transform:translate(60px,0px);opacity:1 } 17.29% { transform:translate(60px,67px);opacity:1 } 18% { transform:translate(110px,67px);opacity:1 } 19% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a11{animation:a11 14s linear infinite}
+@keyframes a12 { 0% { transform:translate(0px,0px);opacity:0 } 16.8% { transform:translate(0px,0px);opacity:0 } 17% { transform:translate(0px,0px);opacity:1 } 19.5% { transform:translate(70px,0px);opacity:1 } 20.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a12{animation:a12 14s linear infinite}
+@keyframes a13 { 0% { transform:translate(0px,0px);opacity:0 } 19.3% { transform:translate(0px,0px);opacity:0 } 19.5% { transform:translate(0px,0px);opacity:1 } 20.37% { transform:translate(60px,0px);opacity:1 } 21.28% { transform:translate(60px,-63px);opacity:1 } 22% { transform:translate(110px,-63px);opacity:1 } 23% { transform:translate(110px,-63px);opacity:0 } 100% { transform:translate(110px,-63px);opacity:0 } }
+.a13{animation:a13 14s linear infinite}
+@keyframes a14 { 0% { transform:translate(0px,0px);opacity:0 } 20.8% { transform:translate(0px,0px);opacity:0 } 21% { transform:translate(0px,0px);opacity:1 } 23.5% { transform:translate(70px,0px);opacity:1 } 24.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a14{animation:a14 14s linear infinite}
+@keyframes a15 { 0% { transform:translate(0px,0px);opacity:0 } 23.3% { transform:translate(0px,0px);opacity:0 } 23.5% { transform:translate(0px,0px);opacity:1 } 24.35% { transform:translate(60px,0px);opacity:1 } 25.29% { transform:translate(60px,67px);opacity:1 } 26% { transform:translate(110px,67px);opacity:1 } 27% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a15{animation:a15 14s linear infinite}
+@keyframes a16 { 0% { transform:translate(0px,0px);opacity:0 } 24.8% { transform:translate(0px,0px);opacity:0 } 25% { transform:translate(0px,0px);opacity:1 } 27.5% { transform:translate(70px,0px);opacity:1 } 28.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a16{animation:a16 14s linear infinite}
+@keyframes a17 { 0% { transform:translate(0px,0px);opacity:0 } 27.3% { transform:translate(0px,0px);opacity:0 } 27.5% { transform:translate(0px,0px);opacity:1 } 28.37% { transform:translate(60px,0px);opacity:1 } 29.28% { transform:translate(60px,-63px);opacity:1 } 30% { transform:translate(110px,-63px);opacity:1 } 31% { transform:translate(110px,-63px);opacity:0 } 100% { transform:translate(110px,-63px);opacity:0 } }
+.a17{animation:a17 14s linear infinite}
+@keyframes a18 { 0% { transform:translate(0px,0px);opacity:0 } 28.8% { transform:translate(0px,0px);opacity:0 } 29% { transform:translate(0px,0px);opacity:1 } 31.5% { transform:translate(70px,0px);opacity:1 } 32.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a18{animation:a18 14s linear infinite}
+@keyframes a19 { 0% { transform:translate(0px,0px);opacity:0 } 31.3% { transform:translate(0px,0px);opacity:0 } 31.5% { transform:translate(0px,0px);opacity:1 } 32.35% { transform:translate(60px,0px);opacity:1 } 33.29% { transform:translate(60px,67px);opacity:1 } 34% { transform:translate(110px,67px);opacity:1 } 35% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a19{animation:a19 14s linear infinite}
+@keyframes a20 { 0% { transform:translate(0px,0px);opacity:0 } 32.8% { transform:translate(0px,0px);opacity:0 } 33% { transform:translate(0px,0px);opacity:1 } 35.5% { transform:translate(70px,0px);opacity:1 } 36.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a20{animation:a20 14s linear infinite}
+@keyframes a21 { 0% { transform:translate(0px,0px);opacity:0 } 35.3% { transform:translate(0px,0px);opacity:0 } 35.5% { transform:translate(0px,0px);opacity:1 } 36.35% { transform:translate(60px,0px);opacity:1 } 37.29% { transform:translate(60px,67px);opacity:1 } 38% { transform:translate(110px,67px);opacity:1 } 39% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a21{animation:a21 14s linear infinite}
+@keyframes a22 { 0% { transform:translate(0px,0px);opacity:0 } 36.8% { transform:translate(0px,0px);opacity:0 } 37% { transform:translate(0px,0px);opacity:1 } 39.5% { transform:translate(70px,0px);opacity:1 } 40.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a22{animation:a22 14s linear infinite}
+@keyframes a23 { 0% { transform:translate(0px,0px);opacity:0 } 39.3% { transform:translate(0px,0px);opacity:0 } 39.5% { transform:translate(0px,0px);opacity:1 } 40.35% { transform:translate(60px,0px);opacity:1 } 41.29% { transform:translate(60px,67px);opacity:1 } 42% { transform:translate(110px,67px);opacity:1 } 43% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a23{animation:a23 14s linear infinite}
+@keyframes a24 { 0% { transform:translate(0px,0px);opacity:0 } 40.8% { transform:translate(0px,0px);opacity:0 } 41% { transform:translate(0px,0px);opacity:1 } 43.5% { transform:translate(70px,0px);opacity:1 } 44.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a24{animation:a24 14s linear infinite}
+@keyframes a25 { 0% { transform:translate(0px,0px);opacity:0 } 43.3% { transform:translate(0px,0px);opacity:0 } 43.5% { transform:translate(0px,0px);opacity:1 } 44.35% { transform:translate(60px,0px);opacity:1 } 45.29% { transform:translate(60px,67px);opacity:1 } 46% { transform:translate(110px,67px);opacity:1 } 47% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a25{animation:a25 14s linear infinite}
+@keyframes a26 { 0% { transform:translate(0px,0px);opacity:0 } 44.8% { transform:translate(0px,0px);opacity:0 } 45% { transform:translate(0px,0px);opacity:1 } 47.5% { transform:translate(70px,0px);opacity:1 } 48.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a26{animation:a26 14s linear infinite}
+@keyframes a27 { 0% { transform:translate(0px,0px);opacity:0 } 47.3% { transform:translate(0px,0px);opacity:0 } 47.5% { transform:translate(0px,0px);opacity:1 } 48.35% { transform:translate(60px,0px);opacity:1 } 49.29% { transform:translate(60px,67px);opacity:1 } 50% { transform:translate(110px,67px);opacity:1 } 51% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a27{animation:a27 14s linear infinite}
+@keyframes a28 { 0% { transform:translate(0px,0px);opacity:0 } 48.8% { transform:translate(0px,0px);opacity:0 } 49% { transform:translate(0px,0px);opacity:1 } 51.5% { transform:translate(70px,0px);opacity:1 } 52.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a28{animation:a28 14s linear infinite}
+@keyframes a29 { 0% { transform:translate(0px,0px);opacity:0 } 51.3% { transform:translate(0px,0px);opacity:0 } 51.5% { transform:translate(0px,0px);opacity:1 } 52.35% { transform:translate(60px,0px);opacity:1 } 53.29% { transform:translate(60px,67px);opacity:1 } 54% { transform:translate(110px,67px);opacity:1 } 55% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a29{animation:a29 14s linear infinite}
+@keyframes a30 { 0% { transform:translate(0px,0px);opacity:0 } 52.8% { transform:translate(0px,0px);opacity:0 } 53% { transform:translate(0px,0px);opacity:1 } 55.5% { transform:translate(70px,0px);opacity:1 } 56.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a30{animation:a30 14s linear infinite}
+@keyframes a31 { 0% { transform:translate(0px,0px);opacity:0 } 55.3% { transform:translate(0px,0px);opacity:0 } 55.5% { transform:translate(0px,0px);opacity:1 } 56.35% { transform:translate(60px,0px);opacity:1 } 57.29% { transform:translate(60px,67px);opacity:1 } 58% { transform:translate(110px,67px);opacity:1 } 59% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a31{animation:a31 14s linear infinite}
+@keyframes a32 { 0% { transform:translate(0px,0px);opacity:0 } 56.8% { transform:translate(0px,0px);opacity:0 } 57% { transform:translate(0px,0px);opacity:1 } 59.5% { transform:translate(70px,0px);opacity:1 } 60.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a32{animation:a32 14s linear infinite}
+@keyframes a33 { 0% { transform:translate(0px,0px);opacity:0 } 59.3% { transform:translate(0px,0px);opacity:0 } 59.5% { transform:translate(0px,0px);opacity:1 } 60.35% { transform:translate(60px,0px);opacity:1 } 61.29% { transform:translate(60px,67px);opacity:1 } 62% { transform:translate(110px,67px);opacity:1 } 63% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a33{animation:a33 14s linear infinite}
+@keyframes a34 { 0% { transform:translate(0px,0px);opacity:0 } 60.8% { transform:translate(0px,0px);opacity:0 } 61% { transform:translate(0px,0px);opacity:1 } 63.5% { transform:translate(70px,0px);opacity:1 } 64.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a34{animation:a34 14s linear infinite}
+@keyframes a35 { 0% { transform:translate(0px,0px);opacity:0 } 63.3% { transform:translate(0px,0px);opacity:0 } 63.5% { transform:translate(0px,0px);opacity:1 } 64.35% { transform:translate(60px,0px);opacity:1 } 65.29% { transform:translate(60px,67px);opacity:1 } 66% { transform:translate(110px,67px);opacity:1 } 67% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a35{animation:a35 14s linear infinite}
+@keyframes a36 { 0% { transform:translate(0px,0px);opacity:0 } 64.8% { transform:translate(0px,0px);opacity:0 } 65% { transform:translate(0px,0px);opacity:1 } 67.5% { transform:translate(70px,0px);opacity:1 } 68.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a36{animation:a36 14s linear infinite}
+@keyframes a37 { 0% { transform:translate(0px,0px);opacity:0 } 67.3% { transform:translate(0px,0px);opacity:0 } 67.5% { transform:translate(0px,0px);opacity:1 } 68.35% { transform:translate(60px,0px);opacity:1 } 69.29% { transform:translate(60px,67px);opacity:1 } 70% { transform:translate(110px,67px);opacity:1 } 71% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a37{animation:a37 14s linear infinite}
+@keyframes a38 { 0% { transform:translate(0px,0px);opacity:0 } 68.8% { transform:translate(0px,0px);opacity:0 } 69% { transform:translate(0px,0px);opacity:1 } 71.5% { transform:translate(70px,0px);opacity:1 } 72.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a38{animation:a38 14s linear infinite}
+@keyframes a39 { 0% { transform:translate(0px,0px);opacity:0 } 71.3% { transform:translate(0px,0px);opacity:0 } 71.5% { transform:translate(0px,0px);opacity:1 } 72.35% { transform:translate(60px,0px);opacity:1 } 73.29% { transform:translate(60px,67px);opacity:1 } 74% { transform:translate(110px,67px);opacity:1 } 75% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a39{animation:a39 14s linear infinite}
+@keyframes a40 { 0% { transform:translate(0px,0px);opacity:0 } 72.8% { transform:translate(0px,0px);opacity:0 } 73% { transform:translate(0px,0px);opacity:1 } 75.5% { transform:translate(70px,0px);opacity:1 } 76.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a40{animation:a40 14s linear infinite}
+@keyframes a41 { 0% { transform:translate(0px,0px);opacity:0 } 75.3% { transform:translate(0px,0px);opacity:0 } 75.5% { transform:translate(0px,0px);opacity:1 } 76.37% { transform:translate(60px,0px);opacity:1 } 77.28% { transform:translate(60px,-63px);opacity:1 } 78% { transform:translate(110px,-63px);opacity:1 } 79% { transform:translate(110px,-63px);opacity:0 } 100% { transform:translate(110px,-63px);opacity:0 } }
+.a41{animation:a41 14s linear infinite}
+@keyframes a42 { 0% { transform:translate(0px,0px);opacity:0 } 76.8% { transform:translate(0px,0px);opacity:0 } 77% { transform:translate(0px,0px);opacity:1 } 79.5% { transform:translate(70px,0px);opacity:1 } 80.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a42{animation:a42 14s linear infinite}
+@keyframes a43 { 0% { transform:translate(0px,0px);opacity:0 } 79.3% { transform:translate(0px,0px);opacity:0 } 79.5% { transform:translate(0px,0px);opacity:1 } 80.35% { transform:translate(60px,0px);opacity:1 } 81.29% { transform:translate(60px,67px);opacity:1 } 82% { transform:translate(110px,67px);opacity:1 } 83% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a43{animation:a43 14s linear infinite}
+@keyframes a44 { 0% { transform:translate(0px,0px);opacity:0 } 80.8% { transform:translate(0px,0px);opacity:0 } 81% { transform:translate(0px,0px);opacity:1 } 83.5% { transform:translate(70px,0px);opacity:1 } 84.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a44{animation:a44 14s linear infinite}
+@keyframes a45 { 0% { transform:translate(0px,0px);opacity:0 } 83.3% { transform:translate(0px,0px);opacity:0 } 83.5% { transform:translate(0px,0px);opacity:1 } 84.37% { transform:translate(60px,0px);opacity:1 } 85.28% { transform:translate(60px,-63px);opacity:1 } 86% { transform:translate(110px,-63px);opacity:1 } 87% { transform:translate(110px,-63px);opacity:0 } 100% { transform:translate(110px,-63px);opacity:0 } }
+.a45{animation:a45 14s linear infinite}
+@keyframes a46 { 0% { transform:translate(0px,0px);opacity:0 } 84.8% { transform:translate(0px,0px);opacity:0 } 85% { transform:translate(0px,0px);opacity:1 } 87.5% { transform:translate(70px,0px);opacity:1 } 88.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a46{animation:a46 14s linear infinite}
+@keyframes a47 { 0% { transform:translate(0px,0px);opacity:0 } 87.3% { transform:translate(0px,0px);opacity:0 } 87.5% { transform:translate(0px,0px);opacity:1 } 88.35% { transform:translate(60px,0px);opacity:1 } 89.29% { transform:translate(60px,67px);opacity:1 } 90% { transform:translate(110px,67px);opacity:1 } 91% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a47{animation:a47 14s linear infinite}
+@keyframes a48 { 0% { transform:translate(0px,0px);opacity:0 } 88.8% { transform:translate(0px,0px);opacity:0 } 89% { transform:translate(0px,0px);opacity:1 } 91.5% { transform:translate(70px,0px);opacity:1 } 92.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a48{animation:a48 14s linear infinite}
+@keyframes a49 { 0% { transform:translate(0px,0px);opacity:0 } 91.3% { transform:translate(0px,0px);opacity:0 } 91.5% { transform:translate(0px,0px);opacity:1 } 92.37% { transform:translate(60px,0px);opacity:1 } 93.28% { transform:translate(60px,-63px);opacity:1 } 94% { transform:translate(110px,-63px);opacity:1 } 95% { transform:translate(110px,-63px);opacity:0 } 100% { transform:translate(110px,-63px);opacity:0 } }
+.a49{animation:a49 14s linear infinite}
+@keyframes a50 { 0% { transform:translate(0px,0px);opacity:0 } 92.8% { transform:translate(0px,0px);opacity:0 } 93% { transform:translate(0px,0px);opacity:1 } 95.5% { transform:translate(70px,0px);opacity:1 } 96.5% { transform:translate(70px,0px);opacity:0 } 100% { transform:translate(70px,0px);opacity:0 } }
+.a50{animation:a50 14s linear infinite}
+@keyframes a51 { 0% { transform:translate(0px,0px);opacity:0 } 95.3% { transform:translate(0px,0px);opacity:0 } 95.5% { transform:translate(0px,0px);opacity:1 } 96.35% { transform:translate(60px,0px);opacity:1 } 97.29% { transform:translate(60px,67px);opacity:1 } 98% { transform:translate(110px,67px);opacity:1 } 99% { transform:translate(110px,67px);opacity:0 } 100% { transform:translate(110px,67px);opacity:0 } }
+.a51{animation:a51 14s linear infinite}
+@keyframes a52 { 0% { opacity:1 } 33% { opacity:1 } 34.5% { opacity:0 } 100% { opacity:0 } }
+.a52{animation:a52 14s linear infinite}
+@keyframes a53 { 0% { opacity:0 } 31.5% { opacity:0 } 33% { opacity:1 } 70% { opacity:1 } 71.5% { opacity:0 } 100% { opacity:0 } }
+.a53{animation:a53 14s linear infinite}
+@keyframes a54 { 0% { opacity:0 } 68.5% { opacity:0 } 70% { opacity:1 } 100% { opacity:1 } }
+.a54{animation:a54 14s linear infinite}
+@keyframes a55 { 0% { opacity:1 } 31% { opacity:1 } 32.5% { opacity:0 } 100% { opacity:0 } }
+.a55{animation:a55 14s linear infinite}
+@keyframes a56 { 0% { opacity:0 } 29.5% { opacity:0 } 31% { opacity:1 } 66% { opacity:1 } 67.5% { opacity:0 } 100% { opacity:0 } }
+.a56{animation:a56 14s linear infinite}
+@keyframes a57 { 0% { opacity:0 } 66.5% { opacity:0 } 68% { opacity:1 } 100% { opacity:1 } }
+.a57{animation:a57 14s linear infinite}
+@keyframes a58 { 0% { opacity:0 } 64.5% { opacity:0 } 66% { opacity:1 } 68% { opacity:1 } 69.5% { opacity:0 } 100% { opacity:0 } }
+.a58{animation:a58 14s linear infinite}
+@keyframes a59 { 0% { opacity:0 } 30.5% { opacity:0 } 32% { opacity:1 } 66% { opacity:1 } 67.5% { opacity:0 } 100% { opacity:0 } }
+.a59{animation:a59 14s linear infinite}
+@keyframes a60 { 0% { opacity:0 } 67.5% { opacity:0 } 69% { opacity:1 } 100% { opacity:1 } }
+.a60{animation:a60 14s linear infinite}
+@keyframes a61 { 0% { opacity:1 } 28% { opacity:1 } 29.5% { opacity:0 } 100% { opacity:0 } }
+.a61{animation:a61 14s linear infinite}
+@keyframes a62 { 0% { opacity:0 } 30.5% { opacity:0 } 32% { opacity:1 } 64% { opacity:1 } 65.5% { opacity:0 } 100% { opacity:0 } }
+.a62{animation:a62 14s linear infinite}
+@keyframes a63 { 0% { opacity:0 } 66.5% { opacity:0 } 68% { opacity:1 } 100% { opacity:1 } }
+.a63{animation:a63 14s linear infinite}
+</style>
+<rect width="900" height="330" rx="18" fill="#0F1626"/>
+<text x="30" y="36" class="sans" font-size="15" font-weight="700" fill="#EEF1F6" text-anchor="start">A server stops: the other one takes all the traffic</text>
+<text x="30" y="54" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="start">a scan every second, while server A is stopped and started again</text>
+<circle class="a4" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a5" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a6" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a7" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a8" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a9" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a10" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a11" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a12" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a13" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a14" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a15" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a16" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a17" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a18" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a19" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a20" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a21" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a22" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a23" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a24" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a25" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a26" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a27" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a28" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a29" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a30" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a31" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a32" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a33" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a34" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a35" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a36" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a37" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a38" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a39" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a40" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a41" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a42" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a43" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a44" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a45" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a46" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a47" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a48" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a49" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a50" cx="160" cy="175" r="5" fill="#4CE0B3"/>
+<circle class="a51" cx="360" cy="175" r="5" fill="#4CE0B3"/>
+<g><rect x="40" y="135" width="120" height="80" rx="10" fill="#182238" stroke="#2A3958"/><text x="100.0" y="175.0" class="sans" font-size="14" font-weight="700" fill="#A7B2C6" text-anchor="middle">scans</text><text x="100.0" y="191.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">one every second</text></g>
+<path d="M160 175 L230 175" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M360 175 L420 175 L420 112 L470 112" fill="none" stroke="#2A3958" stroke-width="2"/>
+<path d="M420 175 L420 242 L470 242" fill="none" stroke="#2A3958" stroke-width="2"/>
+<g><rect x="230" y="135" width="130" height="80" rx="10" fill="#182238" stroke="#2A3958"/><text x="295.0" y="175.0" class="sans" font-size="14" font-weight="700" fill="#4F8BE0" text-anchor="middle">Load balancer</text><text x="295.0" y="191.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">checks /health</text></g>
+<g><rect x="470" y="210" width="150" height="64" rx="10" fill="#182238" stroke="#2A3958"/><text x="545.0" y="242.0" class="sans" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server B</text><text x="545.0" y="258.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">zone 1b</text></g>
+<g class="a1"><rect x="470" y="80" width="150" height="64" rx="10" fill="#182238" stroke="#2A3958"/><text x="545.0" y="112.0" class="sans" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server A</text><text x="545.0" y="128.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">zone 1a</text></g>
+<g class="a2"><rect x="470" y="80" width="150" height="64" rx="10" fill="#182238" stroke="#2A3958"/><text x="545.0" y="112.0" class="sans" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server A</text><text x="545.0" y="128.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">zone 1a</text></g>
+<g class="a3"><rect x="470" y="80" width="150" height="64" rx="10" fill="#182238" stroke="#F25C54" stroke-width="2"/><text x="545" y="108" class="sans" font-size="14" font-weight="700" fill="#F25C54" text-anchor="middle">Server A</text><text x="545" y="124" class="sans" font-size="10.5" fill="#F25C54" text-anchor="middle">stopped</text></g>
+<rect x="660" y="80" width="210" height="194" rx="12" fill="#182238" stroke="#2A3958"/>
+<text x="765" y="104" class="sans" font-size="13" font-weight="700" fill="#EEF1F6" text-anchor="middle">CloudWatch</text>
+<text x="765" y="124" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">Healthy servers</text>
+<text x="765" y="160" class="sans a52" font-size="32" font-weight="700" fill="#4CE0B3" text-anchor="middle">2</text>
+<text x="765" y="160" class="sans a53" font-size="32" font-weight="700" fill="#F59E42" text-anchor="middle">1</text>
+<text x="765" y="160" class="sans a54" font-size="32" font-weight="700" fill="#4CE0B3" text-anchor="middle">2</text>
+<path d="M680 180 L850 180" fill="none" stroke="#2A3958" stroke-width="2"/>
+<text x="765" y="202" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">Email, from EventBridge</text>
+<text x="765" y="232" class="sans a55" font-size="12" font-weight="400" fill="#A7B2C6" text-anchor="middle">none</text>
+<g class="a56"><rect x="680" y="214" width="170" height="26" rx="13" fill="#F25C54" fill-opacity=".18"/><text x="765" y="232" class="sans" font-size="12" font-weight="700" fill="#F25C54" text-anchor="middle">server A is stopping</text></g>
+<g class="a57"><rect x="680" y="214" width="170" height="26" rx="13" fill="#4CE0B3" fill-opacity=".18"/><text x="765" y="232" class="sans" font-size="12" font-weight="700" fill="#4CE0B3" text-anchor="middle">server A is running</text></g>
+<text x="765" y="232" class="sans a58" font-size="12" font-weight="400" fill="#A7B2C6" text-anchor="middle">none</text>
+<text x="765" y="260" class="sans a59" font-size="10.5" font-weight="400" fill="#F25C54" text-anchor="middle">seconds after the stop</text>
+<text x="765" y="260" class="sans a60" font-size="10.5" font-weight="400" fill="#4CE0B3" text-anchor="middle">seconds after the start</text>
+<text x="450" y="306" class="sans a61" font-size="12" font-weight="400" fill="#A7B2C6" text-anchor="middle">scans go to both servers</text>
+<text x="450" y="306" class="sans a62" font-size="12" font-weight="400" fill="#F59E42" text-anchor="middle">A is out after 2 missed checks: every scan goes to B, nothing is lost</text>
+<text x="450" y="306" class="sans a63" font-size="12" font-weight="400" fill="#4CE0B3" text-anchor="middle">A starts by itself and joins again. Nobody touched anything</text>
+</svg>
