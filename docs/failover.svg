@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Scans go to both servers. Server A stops, the load balancer sends everything to server B, CloudWatch shows 1 healthy server and the alarm emails ALARM. Server A comes back, 2 healthy, the alarm emails OK.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Scans go to both servers. Server A stops: EventBridge emails within seconds, the load balancer sends everything to server B, and CloudWatch shows 1 healthy server. Server A comes back: EventBridge emails again, and 2 are healthy.">
 <style>
 .sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.mono{font-family:Consolas,Menlo,'Courier New',monospace}
 @keyframes a1 { 0% { opacity:1 } 30% { opacity:1 } 31.5% { opacity:0 } 100% { opacity:0 } }
@@ -109,22 +109,24 @@
 .a53{animation:a53 14s linear infinite}
 @keyframes a54 { 0% { opacity:0 } 68.5% { opacity:0 } 70% { opacity:1 } 100% { opacity:1 } }
 .a54{animation:a54 14s linear infinite}
-@keyframes a55 { 0% { opacity:1 } 38% { opacity:1 } 39.5% { opacity:0 } 100% { opacity:0 } }
+@keyframes a55 { 0% { opacity:1 } 31% { opacity:1 } 32.5% { opacity:0 } 100% { opacity:0 } }
 .a55{animation:a55 14s linear infinite}
-@keyframes a56 { 0% { opacity:0 } 36.5% { opacity:0 } 38% { opacity:1 } 80% { opacity:1 } 81.5% { opacity:0 } 100% { opacity:0 } }
+@keyframes a56 { 0% { opacity:0 } 29.5% { opacity:0 } 31% { opacity:1 } 66% { opacity:1 } 67.5% { opacity:0 } 100% { opacity:0 } }
 .a56{animation:a56 14s linear infinite}
-@keyframes a57 { 0% { opacity:0 } 78.5% { opacity:0 } 80% { opacity:1 } 100% { opacity:1 } }
+@keyframes a57 { 0% { opacity:0 } 66.5% { opacity:0 } 68% { opacity:1 } 100% { opacity:1 } }
 .a57{animation:a57 14s linear infinite}
-@keyframes a58 { 0% { opacity:0 } 38.5% { opacity:0 } 40% { opacity:1 } 80% { opacity:1 } 81.5% { opacity:0 } 100% { opacity:0 } }
+@keyframes a58 { 0% { opacity:0 } 64.5% { opacity:0 } 66% { opacity:1 } 68% { opacity:1 } 69.5% { opacity:0 } 100% { opacity:0 } }
 .a58{animation:a58 14s linear infinite}
-@keyframes a59 { 0% { opacity:0 } 80.5% { opacity:0 } 82% { opacity:1 } 100% { opacity:1 } }
+@keyframes a59 { 0% { opacity:0 } 30.5% { opacity:0 } 32% { opacity:1 } 66% { opacity:1 } 67.5% { opacity:0 } 100% { opacity:0 } }
 .a59{animation:a59 14s linear infinite}
-@keyframes a60 { 0% { opacity:1 } 28% { opacity:1 } 29.5% { opacity:0 } 100% { opacity:0 } }
+@keyframes a60 { 0% { opacity:0 } 67.5% { opacity:0 } 69% { opacity:1 } 100% { opacity:1 } }
 .a60{animation:a60 14s linear infinite}
-@keyframes a61 { 0% { opacity:0 } 30.5% { opacity:0 } 32% { opacity:1 } 64% { opacity:1 } 65.5% { opacity:0 } 100% { opacity:0 } }
+@keyframes a61 { 0% { opacity:1 } 28% { opacity:1 } 29.5% { opacity:0 } 100% { opacity:0 } }
 .a61{animation:a61 14s linear infinite}
-@keyframes a62 { 0% { opacity:0 } 66.5% { opacity:0 } 68% { opacity:1 } 100% { opacity:1 } }
+@keyframes a62 { 0% { opacity:0 } 30.5% { opacity:0 } 32% { opacity:1 } 64% { opacity:1 } 65.5% { opacity:0 } 100% { opacity:0 } }
 .a62{animation:a62 14s linear infinite}
+@keyframes a63 { 0% { opacity:0 } 66.5% { opacity:0 } 68% { opacity:1 } 100% { opacity:1 } }
+.a63{animation:a63 14s linear infinite}
 </style>
 <rect width="900" height="330" rx="18" fill="#0F1626"/>
 <text x="30" y="36" class="sans" font-size="15" font-weight="700" fill="#EEF1F6" text-anchor="start">A server stops: the other one takes all the traffic</text>
@@ -188,17 +190,19 @@
 <g class="a3"><rect x="470" y="80" width="150" height="64" rx="10" fill="#182238" stroke="#F25C54" stroke-width="2"/><text x="545" y="108" class="sans" font-size="14" font-weight="700" fill="#F25C54" text-anchor="middle">Server A</text><text x="545" y="124" class="sans" font-size="10.5" fill="#F25C54" text-anchor="middle">stopped</text></g>
 <rect x="660" y="80" width="210" height="194" rx="12" fill="#182238" stroke="#2A3958"/>
 <text x="765" y="104" class="sans" font-size="13" font-weight="700" fill="#EEF1F6" text-anchor="middle">CloudWatch</text>
-<text x="765" y="128" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">Healthy servers</text>
-<text x="765" y="166" class="sans a52" font-size="34" font-weight="700" fill="#4CE0B3" text-anchor="middle">2</text>
-<text x="765" y="166" class="sans a53" font-size="34" font-weight="700" fill="#F59E42" text-anchor="middle">1</text>
-<text x="765" y="166" class="sans a54" font-size="34" font-weight="700" fill="#4CE0B3" text-anchor="middle">2</text>
-<text x="765" y="200" class="mono" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">iris-server-down</text>
-<g class="a55"><rect x="725" y="212" width="80" height="26" rx="13" fill="#4CE0B3" fill-opacity=".18"/><text x="765" y="230" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">OK</text></g>
-<g class="a56"><rect x="715" y="212" width="100" height="26" rx="13" fill="#F25C54" fill-opacity=".18"/><text x="765" y="230" class="sans" font-size="13" font-weight="700" fill="#F25C54" text-anchor="middle">ALARM</text></g>
-<g class="a57"><rect x="725" y="212" width="80" height="26" rx="13" fill="#4CE0B3" fill-opacity=".18"/><text x="765" y="230" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">OK</text></g>
-<text x="765" y="260" class="sans a58" font-size="11" font-weight="400" fill="#F25C54" text-anchor="middle">email: ALARM</text>
-<text x="765" y="260" class="sans a59" font-size="11" font-weight="400" fill="#4CE0B3" text-anchor="middle">email: OK</text>
-<text x="450" y="306" class="sans a60" font-size="12" font-weight="400" fill="#A7B2C6" text-anchor="middle">scans go to both servers</text>
-<text x="450" y="306" class="sans a61" font-size="12" font-weight="400" fill="#F59E42" text-anchor="middle">A is out after 2 missed checks: every scan goes to B, nothing is lost</text>
-<text x="450" y="306" class="sans a62" font-size="12" font-weight="400" fill="#4CE0B3" text-anchor="middle">A starts by itself and joins again. Nobody touched anything</text>
+<text x="765" y="124" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">Healthy servers</text>
+<text x="765" y="160" class="sans a52" font-size="32" font-weight="700" fill="#4CE0B3" text-anchor="middle">2</text>
+<text x="765" y="160" class="sans a53" font-size="32" font-weight="700" fill="#F59E42" text-anchor="middle">1</text>
+<text x="765" y="160" class="sans a54" font-size="32" font-weight="700" fill="#4CE0B3" text-anchor="middle">2</text>
+<path d="M680 180 L850 180" fill="none" stroke="#2A3958" stroke-width="2"/>
+<text x="765" y="202" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">Email, from EventBridge</text>
+<text x="765" y="232" class="sans a55" font-size="12" font-weight="400" fill="#A7B2C6" text-anchor="middle">none</text>
+<g class="a56"><rect x="680" y="214" width="170" height="26" rx="13" fill="#F25C54" fill-opacity=".18"/><text x="765" y="232" class="sans" font-size="12" font-weight="700" fill="#F25C54" text-anchor="middle">server A is stopping</text></g>
+<g class="a57"><rect x="680" y="214" width="170" height="26" rx="13" fill="#4CE0B3" fill-opacity=".18"/><text x="765" y="232" class="sans" font-size="12" font-weight="700" fill="#4CE0B3" text-anchor="middle">server A is running</text></g>
+<text x="765" y="232" class="sans a58" font-size="12" font-weight="400" fill="#A7B2C6" text-anchor="middle">none</text>
+<text x="765" y="260" class="sans a59" font-size="10.5" font-weight="400" fill="#F25C54" text-anchor="middle">seconds after the stop</text>
+<text x="765" y="260" class="sans a60" font-size="10.5" font-weight="400" fill="#4CE0B3" text-anchor="middle">seconds after the start</text>
+<text x="450" y="306" class="sans a61" font-size="12" font-weight="400" fill="#A7B2C6" text-anchor="middle">scans go to both servers</text>
+<text x="450" y="306" class="sans a62" font-size="12" font-weight="400" fill="#F59E42" text-anchor="middle">A is out after 2 missed checks: every scan goes to B, nothing is lost</text>
+<text x="450" y="306" class="sans a63" font-size="12" font-weight="400" fill="#4CE0B3" text-anchor="middle">A starts by itself and joins again. Nobody touched anything</text>
 </svg>

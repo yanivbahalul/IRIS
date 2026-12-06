@@ -75,23 +75,34 @@ locals {
   tg = aws_lb_target_group.app.arn_suffix
 }
 
-# Born with its email off: while Terraform builds, the servers are still starting, so this alarm would
-# send ALARM and then OK for nothing. iris.sh / iris.bat turn the email on once CloudWatch sees both servers.
-resource "aws_cloudwatch_metric_alarm" "server_down" {
-  alarm_name          = "iris-server-down"
-  alarm_description   = "Fewer than 2 healthy IRIS servers behind the load balancer"
-  actions_enabled     = false
-  namespace           = "AWS/ApplicationELB"
-  metric_name         = "HealthyHostCount"
-  dimensions          = { LoadBalancer = local.lb, TargetGroup = local.tg }
-  statistic           = "Minimum"
-  period              = 60
-  evaluation_periods  = 1
-  comparison_operator = "LessThanThreshold"
-  threshold           = 2
-  treat_missing_data  = "breaching"
-  alarm_actions       = [local.base.alarms_topic_arn]
-  ok_actions          = [local.base.alarms_topic_arn]
+# A server that stops, is removed, or runs again: EC2 announces it to EventBridge at once, so the email comes
+# within seconds. The rules are made after the servers are already running, so a build sends no email.
+# (A server that is on but whose IRIS stopped answering shows on the dashboard as an unhealthy server.)
+
+locals {
+  servers = { A = aws_instance.app[0].id, B = aws_instance.app[1].id }
+}
+
+resource "aws_cloudwatch_event_rule" "server_state" {
+  for_each    = local.servers
+  name        = "iris-server-${lower(each.key)}-state"
+  description = "IRIS server ${each.key} stops, is removed, or runs again"
+  event_pattern = jsonencode({
+    source        = ["aws.ec2"]
+    "detail-type" = ["EC2 Instance State-change Notification"]
+    detail        = { "instance-id" = [each.value], state = ["stopping", "shutting-down", "running"] }
+  })
+}
+
+# the topic lets EventBridge send to it (../database/alarms.tf)
+resource "aws_cloudwatch_event_target" "server_state" {
+  for_each = local.servers
+  rule     = aws_cloudwatch_event_rule.server_state[each.key].name
+  arn      = local.base.alarms_topic_arn
+  input_transformer {
+    input_paths    = { state = "$.detail.state", time = "$.time" }
+    input_template = "\"IRIS server ${each.key} (${each.value}) is <state>, at <time> (UTC).\"" # EventBridge takes only a JSON string here
+  }
 }
 
 resource "aws_cloudwatch_metric_alarm" "errors" {

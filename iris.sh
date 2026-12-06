@@ -186,22 +186,6 @@ email_confirmed() {
   esac
 }
 
-# iris-server-down is built with its email off (aws/app/monitoring.tf), so a build does not send ALARM then OK.
-# This waits in the background until CloudWatch sees both servers (state OK), then turns the email on.
-arm_alarm() {
-  (
-    trap '' HUP # keeps going if the terminal window is closed
-    for _ in $(seq 90); do
-      [ "$(aws cloudwatch describe-alarms --region $REGION --alarm-names iris-server-down \
-        --query 'MetricAlarms[0].StateValue' --output text 2>/dev/null)" = OK ] && break
-      sleep 10
-    done
-    aws cloudwatch enable-alarm-actions --region $REGION --alarm-names iris-server-down
-  ) >/dev/null 2>&1 &
-  disown 2>/dev/null
-  ok "The server-down alarm emails you from the moment CloudWatch sees both servers (a few minutes)"
-}
-
 up() {
   checks
   state_bucket
@@ -222,7 +206,7 @@ up() {
   step "Checking"
   wait_ready "$url"
   email_confirmed
-  arm_alarm
+  ok "A server that stops or runs again emails you within seconds (EventBridge)"
 
   local m=$(((SECONDS - t0) / 60)) s=$(((SECONDS - t0) % 60))
   printf '\n  %s══════════════════════════════════════════════════════════════%s\n' "$G" "$N"
@@ -316,17 +300,6 @@ server_a() {
   tg=$(aws elbv2 describe-target-groups --region $REGION --names iris-app \
     --query 'TargetGroups[0].TargetGroupArn' --output text 2>/dev/null) || die "The load balancer is not on AWS. Build IRIS first (1)."
   if [ "$1" = stop ]; then
-    # right after a build the alarm may not be on yet (arm_alarm waits for CloudWatch).
-    # If the load balancer sees both servers healthy now, mark it OK and turn the email on, so this stop emails ALARM.
-    if [ "$(aws cloudwatch describe-alarms --region $REGION --alarm-names iris-server-down \
-      --query 'MetricAlarms[0].[StateValue,ActionsEnabled]' --output text 2>/dev/null)" != "OK	True" ] &&
-      [ "$(aws elbv2 describe-target-health --region $REGION --target-group-arn "$tg" \
-        --query "length(TargetHealthDescriptions[?TargetHealth.State=='healthy'])" --output text 2>/dev/null)" = 2 ]; then
-      aws cloudwatch set-alarm-state --region $REGION --alarm-name iris-server-down --state-value OK \
-        --state-reason "Both servers healthy (checked by iris.sh)" &&
-        aws cloudwatch enable-alarm-actions --region $REGION --alarm-names iris-server-down &&
-        ok "The server-down alarm is on"
-    fi
     step "Stopping server A  ($id)"
     aws ec2 stop-instances --region $REGION --instance-ids "$id" >/dev/null || die "AWS did not stop it (above)"
     ok "Server A is stopping. Server B answers every scan."
@@ -346,11 +319,13 @@ server_a() {
   echo
   if [ "$1" = stop ]; then
     ok "Server A is out. Every scan goes to server B."
-    info "In about 2 minutes: the dashboard shows 1 healthy server, and the alarm emails ALARM"
+    info "In a few seconds: an email says server A is stopping (EventBridge)"
+    info "In about 2 minutes: the dashboard shows 1 healthy server"
     info "To bring it back: ${B}./iris.sh start-a${N}  (or 5 in the menu)"
   else
     ok "Server A is back, and the load balancer sends it scans again."
-    info "In a few minutes the alarm goes back to OK, and emails OK"
+    info "In a few seconds: an email says server A is running (EventBridge)"
+    info "In about 2 minutes: the dashboard shows 2 healthy servers again"
   fi
   echo
 }

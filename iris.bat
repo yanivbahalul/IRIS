@@ -8,7 +8,6 @@ rem   iris.bat stop-a   stops server A, to see server B take all the traffic
 rem   iris.bat start-a  starts it again
 rem opened with a double click: run the menu, then keep the window open to read the result
 if "%~1"=="" (call "%~f0" menu & echo( & pause & exit /b)
-if /i "%~1"=="arm" goto arm
 chcp 65001 >nul
 setlocal EnableExtensions EnableDelayedExpansion
 cd /d "%~dp0"
@@ -44,19 +43,6 @@ if /i "%MODE%"=="stop-a" (set "ACT=stop" & goto server_a)
 if /i "%MODE%"=="start-a" (set "ACT=start" & goto server_a)
 echo Usage: iris.bat [up ^| down ^| check ^| stop-a ^| start-a]
 exit /b 1
-
-rem ================================================================ alarm email on, once both servers are healthy
-:arm
-setlocal EnableDelayedExpansion
-for /l %%i in (1,1,90) do (
-  set "ST="
-  for /f %%s in ('aws cloudwatch describe-alarms --region eu-north-1 --alarm-names iris-server-down --query "MetricAlarms[0].StateValue" --output text 2^>nul') do set "ST=%%s"
-  if "!ST!"=="OK" goto arm_on
-  timeout /t 10 /nobreak >nul
-)
-:arm_on
-aws cloudwatch enable-alarm-actions --region eu-north-1 --alarm-names iris-server-down >nul 2>&1
-exit /b 0
 
 rem ================================================================ build
 :up
@@ -163,10 +149,7 @@ aws sns list-subscriptions-by-topic --region %REGION% --topic-arn "%TOPIC%" --ou
   echo   %G%[+]%N% Alarms go to %EMAIL%
 )
 
-rem iris-server-down is built with its email off (aws\app\monitoring.tf), so a build does not send ALARM then OK.
-rem A small minimized window waits until CloudWatch sees both servers (state OK), then turns the email on and closes.
-start "IRIS alarm" /min cmd /c ""%~f0" arm"
-echo   %G%[+]%N% The server-down alarm emails you from the moment CloudWatch sees both servers (a few minutes)
+echo   %G%[+]%N% A server that stops or runs again emails you within seconds ^(EventBridge^)
 
 :done
 echo(
@@ -246,18 +229,6 @@ if not "!ID:~0,2!"=="i-" (call :fail "Server A is not on AWS. Build IRIS first (
 set "TG="
 for /f %%t in ('aws elbv2 describe-target-groups --region %REGION% --names iris-app --query "TargetGroups[0].TargetGroupArn" --output text 2^>nul') do set "TG=%%t"
 if not "!TG:~0,4!"=="arn:" (call :fail "The load balancer is not on AWS. Build IRIS first (1)." & exit /b 1)
-rem right after a build the alarm may not be on yet. If both servers are healthy now, mark it OK and turn the email on, so this stop emails ALARM.
-if "!ACT!"=="stop" (
-  set "AS=" & set "AE=" & set "HC="
-  for /f "tokens=1,2" %%a in ('aws cloudwatch describe-alarms --region %REGION% --alarm-names iris-server-down --query "MetricAlarms[0].[StateValue,ActionsEnabled]" --output text 2^>nul') do (set "AS=%%a" & set "AE=%%b")
-  for /f %%h in ('aws elbv2 describe-target-health --region %REGION% --target-group-arn !TG! --query "length(TargetHealthDescriptions[?TargetHealth.State=='healthy'])" --output text 2^>nul') do set "HC=%%h"
-  set "ARMED=1"
-  if not "!AS!"=="OK" set "ARMED="
-  if not "!AE!"=="True" set "ARMED="
-  if not defined ARMED if "!HC!"=="2" (
-    aws cloudwatch set-alarm-state --region %REGION% --alarm-name iris-server-down --state-value OK --state-reason "Both servers healthy (checked by iris.bat)" >nul && aws cloudwatch enable-alarm-actions --region %REGION% --alarm-names iris-server-down >nul && echo   %G%[+]%N% The server-down alarm is on
-  )
-)
 echo(
 if "!ACT!"=="stop" (echo   %B%%C%^>^> Stopping server A  ^(!ID!^)%N%) else (echo   %B%%C%^>^> Starting server A  ^(!ID!^)%N%)
 echo(
@@ -281,11 +252,13 @@ for /l %%n in (1,1,60) do (
 echo(
 if "!ACT!"=="stop" (
   echo   %G%[+]%N% Server A is out. Every scan goes to server B.
-  echo   %C%[*]%N% In about 2 minutes: the dashboard shows 1 healthy server, and the alarm emails ALARM
+  echo   %C%[*]%N% In a few seconds: an email says server A is stopping ^(EventBridge^)
+  echo   %C%[*]%N% In about 2 minutes: the dashboard shows 1 healthy server
   echo   %C%[*]%N% To bring it back: %B%iris.bat start-a%N%  ^(or 5 in the menu^)
 ) else (
   echo   %G%[+]%N% Server A is back, and the load balancer sends it scans again.
-  echo   %C%[*]%N% In a few minutes the alarm goes back to OK, and emails OK
+  echo   %C%[*]%N% In a few seconds: an email says server A is running ^(EventBridge^)
+  echo   %C%[*]%N% In about 2 minutes: the dashboard shows 2 healthy servers again
 )
 echo(
 exit /b 0

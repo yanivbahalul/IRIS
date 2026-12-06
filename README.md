@@ -103,6 +103,7 @@ Everything is built with Terraform, in `eu-north-1`.
 | **Shared memory (ElastiCache)** | Remembers answers from the internet, so both servers ask only once. |
 | **Secrets Manager** | Keeps the passwords. Nothing secret is in the code. |
 | **CloudWatch** | Dashboard, logs and email alarms: health, requests, errors, CPU, memory, disk. |
+| **EventBridge** | Emails within seconds when a server stops, and when it runs again. |
 | **S3** | Keeps Terraform's state: its record of what it built. See [Where Terraform keeps its state](#where-terraform-keeps-its-state). |
 
 The servers have no public address. Each part accepts only the part in front of it.
@@ -116,7 +117,7 @@ The servers have no public address. Each part accepts only the part in front of 
 | **Two EC2 instances behind an Application Load Balancer** | `iris-a` and `iris-b`, one in each availability zone, in private subnets. The load balancer checks `/health` every 10 seconds and stops sending to a server after 2 misses (about 25 seconds). |
 | **Amazon RDS to store and retrieve data** | PostgreSQL keeps every scan. MEMO reads a sender's history from it, so what one server learned, the other knows. |
 | **Terraform** | `aws/app` is built with one `terraform apply` (about 6 minutes), run by `./iris.sh`. `aws/database` is made ahead of time, as the assignment allows. The state is in S3, so it runs the same from any computer. |
-| **AWS features, not self-made** | A managed service for each job: CloudFront, the load balancer, RDS, ElastiCache, Secrets Manager, Session Manager, CloudWatch, SNS. |
+| **AWS features, not self-made** | A managed service for each job: CloudFront, the load balancer, RDS, ElastiCache, Secrets Manager, Session Manager, CloudWatch, EventBridge, SNS. |
 
 **The four aspects**
 
@@ -125,15 +126,15 @@ The servers have no public address. Each part accepts only the part in front of 
 | **Availability** | 2 servers in 2 availability zones, and a load balancer that spans both. If a server stops answering, the other one gets all the traffic. Tested by stopping a server (`./iris.sh stop-a`) while scanning every second: 511 of 516 scans succeeded, and the 5 that failed were in the first 20 seconds. The Gmail add-on keeps working even with AWS down: it scans inside Gmail. |
 | **Permissions** | The servers hold no AWS keys. Their IAM role allows only: read the one code file in S3, read their two secrets, send logs and metrics, and Session Manager. No SSH port and no key pair. IMDSv2 is required. |
 | **Security** | Only CloudFront is public (HTTPS). The load balancer accepts only CloudFront's addresses and its secret header (anything else gets 403). The servers accept only the load balancer, and the database and cache accept only the servers. Disks, database and secrets are encrypted, and the database connection is TLS, checked against the RDS certificate. AWS creates the database password itself, so it is never in code, Git or Terraform. |
-| **Reliability** | systemd restarts IRIS if it crashes. A slow cache (300 ms), a slow live check (2.5 s) or a database that does not answer never stops a scan: it goes on with fewer findings. New code means new servers, started clean. The alarms send email. The whole app was destroyed and rebuilt from zero many times. |
+| **Reliability** | systemd restarts IRIS if it crashes. A slow cache (300 ms), a slow live check (2.5 s) or a database that does not answer never stops a scan: it goes on with fewer findings. New code means new servers, started clean. A server that stops, or runs again, sends an email within seconds (EventBridge). The whole app was destroyed and rebuilt from zero many times. |
 
-<p align="center"><img src="docs/failover.svg" width="100%" alt="Server A stops: the load balancer sends every scan to server B, CloudWatch shows 1 healthy server and the alarm emails ALARM. A comes back by itself, and the alarm emails OK."></p>
+<p align="center"><img src="docs/failover.svg" width="100%" alt="Server A stops: EventBridge emails within seconds, the load balancer sends every scan to server B, and CloudWatch shows 1 healthy server. A comes back: EventBridge emails again, and 2 are healthy."></p>
 
 **Monitoring:** one CloudWatch dashboard, `IRIS` (`terraform output -raw dashboard`)
 
 | The assignment asks | Where to see it |
 |---|---|
-| Are the EC2 instances healthy? | **Healthy servers**, and the alarm `iris-server-down` (fewer than 2 healthy for a minute) |
+| Are the EC2 instances healthy? | **Healthy servers**: how many servers answer the load balancer's health check, and how many do not. An email within seconds when a server stops or runs again (EventBridge) |
 | How much CPU and system resources? | **Server CPU %**, and **Server memory and disk %** from the CloudWatch agent on each server (EC2 alone reports only CPU) |
 | How many requests reach the load balancer? | **Requests and answers**: the request count |
 | Are requests succeeding or failing? | The same graph: 2XX, 4XX and 5XX from the servers, plus 5XX the load balancer returned when no server answered. The alarm `iris-5xx` |
@@ -180,7 +181,7 @@ To skip the menu: `./iris.sh up`, `./iris.sh down`, `./iris.sh check`, `./iris.s
 **1. Build**
 - The first time, it asks for your email, for the alarms. The other questions are optional: Enter skips them.
 - Then it builds everything by itself (about 10 minutes) prints the site and the dashboard, and opens both in the browser.
-- The alarm `iris-server-down` is built with its email off, because the servers are still starting while Terraform builds (it would send ALARM, then OK, for nothing). The script turns the email on in the background as soon as CloudWatch sees both servers healthy, a few minutes later. Running `terraform apply` by hand leaves it off: turn it on with `aws cloudwatch enable-alarm-actions --region eu-north-1 --alarm-names iris-server-down`.
+- The emails about a server (EventBridge) start once the build is done: a build sends none.
 - AWS emails you once: click the link in it, so the alarms reach you.
 - The first time, it also creates the S3 bucket for Terraform's state.
 
@@ -196,9 +197,9 @@ To skip the menu: `./iris.sh up`, `./iris.sh down`, `./iris.sh check`, `./iris.s
 
 **4. Stop server A, 5. Start it again**
 - To see availability for real: stop server A while scanning, and server B answers every scan.
-- It shows what the load balancer sees, until server A is out (or back): `healthy`, then `unused` (about 20 seconds). After a start: `initial` or `unhealthy` while it boots, then `healthy` (under a minute).
-- About 2 minutes after the stop, the dashboard shows 1 healthy server and the alarm emails ALARM. After the start, it goes back to OK.
-- Right after a build the alarm email may not be on yet (it turns on once CloudWatch sees both servers). If so, `stop-a` checks that both servers are healthy and turns it on first, so the stop always sends the email.
+- It shows what the load balancer sees, until server A is out (or back): `healthy`, then `unused` (about 20 seconds, sometimes `unhealthy` for a moment between). After a start: `initial` or `unhealthy` while it boots, then `healthy` (under a minute).
+- A few seconds after the stop, an email says server A is stopping (EventBridge). After the start, one says it is running. Measured: 4 and 7 seconds.
+- The dashboard follows about 2 minutes later: 1 healthy server, then 2 again.
 
 ### Where Terraform keeps its state
 
