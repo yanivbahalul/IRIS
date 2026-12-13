@@ -10,7 +10,14 @@ data "terraform_remote_state" "database" {
   }
 }
 
+# the settings live in Parameter Store under /iris: ./iris.sh writes them, and you can edit them in the AWS console
+data "aws_ssm_parameters_by_path" "settings" {
+  path            = "/iris"
+  with_decryption = true
+}
+
 locals {
+  settings = zipmap(data.aws_ssm_parameters_by_path.settings.names, data.aws_ssm_parameters_by_path.settings.values)
   base     = data.terraform_remote_state.database.outputs
   vpc_id   = local.base.vpc_id
   vpc_cidr = local.base.vpc_cidr

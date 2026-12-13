@@ -15,8 +15,9 @@ else
   G='' C='' Y='' R='' D='' B='' N=''
 fi
 REGION=eu-north-1
-DB=aws/database/terraform.tfvars
-APP=aws/app/terraform.tfvars
+# the settings live in Parameter Store (AWS Systems Manager), under /iris: every computer reads them from there,
+# and you can edit them in the AWS console. No settings file on this computer.
+PARAMS=/iris
 
 ok()   { printf '  %s[+]%s %s\n' "$G" "$N" "$1"; }
 info() { printf '  %s[*]%s %s\n' "$C" "$N" "$1"; }
@@ -49,15 +50,16 @@ banner() {
   printf '%s   ─────────────────────────────────────────────────%s\n\n' "$D" "$N"
 }
 
-# a value from a settings file
-get() {
-  [ -f "$2" ] || return 0
-  sed -nE 's/^[[:space:]]*'"$1"'[[:space:]]*=[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' "$2" | head -1 | sed -E 's/\\(.)/\1/g'
+# a setting from Parameter Store ("" if it is not set)
+param() { aws ssm get-parameter --region $REGION --name "$PARAMS/$1" --with-decryption --query Parameter.Value --output text 2>/dev/null || true; }
+# saves a setting; an empty value removes it
+param_put() {
+  if [ -n "$2" ]; then
+    aws ssm put-parameter --region $REGION --name "$PARAMS/$1" --value "$2" --type "$3" --overwrite >/dev/null || die "Could not save $PARAMS/$1"
+  else
+    aws ssm delete-parameter --region $REGION --name "$PARAMS/$1" >/dev/null 2>&1 || true
+  fi
 }
-# a value made safe for a settings file
-q() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
-# the other lines of a settings file, kept as they are
-rest() { [ -f "$1" ] && grep -vE "^[[:space:]]*($2)[[:space:]]*=" "$1"; }
 
 ask() {
   local ans
@@ -119,12 +121,12 @@ checks() {
 }
 
 settings() {
-  EMAIL=$(get alarm_email "$DB")
-  SB=$(get safe_browsing_key "$APP")
-  HOOK=$(get addon_webhook "$APP")
-  TOKEN=$(get addon_token "$APP")
+  EMAIL=$(param alarm_email)
+  SB=$(param safe_browsing_key)
+  HOOK=$(param addon_webhook)
+  TOKEN=$(param addon_token)
 
-  step "Settings"
+  step "Settings  (Parameter Store, $PARAMS)"
   if [ -n "$EMAIL" ]; then
     printf '  Alarm email       %s\n' "$EMAIL"
     printf '  Safe Browsing     %s\n' "$(said "$SB" saved)"
@@ -142,21 +144,15 @@ settings() {
   printf '\n  %sOptional, Enter skips:%s\n' "$D" "$N"
   SB=$(ask_secret "Google Safe Browsing API key" "$SB")
   HOOK=$(ask "Gmail add-on web app URL" "$HOOK")
-  [ -n "$HOOK" ] && TOKEN=$(ask_secret "Gmail add-on IRIS_TOKEN" "$TOKEN")
+  if [ -n "$HOOK" ]; then TOKEN=$(ask_secret "Gmail add-on IRIS_TOKEN" "$TOKEN"); else TOKEN=''; fi
 
-  local old a
-  umask 077
-  old=$(rest "$DB" alarm_email)
-  { printf 'alarm_email = "%s"\n' "$(q "$EMAIL")"; [ -n "$old" ] && printf '%s\n' "$old"; } >"$DB"
-  old=$(rest "$APP" 'safe_browsing_key|addon_webhook|addon_token')
-  {
-    printf 'safe_browsing_key = "%s"\n' "$(q "$SB")"
-    printf 'addon_webhook     = "%s"\n' "$(q "$HOOK")"
-    printf 'addon_token       = "%s"\n' "$(q "$TOKEN")"
-    [ -n "$old" ] && printf '%s\n' "$old"
-  } >"$APP"
+  local a
+  param_put alarm_email "$EMAIL" String
+  param_put safe_browsing_key "$SB" SecureString
+  param_put addon_webhook "$HOOK" String
+  param_put addon_token "$TOKEN" SecureString
   echo
-  ok "Saved in $DB and $APP (Git ignores them)"
+  ok "Saved in Parameter Store ($PARAMS), for any computer. Edit them there in the AWS console."
   read -r -p "  ${B}Enter${N} builds IRIS on AWS (about 10 minutes), Ctrl+C stops: " a
 }
 

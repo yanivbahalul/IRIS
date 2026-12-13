@@ -101,7 +101,8 @@ Everything is built with Terraform, in `eu-north-1`.
 | **2 servers (EC2)** | Run IRIS, one in each data center. If one fails, the other keeps working. |
 | **Database (RDS)** | Keeps the history of every scan, so MEMO remembers. |
 | **Shared memory (ElastiCache)** | Remembers answers from the internet, so both servers ask only once. |
-| **Secrets Manager** | Keeps the passwords. Nothing secret is in the code. |
+| **Parameter Store** | Keeps the settings and the Google key, edited in the AWS console. No settings file on any computer. |
+| **Secrets Manager** | Keeps the database password, made by RDS. Nothing secret is in the code. |
 | **CloudWatch** | Dashboard, logs and email alarms: health, requests, errors, CPU, memory, disk. |
 | **EventBridge** | Emails within seconds when a server stops, and when it runs again. |
 | **S3** | Keeps Terraform's state (its record of what it built), so any computer sees the same AWS. Private, encrypted, versioned, locked. |
@@ -117,7 +118,7 @@ The servers have no public address. Each part accepts only the part in front of 
 | **Two EC2 instances behind an Application Load Balancer** | `iris-a` and `iris-b`, one in each availability zone, in private subnets. The load balancer checks `/health` every 10 seconds and stops sending to a server after 2 misses (about 25 seconds). |
 | **Amazon RDS to store and retrieve data** | PostgreSQL keeps every scan. MEMO reads a sender's history from it, so what one server learned, the other knows. |
 | **Terraform** | `aws/app` is built with one `terraform apply` (about 6 minutes), run by `./iris.sh`. `aws/database` is made ahead of time, as the assignment allows. The state is in S3, so it runs the same from any computer. |
-| **AWS features, not self-made** | A managed service for each job: CloudFront, the load balancer, RDS, ElastiCache, Secrets Manager, Session Manager, CloudWatch, EventBridge, SNS. |
+| **AWS features, not self-made** | A managed service for each job: CloudFront, the load balancer, RDS, ElastiCache, Parameter Store, Secrets Manager, Session Manager, CloudWatch, EventBridge, SNS. |
 
 **The four aspects**
 
@@ -148,7 +149,7 @@ The servers have no public address. Each part accepts only the part in front of 
 **General**
 
 - **Budget:** the smallest sizes, one NAT gateway, and everything is destroyed after use. A $20 monthly AWS budget emails me before it is passed.
-- **No secrets in Git:** `terraform.tfvars` and the state are not in Git. Secrets are in Secrets Manager.
+- **No secrets in Git:** the state is not in Git. The settings and the Google key are in Parameter Store, the database password in Secrets Manager.
 - **Destroy and verify:** `./iris.sh down` runs `terraform destroy`, then asks AWS that nothing is left.
 
 ### On the AWS console
@@ -178,7 +179,7 @@ To skip the menu: `./iris.sh up`, `./iris.sh down`, `./iris.sh check`, `./iris.s
 |---|---|
 | ![iris.sh building](docs/screenshots/iris-build.png) | ![iris.sh checking](docs/screenshots/iris-check.png) |
 
-- **1. Build** (about 8 minutes): the first time it asks for your email, for the alerts; AWS then emails you a link to confirm. At the end it prints the site and the dashboard.
+- **1. Build** (about 8 minutes): the first time it asks for your email, for the alerts, and saves it in Parameter Store; AWS then emails you a link to confirm. At the end it prints the site and the dashboard.
 - **2. Remove:** type `yes`. It asks whether to remove the database too, then shows what is left.
 - **3. Check:** what is still on AWS. After removing only the app, the one database is left on purpose.
 - **4. Stop server A, 5. Start it again:** to see availability for real. Server B answers every scan, an email arrives within seconds (measured: 4 and 7 seconds), and the dashboard follows about 2 minutes later.

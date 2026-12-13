@@ -2,21 +2,21 @@
 # The add-on is also deployed as an Apps Script web app; its doPost (gmail/addon.js) sets IRIS_URL,
 # only with the secret IRIS_TOKEN and only for a CloudFront address.
 
-variable "addon_webhook" {
-  description = "The add-on's web app address (Apps Script > Deploy > Manage deployments). Empty: set IRIS_URL by hand."
-  type        = string
-  default     = ""
+# Both come from Parameter Store: /iris/addon_webhook, the add-on's web app address (Apps Script > Deploy >
+# Manage deployments), and /iris/addon_token, the same secret as the add-on's IRIS_TOKEN script property.
+locals {
+  addon_webhook = nonsensitive(lookup(local.settings, "/iris/addon_webhook", ""))
+  addon_token   = lookup(local.settings, "/iris/addon_token", "")
 }
 
-variable "addon_token" {
-  description = "The same secret as the add-on's IRIS_TOKEN script property. Set it in terraform.tfvars (Git ignores that file)."
-  type        = string
-  default     = ""
-  sensitive   = true
+variable "addon_notify" {
+  description = "Tell the add-on the new address after apply. iris.bat sets false and does it itself, with curl."
+  type        = bool
+  default     = true
 }
 
 resource "terraform_data" "addon_url" {
-  count            = var.addon_webhook == "" ? 0 : 1
+  count            = var.addon_notify && local.addon_webhook != "" ? 1 : 0
   triggers_replace = [aws_cloudfront_distribution.main.domain_name]
 
   provisioner "local-exec" {
@@ -29,8 +29,8 @@ resource "terraform_data" "addon_url" {
     SH
     environment = {
       URL   = "https://${aws_cloudfront_distribution.main.domain_name}"
-      HOOK  = var.addon_webhook
-      TOKEN = nonsensitive(var.addon_token) # not printed anywhere; unmarked so the line above is shown
+      HOOK  = local.addon_webhook
+      TOKEN = nonsensitive(local.addon_token) # not printed anywhere; unmarked so the line above is shown
     }
   }
 }

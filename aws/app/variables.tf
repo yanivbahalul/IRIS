@@ -4,13 +4,6 @@ variable "region" {
   default     = "eu-north-1"
 }
 
-variable "safe_browsing_key" {
-  description = "Google Safe Browsing API key. Goes into Secrets Manager only. Set it in terraform.tfvars (Git ignores that file)."
-  type        = string
-  default     = ""
-  sensitive   = true
-}
-
 variable "instance_type" {
   type    = string
   default = "t3.micro"

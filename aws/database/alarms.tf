@@ -1,10 +1,15 @@
 # Where CloudWatch alarms are sent. Made here, with the database, so a rebuild of ../app
 # keeps the email subscription that is already confirmed (AWS asks to confirm every new one).
 
-variable "alarm_email" {
-  description = "Where CloudWatch alarms are sent. AWS emails a confirmation link first. Set it in terraform.tfvars (Git ignores that file)."
-  type        = string
-  default     = ""
+# the settings live in Parameter Store under /iris: ./iris.sh writes them, and you can edit them in the AWS console
+data "aws_ssm_parameters_by_path" "settings" {
+  path            = "/iris"
+  with_decryption = true
+}
+
+locals {
+  # where CloudWatch alarms are sent; AWS emails a confirmation link first
+  alarm_email = nonsensitive(lookup(zipmap(data.aws_ssm_parameters_by_path.settings.names, data.aws_ssm_parameters_by_path.settings.values), "/iris/alarm_email", ""))
 }
 
 resource "aws_sns_topic" "alarms" {
@@ -12,10 +17,10 @@ resource "aws_sns_topic" "alarms" {
 }
 
 resource "aws_sns_topic_subscription" "email" {
-  count     = var.alarm_email == "" ? 0 : 1
+  count     = local.alarm_email == "" ? 0 : 1
   topic_arn = aws_sns_topic.alarms.arn
   protocol  = "email"
-  endpoint  = var.alarm_email
+  endpoint  = local.alarm_email
 }
 
 data "aws_caller_identity" "me" {}

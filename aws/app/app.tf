@@ -43,6 +43,10 @@ resource "aws_iam_role" "app" {
   })
 }
 
+locals {
+  param_arn = "arn:aws:ssm:${var.region}:${data.aws_caller_identity.me.account_id}:parameter/iris"
+}
+
 resource "aws_iam_role_policy" "app" {
   name = "iris-app"
   role = aws_iam_role.app.id
@@ -50,10 +54,13 @@ resource "aws_iam_role_policy" "app" {
     Version = "2012-10-17"
     Statement = [
       { Effect = "Allow", Action = "s3:GetObject", Resource = "${aws_s3_bucket.app.arn}/${aws_s3_object.app.key}" },
+      { Effect = "Allow", Action = "secretsmanager:GetSecretValue", Resource = local.base.db_secret_arn },
+      # of the settings in Parameter Store, the servers read only the Google key
+      { Effect = "Allow", Action = "ssm:GetParameter", Resource = "${local.param_arn}/safe_browsing_key" },
       {
-        Effect   = "Allow"
-        Action   = "secretsmanager:GetSecretValue"
-        Resource = [aws_secretsmanager_secret.safe_browsing.arn, local.base.db_secret_arn]
+        Effect   = "Deny"
+        Action   = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath"]
+        Resource = [local.param_arn, "${local.param_arn}/alarm_email", "${local.param_arn}/addon_webhook", "${local.param_arn}/addon_token"]
       },
     ]
   })
@@ -99,7 +106,7 @@ resource "aws_instance" "app" {
     db_host       = local.base.db_address
     db_name       = local.base.db_name
     db_secret_arn = local.base.db_secret_arn
-    sb_secret_arn = aws_secretsmanager_secret.safe_browsing.arn
+    sb_param      = "/iris/safe_browsing_key"
     log_group     = aws_cloudwatch_log_group.app.name
     cache_url     = "redis://${aws_elasticache_cluster.main.cache_nodes[0].address}:6379"
   })

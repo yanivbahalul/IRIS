@@ -15,8 +15,9 @@ cd /d "%~dp0"
 for /f %%a in ('echo prompt $E ^| cmd') do set "E=%%a"
 set "G=%E%[32m" & set "C=%E%[36m" & set "Y=%E%[33m" & set "R=%E%[31m" & set "D=%E%[2m" & set "B=%E%[1m" & set "N=%E%[0m"
 set "REGION=eu-north-1"
-set "DB=aws\database\terraform.tfvars"
-set "APP=aws\app\terraform.tfvars"
+rem the settings live in Parameter Store (AWS Systems Manager), under /iris: every computer reads them from there,
+rem and you can edit them in the AWS console. No settings file on this computer.
+set "PARAMS=/iris"
 
 call :banner
 set "MODE=%~1"
@@ -49,13 +50,13 @@ rem ================================================================ build
 call :checks || exit /b 1
 call :state_bucket || exit /b 1
 
-call :get alarm_email "%DB%" & set "EMAIL=!V!"
-call :get safe_browsing_key "%APP%" & set "SB=!V!"
-call :get addon_webhook "%APP%" & set "HOOK=!V!"
-call :get addon_token "%APP%" & set "TOKEN=!V!"
+call :param alarm_email & set "EMAIL=!V!"
+call :param safe_browsing_key & set "SB=!V!"
+call :param addon_webhook & set "HOOK=!V!"
+call :param addon_token & set "TOKEN=!V!"
 
 echo(
-echo   %B%%C%^>^> Settings%N%
+echo   %B%%C%^>^> Settings  (Parameter Store, %PARAMS%)%N%
 echo(
 if not defined EMAIL goto edit
 echo   Alarm email       !EMAIL!
@@ -78,18 +79,14 @@ call :secret "Google Safe Browsing API key" SB
 set "A="
 if defined HOOK (set /p "A=  Gmail add-on web app URL %D%[!HOOK!]%N%: ") else (set /p "A=  Gmail add-on web app URL: ")
 if defined A set "HOOK=!A!"
-if defined HOOK call :secret "Gmail add-on IRIS_TOKEN" TOKEN
+if defined HOOK (call :secret "Gmail add-on IRIS_TOKEN" TOKEN) else (set "TOKEN=")
 
-if exist "%DB%" (findstr /v /r /c:"^ *alarm_email *=" "%DB%" > "%DB%.keep") else (type nul > "%DB%.keep")
-> "%DB%" echo alarm_email = "!EMAIL!"
-type "%DB%.keep" >> "%DB%" & del "%DB%.keep"
-if exist "%APP%" (findstr /v /r /c:"^ *safe_browsing_key *=" /c:"^ *addon_webhook *=" /c:"^ *addon_token *=" "%APP%" > "%APP%.keep") else (type nul > "%APP%.keep")
-> "%APP%" echo safe_browsing_key = "!SB!"
->> "%APP%" echo addon_webhook     = "!HOOK!"
->> "%APP%" echo addon_token       = "!TOKEN!"
-type "%APP%.keep" >> "%APP%" & del "%APP%.keep"
+call :param_put alarm_email EMAIL String || exit /b 1
+call :param_put safe_browsing_key SB SecureString || exit /b 1
+call :param_put addon_webhook HOOK String || exit /b 1
+call :param_put addon_token TOKEN SecureString || exit /b 1
 echo(
-echo   %G%[+]%N% Saved in %DB% and %APP% (Git ignores them)
+echo   %G%[+]%N% Saved in Parameter Store (%PARAMS%), for any computer. Edit them there in the AWS console.
 set /p "A=  %B%Enter%N% builds IRIS on AWS (about 10 minutes), Ctrl+C stops: "
 
 :build
@@ -104,7 +101,7 @@ echo   %B%%C%^>^> 2/2  Servers, load balancer, CloudFront, cache and monitoring 
 echo(
 call :init app || exit /b 1
 rem the add-on gets the new address below, with curl (the Terraform step for it is written for Mac and Linux)
-terraform -chdir=aws/app apply -input=false -auto-approve -var "addon_webhook=" || (call :fail "Building aws/app failed (above)" & exit /b 1)
+terraform -chdir=aws/app apply -input=false -auto-approve -var "addon_notify=false" || (call :fail "Building aws/app failed (above)" & exit /b 1)
 
 for /f "usebackq delims=" %%u in (`terraform -chdir^=aws/app output -raw url`) do set "URL=%%u"
 for /f "usebackq delims=" %%u in (`terraform -chdir^=aws/app output -raw dashboard`) do set "DASH=%%u"
@@ -180,7 +177,7 @@ echo(
 echo   %B%%C%^>^> 1/2  The app  (aws/app)%N%
 echo(
 call :init app || exit /b 1
-terraform -chdir=aws/app destroy -input=false -auto-approve -var "addon_webhook=" || (call :fail "Removing aws/app failed (above)" & exit /b 1)
+terraform -chdir=aws/app destroy -input=false -auto-approve -var "addon_notify=false" || (call :fail "Removing aws/app failed (above)" & exit /b 1)
 
 echo(
 set "A="
@@ -321,13 +318,19 @@ terraform -chdir=aws/%1 init -input=false !TFMODE! -backend-config="bucket=!BUCK
 if exist "aws\%1\terraform.tfstate" move /y "aws\%1\terraform.tfstate" "aws\%1\terraform.tfstate.moved-to-s3" >nul
 exit /b 0
 
-rem a value from a settings file, into V
-:get
+rem a setting from Parameter Store, into V ("" if it is not set)
+:param
 set "V="
-if not exist "%~2" exit /b 0
-for /f "usebackq tokens=1,* delims==" %%a in ("%~2") do for /f "tokens=1" %%k in ("%%a") do if "%%k"=="%~1" set "V=%%b"
-if defined V set "V=!V:"=!"
-if defined V for /f "tokens=*" %%v in ("!V!") do set "V=%%v"
+for /f "usebackq delims=" %%v in (`aws ssm get-parameter --region %REGION% --name "%PARAMS%/%~1" --with-decryption --query Parameter.Value --output text 2^>nul`) do set "V=%%v"
+exit /b 0
+
+rem saves a setting: its name, the variable that holds it, its type; an empty value removes it
+:param_put
+if defined %2 (
+  aws ssm put-parameter --region %REGION% --name "%PARAMS%/%~1" --value "!%2!" --type %3 --overwrite >nul || (call :fail "Could not save %PARAMS%/%~1" & exit /b 1)
+) else (
+  aws ssm delete-parameter --region %REGION% --name "%PARAMS%/%~1" >nul 2>&1
+)
 exit /b 0
 
 rem asks without showing what is typed; Enter keeps the saved value
