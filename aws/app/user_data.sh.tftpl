@@ -1,8 +1,8 @@
 #!/bin/bash
-# Runs once when the server boots. IRIS code version: ${app_md5}
+# Runs once when the server boots. IRIS code: ${app_repo} at ${app_commit}
 set -euxo pipefail
 
-dnf install -y jq unzip amazon-cloudwatch-agent
+dnf install -y jq amazon-cloudwatch-agent
 
 # Node.js (IRIS needs 22.5+)
 curl -fsSL https://nodejs.org/dist/v${node_version}/node-v${node_version}-linux-x64.tar.xz | tar -xJ -C /opt
@@ -11,14 +11,14 @@ ln -sf /opt/node-v${node_version}-linux-x64/bin/npm /usr/local/bin/npm
 
 # the code, its one package (pg), today's public lists, and the RDS certificate bundle
 useradd --system --home /opt/iris iris || true
-aws s3 cp "${app_zip}" /tmp/iris.zip --region ${region}
-mkdir -p /opt/iris && unzip -oq /tmp/iris.zip -d /opt/iris
+mkdir -p /opt/iris
+curl -fsSL "${app_repo}/archive/${app_commit}.tar.gz" | tar -xz --strip-components=1 -C /opt/iris
 cd /opt/iris
 npm ci --omit=dev --no-audit --no-fund
 mkdir -p gmail   # update_lists.js also writes the add-on's copy there
 node data/update_lists.js
 curl -fsSL https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -o /opt/iris/rds-ca.pem
-# the start script (aws/app/start.sh) is not in the code zip: it is part of the AWS setup
+# the start script comes from this Terraform (aws/app/start.sh), not from the download
 cat > /opt/iris/start.sh <<'START'
 ${start_sh}
 START
@@ -35,7 +35,7 @@ DB_HOST=${db_host}
 DB_NAME=${db_name}
 DB_CA_FILE=/opt/iris/rds-ca.pem
 DB_SECRET_ARN=${db_secret_arn}
-SB_PARAM=${sb_param}
+GOOGLE_SECRET=${google_secret}
 CACHE_URL=${cache_url}
 ENV
 

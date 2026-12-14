@@ -2,15 +2,15 @@
 # The add-on is also deployed as an Apps Script web app; its doPost (gmail/addon.js) sets IRIS_URL,
 # only with the secret IRIS_TOKEN and only for a CloudFront address.
 
-# Both come from Parameter Store: /iris/addon_webhook, the add-on's web app address (Apps Script > Deploy >
-# Manage deployments), and /iris/addon_token, the same secret as the add-on's IRIS_TOKEN script property.
+# Both come from Secrets Manager (iris/settings): addon_webhook, the add-on's web app address (Apps Script > Deploy >
+# Manage deployments), and addon_token, the same secret as the add-on's IRIS_TOKEN script property.
 locals {
-  addon_webhook = nonsensitive(lookup(local.settings, "/iris/addon_webhook", ""))
-  addon_token   = lookup(local.settings, "/iris/addon_token", "")
+  addon_webhook = nonsensitive(lookup(local.settings, "addon_webhook", ""))
+  addon_token   = lookup(local.settings, "addon_token", "")
 }
 
 variable "addon_notify" {
-  description = "Tell the add-on the new address after apply. iris.bat sets false and does it itself, with curl."
+  description = "Tell the add-on the new address after apply."
   type        = bool
   default     = true
 }

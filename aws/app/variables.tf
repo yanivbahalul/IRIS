@@ -19,3 +19,15 @@ variable "node_version" {
   type        = string
   default     = "22.12.0"
 }
+
+variable "app_repo" {
+  description = "Where the servers download the IRIS code from"
+  type        = string
+  default     = "https://github.com/yanivbahalul/IRIS"
+}
+
+variable "app_commit" {
+  description = "The commit the servers run. ./iris.sh sets it to the latest commit on GitHub's main."
+  type        = string
+  default     = "main"
+}

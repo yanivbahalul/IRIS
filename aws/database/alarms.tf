@@ -1,15 +1,14 @@
 # Where CloudWatch alarms are sent. Made here, with the database, so a rebuild of ../app
 # keeps the email subscription that is already confirmed (AWS asks to confirm every new one).
 
-# the settings live in Parameter Store under /iris: ./iris.sh writes them, and you can edit them in the AWS console
-data "aws_ssm_parameters_by_path" "settings" {
-  path            = "/iris"
-  with_decryption = true
+# the settings live in Secrets Manager (iris/settings): ./iris.sh writes them, and you can edit them in the AWS console
+data "aws_secretsmanager_secret_version" "settings" {
+  secret_id = "iris/settings"
 }
 
 locals {
   # where CloudWatch alarms are sent; AWS emails a confirmation link first
-  alarm_email = nonsensitive(lookup(zipmap(data.aws_ssm_parameters_by_path.settings.names, data.aws_ssm_parameters_by_path.settings.values), "/iris/alarm_email", ""))
+  alarm_email = nonsensitive(lookup(jsondecode(data.aws_secretsmanager_secret_version.settings.secret_string), "alarm_email", ""))
 }
 
 resource "aws_sns_topic" "alarms" {

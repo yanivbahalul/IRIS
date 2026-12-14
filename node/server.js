@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-/** The IRIS web app: an upload page and a scan API. The same server runs on the EC2 instances in part 2. */
+/** The IRIS web app: an upload page and a scan API. The same server runs on the EC2 instances on AWS. */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const iris = require('./node/iris');
+const iris = require('./iris');
 
 const PORT = process.env.PORT || 8080;
 const MAX_BYTES = 10 * 1024 * 1024;
 const app = iris.forServer();
-const page = fs.readFileSync(path.join(__dirname, 'ui', 'report.html'), 'utf8')
+const page = fs.readFileSync(path.join(__dirname, '..', 'ui', 'report.html'), 'utf8')
   .replace('</head>', '<script>window.IRIS_ENDPOINT = "/scan";</script>\n</head>');
-const faces = fs.readFileSync(path.join(__dirname, 'ui', 'faces.js'), 'utf8');
+const faces = fs.readFileSync(path.join(__dirname, '..', 'ui', 'faces.js'), 'utf8');
 
 function readBody(req) {
   return new Promise((resolve, reject) => {

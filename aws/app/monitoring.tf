@@ -5,7 +5,7 @@ resource "aws_cloudwatch_log_group" "app" {
   retention_in_days = 7
 }
 
-# every scan and every error is one JSON log line (server.js); these turn them into numbers
+# every scan and every error is one JSON log line (node/server.js); these turn them into numbers
 resource "aws_cloudwatch_log_metric_filter" "scans" {
   name           = "iris-scans"
   log_group_name = aws_cloudwatch_log_group.app.name

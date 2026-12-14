@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# IRIS on AWS, everything in one script, for Mac and Linux (Windows: iris.bat).
+# IRIS on AWS, everything in one script, for Mac and Linux.
 #   ./iris.sh          a menu: build, remove, check, stop or start server A
 #   ./iris.sh up       asks for the settings, builds everything with Terraform, waits for the servers, prints the address
 #   ./iris.sh down     removes everything, then checks that nothing is left
@@ -15,9 +15,11 @@ else
   G='' C='' Y='' R='' D='' B='' N=''
 fi
 REGION=eu-north-1
-# the settings live in Parameter Store (AWS Systems Manager), under /iris: every computer reads them from there,
-# and you can edit them in the AWS console. No settings file on this computer.
-PARAMS=/iris
+# the settings live in Secrets Manager: every computer reads them from there, and you can edit them in the AWS console.
+# No settings file on this computer. iris/settings: the alarm email and the Gmail add-on (read only by Terraform);
+# iris/google_key: the Safe Browsing key (read by the servers).
+SETTINGS_ID=iris/settings
+GOOGLE_ID=iris/google_key
 
 ok()   { printf '  %s[+]%s %s\n' "$G" "$N" "$1"; }
 info() { printf '  %s[*]%s %s\n' "$C" "$N" "$1"; }
@@ -50,16 +52,22 @@ banner() {
   printf '%s   ─────────────────────────────────────────────────%s\n\n' "$D" "$N"
 }
 
-# a setting from Parameter Store ("" if it is not set)
-param() { aws ssm get-parameter --region $REGION --name "$PARAMS/$1" --with-decryption --query Parameter.Value --output text 2>/dev/null || true; }
-# saves a setting; an empty value removes it
-param_put() {
-  if [ -n "$2" ]; then
-    aws ssm put-parameter --region $REGION --name "$PARAMS/$1" --value "$2" --type "$3" --overwrite >/dev/null || die "Could not save $PARAMS/$1"
+# a secret from Secrets Manager ("" if it is not set)
+secret() { aws secretsmanager get-secret-value --region $REGION --secret-id "$1" --query SecretString --output text 2>/dev/null || true; }
+# saves a secret; an empty value removes it
+secret_put() {
+  if [ -z "$2" ]; then
+    aws secretsmanager delete-secret --region $REGION --secret-id "$1" --force-delete-without-recovery >/dev/null 2>&1 || true
+  elif aws secretsmanager describe-secret --region $REGION --secret-id "$1" >/dev/null 2>&1; then
+    aws secretsmanager put-secret-value --region $REGION --secret-id "$1" --secret-string "$2" >/dev/null || die "Could not save $1"
   else
-    aws ssm delete-parameter --region $REGION --name "$PARAMS/$1" >/dev/null 2>&1 || true
+    aws secretsmanager create-secret --region $REGION --name "$1" --secret-string "$2" >/dev/null || die "Could not save $1"
   fi
 }
+# one field of a JSON text ("" if it is missing)
+field() { node -e 'try { process.stdout.write(String(JSON.parse(process.argv[1])[process.argv[2]] || "")) } catch {}' "$1" "$2"; }
+# where the settings were before Secrets Manager; read once, to move them over
+old_param() { aws ssm get-parameter --region $REGION --name "/iris/$1" --with-decryption --query Parameter.Value --output text 2>/dev/null || true; }
 
 ask() {
   local ans
@@ -115,25 +123,38 @@ checks() {
   command -v terraform >/dev/null || die "Terraform is not installed: https://developer.hashicorp.com/terraform/install"
   ok "Terraform $(terraform version | head -1 | cut -d' ' -f2)"
   command -v aws >/dev/null || die "The AWS CLI is not installed: https://aws.amazon.com/cli/"
+  command -v node >/dev/null || die "Node.js is not installed: https://nodejs.org"
   aws sts get-caller-identity >/dev/null 2>&1 || die "Not signed in to AWS. Run: aws configure"
   ok "Signed in to AWS"
   ok "Region $REGION"
 }
 
 settings() {
-  EMAIL=$(param alarm_email)
-  SB=$(param safe_browsing_key)
-  HOOK=$(param addon_webhook)
-  TOKEN=$(param addon_token)
+  local saved moved=''
+  saved=$(secret $SETTINGS_ID)
+  EMAIL=$(field "$saved" alarm_email)
+  HOOK=$(field "$saved" addon_webhook)
+  TOKEN=$(field "$saved" addon_token)
+  SB=$(secret $GOOGLE_ID)
+  if [ -z "$saved" ]; then
+    EMAIL=$(old_param alarm_email)
+    if [ -n "$EMAIL" ]; then
+      moved=yes
+      SB=$(old_param safe_browsing_key) HOOK=$(old_param addon_webhook) TOKEN=$(old_param addon_token)
+    fi
+  fi
 
-  step "Settings  (Parameter Store, $PARAMS)"
+  step "Settings  (Secrets Manager, $SETTINGS_ID and $GOOGLE_ID)"
   if [ -n "$EMAIL" ]; then
     printf '  Alarm email       %s\n' "$EMAIL"
     printf '  Safe Browsing     %s\n' "$(said "$SB" saved)"
     printf '  Gmail add-on      %s\n\n' "$(said "$HOOK" connected)"
     local a
     read -r -p "  ${B}Enter${N} builds with these, ${B}e${N} edits them: " a
-    [ "$a" = e ] || [ "$a" = E ] || return 0
+    if [ "$a" != e ] && [ "$a" != E ]; then
+      [ -n "$moved" ] && save_settings
+      return 0
+    fi
     echo
   fi
 
@@ -146,14 +167,18 @@ settings() {
   HOOK=$(ask "Gmail add-on web app URL" "$HOOK")
   if [ -n "$HOOK" ]; then TOKEN=$(ask_secret "Gmail add-on IRIS_TOKEN" "$TOKEN"); else TOKEN=''; fi
 
-  local a
-  param_put alarm_email "$EMAIL" String
-  param_put safe_browsing_key "$SB" SecureString
-  param_put addon_webhook "$HOOK" String
-  param_put addon_token "$TOKEN" SecureString
+  save_settings
+}
+
+save_settings() {
+  secret_put $SETTINGS_ID "$(node -e 'process.stdout.write(JSON.stringify({ alarm_email: process.argv[1], addon_webhook: process.argv[2], addon_token: process.argv[3] }))' "$EMAIL" "$HOOK" "$TOKEN")"
+  secret_put $GOOGLE_ID "$SB"
+  # the settings used to be in Parameter Store: once they are in Secrets Manager, the old copies go
+  aws ssm delete-parameters --region $REGION --names /iris/alarm_email /iris/safe_browsing_key /iris/addon_webhook /iris/addon_token >/dev/null 2>&1 || true
   echo
-  ok "Saved in Parameter Store ($PARAMS), for any computer. Edit them there in the AWS console."
-  read -r -p "  ${B}Enter${N} builds IRIS on AWS (about 10 minutes), Ctrl+C stops: " a
+  ok "Saved in Secrets Manager, for any computer. Edit them there in the AWS console."
+  local a
+  read -r -p "  ${B}Enter${N} builds IRIS on AWS, Ctrl+C stops: " a
 }
 
 wait_ready() {
@@ -193,6 +218,14 @@ up() {
   terraform -chdir=aws/database apply -input=false -auto-approve || die "Building aws/database failed (above)"
 
   step "2/2  Servers, load balancer, CloudFront, cache and monitoring  (aws/app)"
+  # the servers download the code from GitHub, at the commit that is on main right now
+  TF_VAR_app_commit=$(git ls-remote https://github.com/yanivbahalul/IRIS refs/heads/main | cut -f1)
+  [ ${#TF_VAR_app_commit} = 40 ] || die "Could not read the latest commit from GitHub"
+  export TF_VAR_app_commit
+  ok "The servers will run commit ${TF_VAR_app_commit:0:7} from GitHub"
+  if [ -n "$(git status --porcelain 2>/dev/null)" ] || [ "$(git rev-parse HEAD 2>/dev/null)" != "$TF_VAR_app_commit" ]; then
+    warn "This folder has changes that are not on GitHub: push them first, or the servers will not have them"
+  fi
   tf_init app
   terraform -chdir=aws/app apply -input=false -auto-approve || die "Building aws/app failed (above)"
 

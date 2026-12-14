@@ -32,6 +32,11 @@ resource "aws_lb_target_group_attachment" "app" {
   target_group_arn = aws_lb_target_group.app.arn
   target_id        = aws_instance.app[count.index].id
   port             = 8080
+
+  # new servers join the load balancer before the old ones leave it (as the servers themselves, in app.tf)
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 # the secret CloudFront adds to every request, so a request that skips CloudFront is refused
@@ -68,5 +73,16 @@ resource "aws_lb_listener_rule" "from_cloudfront" {
   action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.app.arn
+  }
+}
+
+# Waits until each new server passes /health. With create_before_destroy on the servers, the old ones
+# are removed only after this, so during a code update there is always a healthy server.
+resource "terraform_data" "healthy" {
+  count            = 2
+  triggers_replace = [aws_lb_target_group_attachment.app[count.index].id]
+
+  provisioner "local-exec" {
+    command = "aws elbv2 wait target-in-service --region ${var.region} --target-group-arn ${aws_lb_target_group.app.arn} --targets Id=${aws_instance.app[count.index].id},Port=8080"
   }
 }

@@ -11,8 +11,8 @@ DB_USER=$(jq -r .username <<<"$db")
 DB_PASSWORD=$(jq -r .password <<<"$db")
 export DB_USER DB_PASSWORD
 
-# the Google key is in Parameter Store; no key means IRIS runs without Safe Browsing (RDAP needs no key)
-SAFE_BROWSING_KEY=$(aws ssm get-parameter --region "$AWS_REGION" --name "$SB_PARAM" --with-decryption --query Parameter.Value --output text 2>/dev/null || true)
+# the Google key; no key means IRIS runs without Safe Browsing (RDAP needs no key)
+SAFE_BROWSING_KEY=$(secret "$GOOGLE_SECRET" 2>/dev/null || true)
 export SAFE_BROWSING_KEY
 
-exec node server.js
+exec node node/server.js

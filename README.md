@@ -1,12 +1,12 @@
 <p align="center"><img src="docs/hero.svg" width="100%" alt="IRIS: an iris flower whose five petals are the five checkers. They light up one by one as IRIS scans an email, then it stamps it PHISHING"></p>
 
 <p align="center"><b>Give it an email. It answers SAFE, SUSPICIOUS or PHISHING, with every reason.</b><br>
-JavaScript only · Node 22+ · nothing to install to run it locally</p>
+JavaScript only · Node 22.5+ · nothing to install to run it locally</p>
 
 ```bash
 node data/update_lists.js     # download the public lists (once)
-node server.js                # the web page: http://localhost:8080, drop an email file on it
-node scan.js email.eml        # or scan in the terminal (.eml or a plain .txt file)
+node node/server.js           # the web page: http://localhost:8080, drop an email file on it
+node node/scan.js email.eml   # or scan in the terminal (.eml or a plain .txt file)
 ```
 
 An example. This is the email, as an inbox shows it:
@@ -16,21 +16,21 @@ An example. This is the email, as an inbox shows it:
 Its file goes to the script, which prints the verdict and every indicator it found, each with the checker that found it
 and its points:
 
-<p align="center"><img src="docs/screenshots/terminal-scan.png" width="100%" alt="node scan.js on a phishing email in the terminal: Verdict PHISHING (100/100), then one line per indicator with its checker and points"></p>
+<p align="center"><img src="docs/screenshots/terminal-scan.png" width="100%" alt="node node/scan.js on a phishing email in the terminal: Verdict PHISHING (100/100), then one line per indicator with its checker and points"></p>
 
-## What the assignment asked for (part 1)
+## What the assignment asked for
 
 | Asked | Where |
 |---|---|
-| A script: an email file in, a verdict and its indicators out | `node scan.js`, shown above |
-| The indicators | [The five checkers](#how-a-scan-works-part-1) |
-| Risk scoring | [JUDGE](#how-a-scan-works-part-1) |
-| A simple UI to upload an email | [The web page](#the-web-page-part-1) |
+| A script: an email file in, a verdict and its indicators out | `node node/scan.js`, shown above |
+| The indicators | [The five checkers](#how-a-scan-works) |
+| Risk scoring | [JUDGE](#how-a-scan-works) |
+| A simple UI to upload an email | [The web page](#the-web-page) |
 | A Gmail add-on | [Gmail add-on](#gmail-add-on) |
 
-Part 2, AWS, has its own table in [On AWS](#on-aws-part-2).
+AWS has its own table in [On AWS](#on-aws).
 
-## How a scan works (part 1)
+## How a scan works
 
 <p align="center"><img src="docs/pipeline.svg" width="100%" alt="email, read, five checkers, judge, verdict"></p>
 
@@ -57,9 +57,9 @@ IRIS first undoes the tricks (hidden text, invisible characters, look-alike lett
 links, and judges a forwarded email by its original sender.
 A sender whose own domain passed DKIM/DMARC is not blamed for its own click-trackers, short links or hosted images.
 
-## The web page (part 1)
+## The web page
 
-Drop an email file on the page (`node server.js`, or the CloudFront address on AWS) and see the verdict and every reason.
+Drop an email file on the page (`node node/server.js`, or the CloudFront address on AWS) and see the verdict and every reason.
 
 | Waiting for an email | After the scan |
 |---|---|
@@ -90,7 +90,7 @@ and the history in RDS) or **Offline mode** (grey: the same `src/` code, inside 
 Who is real and who is a copy is learned from public lists (`data/update_lists.js`): **Phishing.Database**
 (~390K phishing domains), **Google CrUX** (the top real sites) and the **Public Suffix List**.
 
-## On AWS (part 2)
+## On AWS
 
 Everything is built with Terraform, in `eu-north-1`.
 
@@ -101,15 +101,14 @@ Everything is built with Terraform, in `eu-north-1`.
 | **2 servers (EC2)** | Run IRIS, one in each data center. If one fails, the other keeps working. |
 | **Database (RDS)** | Keeps the history of every scan, so MEMO remembers. |
 | **Shared memory (ElastiCache)** | Remembers answers from the internet, so both servers ask only once. |
-| **Parameter Store** | Keeps the settings and the Google key, edited in the AWS console. No settings file on any computer. |
-| **Secrets Manager** | Keeps the database password, made by RDS. Nothing secret is in the code. |
+| **Secrets Manager** | Keeps the database password, made by RDS, and the settings and the Google key, edited in the AWS console. Nothing secret is in the code or in a file. |
 | **CloudWatch** | Dashboard, logs and email alarms: health, requests, errors, CPU, memory, disk. |
 | **EventBridge** | Emails within seconds when a server stops, and when it runs again. |
 | **S3** | Keeps Terraform's state (its record of what it built), so any computer sees the same AWS. Private, encrypted, versioned, locked. |
 
 The servers have no public address. Each part accepts only the part in front of it.
 
-<p align="center"><img src="docs/aws.svg" width="100%" alt="A scan goes from you to CloudFront, the load balancer, server A and the database; the next one goes to server B and the cache. A request straight to the load balancer gets 403."></p>
+<p align="center"><img src="docs/aws.svg" width="100%" alt="A scan goes from you to CloudFront, the load balancer, server A and the database; the next one goes to server B and the cache. A request straight to the load balancer is blocked."></p>
 
 ### What the assignment asked for, and how it is met
 
@@ -117,21 +116,21 @@ The servers have no public address. Each part accepts only the part in front of 
 |---|---|
 | **Two EC2 instances behind an Application Load Balancer** | `iris-a` and `iris-b`, one in each availability zone, in private subnets. The load balancer checks `/health` every 10 seconds and stops sending to a server after 2 misses (about 25 seconds). |
 | **Amazon RDS to store and retrieve data** | PostgreSQL keeps every scan. MEMO reads a sender's history from it, so what one server learned, the other knows. |
-| **Terraform** | `aws/app` is built with one `terraform apply` (about 6 minutes), run by `./iris.sh`. `aws/database` is made ahead of time, as the assignment allows. The state is in S3, so it runs the same from any computer. |
-| **AWS features, not self-made** | A managed service for each job: CloudFront, the load balancer, RDS, ElastiCache, Parameter Store, Secrets Manager, Session Manager, CloudWatch, EventBridge, SNS. |
+| **Terraform** | `aws/app` is built with one `terraform apply`, run by `./iris.sh`. `aws/database` is made ahead of time, as the assignment allows. The state is in S3, so it runs the same from any computer. |
+| **AWS features, not self-made** | A managed service for each job: CloudFront, the load balancer, RDS, ElastiCache, Secrets Manager, Session Manager, CloudWatch, EventBridge, SNS. |
 
 **The four aspects**
 
 | | How IRIS does it |
 |---|---|
-| **Availability** | 2 servers in 2 availability zones, and a load balancer that spans both. If a server stops answering, the other one gets all the traffic. Tested by stopping a server (`./iris.sh stop-a`) while scanning every second: 511 of 516 scans succeeded, and the 5 that failed were in the first 20 seconds. The Gmail add-on keeps working even with AWS down: it scans inside Gmail. |
-| **Permissions** | The servers hold no AWS keys. Their IAM role allows only: read the one code file in S3, read their two secrets, send logs and metrics, and Session Manager. No SSH port and no key pair. IMDSv2 is required. |
-| **Security** | Only CloudFront is public (HTTPS). The load balancer accepts only CloudFront's addresses and its secret header (anything else gets 403). The servers accept only the load balancer, and the database and cache accept only the servers. Disks, database and secrets are encrypted, and the database connection is TLS, checked against the RDS certificate. AWS creates the database password itself, so it is never in code, Git or Terraform. |
-| **Reliability** | systemd restarts IRIS if it crashes. A slow cache, a slow live check or a database that does not answer never stops a scan: it goes on with fewer findings. New code means new, clean servers. The whole app was destroyed and rebuilt from zero many times. |
+| **Availability** | 2 servers in 2 availability zones. If one stops, the other gets all the traffic (`./iris.sh stop-a` shows it). The Gmail add-on still works with AWS down: it scans inside Gmail. |
+| **Permissions** | No AWS keys on the servers. Their IAM role allows only what they need: their two secrets, logs and metrics. They download the code from GitHub at one fixed commit. No SSH port. |
+| **Security** | Only CloudFront is public. The load balancer lets in only CloudFront's addresses, and only with its secret header (403 otherwise). Disks, database and secrets are encrypted, and AWS makes the database password itself. |
+| **Reliability** | systemd restarts IRIS if it crashes. A slow cache, live check or database never stops a scan. New code means new, clean servers. |
 
 <p align="center"><img src="docs/failover.svg" width="100%" alt="Server A stops: EventBridge emails within seconds, the load balancer sends every scan to server B, and CloudWatch shows 1 healthy server. A comes back: EventBridge emails again, and 2 are healthy."></p>
 
-**Monitoring:** one CloudWatch dashboard, `IRIS` (`terraform output -raw dashboard`)
+**Monitoring:** one CloudWatch dashboard, `IRIS` (`./iris.sh up` prints its link and opens it)
 
 | The assignment asks | Where to see it |
 |---|---|
@@ -141,16 +140,13 @@ The servers have no public address. Each part accepts only the part in front of 
 | Are requests succeeding or failing? | The same graph: 2XX, 4XX and 5XX, and the alarm `iris-5xx` |
 | Where are the application logs? | CloudWatch Logs, `/iris/app`, one stream per server |
 
-**Performance and ElastiCache**
+**Also**
 
-- **Performance:** the live checks run in parallel and never take more than 2.5 seconds. The **Response time** graph shows how long scans take.
-- **ElastiCache:** Redis, shared by both servers, keeps the answers from RDAP and Safe Browsing. The graph **Live checks: from the cache vs asked on the internet** shows how many lookups it saved.
-
-**General**
-
-- **Budget:** the smallest sizes, one NAT gateway, and everything is destroyed after use. A $20 monthly AWS budget emails me before it is passed.
-- **No secrets in Git:** the state is not in Git. The settings and the Google key are in Parameter Store, the database password in Secrets Manager.
-- **Destroy and verify:** `./iris.sh down` runs `terraform destroy`, then asks AWS that nothing is left.
+- **Performance:** the live checks run in parallel, 2.5 seconds at most. The **Response time** graph shows how long scans take.
+- **ElastiCache:** both servers share the answers from RDAP and Safe Browsing. A graph shows how many lookups it saved.
+- **Budget:** the smallest sizes, one NAT gateway, everything destroyed after use, and a $20 monthly budget alert.
+- **No secrets in Git:** the database password, the settings and the Google key are all in Secrets Manager.
+- **Destroy and verify:** `./iris.sh down` removes everything, then checks that nothing is left.
 
 ### On the AWS console
 
@@ -162,7 +158,7 @@ The servers have no public address. Each part accepts only the part in front of 
 
 ### Run it
 
-One script does everything: `iris.sh` on Mac and Linux, `iris.bat` on Windows (a double click works too).
+One script does everything: `iris.sh` on Mac and Linux.
 It needs [Terraform](https://developer.hashicorp.com/terraform/install) and the
 [AWS CLI](https://aws.amazon.com/cli/), signed in with `aws configure`.
 
@@ -179,7 +175,7 @@ To skip the menu: `./iris.sh up`, `./iris.sh down`, `./iris.sh check`, `./iris.s
 |---|---|
 | ![iris.sh building](docs/screenshots/iris-build.png) | ![iris.sh checking](docs/screenshots/iris-check.png) |
 
-- **1. Build** (about 8 minutes): the first time it asks for your email, for the alerts, and saves it in Parameter Store; AWS then emails you a link to confirm. At the end it prints the site and the dashboard.
+- **1. Build:** the first time it asks for your email, for the alerts, and saves it in Secrets Manager; AWS then emails you a link to confirm. At the end it prints the site and the dashboard.
 - **2. Remove:** type `yes`. It asks whether to remove the database too, then shows what is left.
 - **3. Check:** what is still on AWS. After removing only the app, the one database is left on purpose.
 - **4. Stop server A, 5. Start it again:** to see availability for real. Server B answers every scan, an email arrives within seconds (measured: 4 and 7 seconds), and the dashboard follows about 2 minutes later.

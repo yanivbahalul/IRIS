@@ -1,70 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="iris.sh up builds the network, CloudFront, the load balancer, two servers, the cache, the secrets and CloudWatch one by one. iris.sh down removes them all. iris.sh check shows zeros, and only the database, kept on purpose.">
-<style>
-.sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.mono{font-family:Consolas,Menlo,'Courier New',monospace}
-@keyframes a1 { 0% { opacity:1 } 44% { opacity:1 } 45.5% { opacity:0 } 100% { opacity:0 } }
-.a1{animation:a1 16s linear infinite}
-@keyframes a2 { 0% { opacity:0 } 46.5% { opacity:0 } 48% { opacity:1 } 76% { opacity:1 } 77.5% { opacity:0 } 100% { opacity:0 } }
-.a2{animation:a2 16s linear infinite}
-@keyframes a3 { 0% { opacity:0 } 78.5% { opacity:0 } 80% { opacity:1 } 100% { opacity:1 } }
-.a3{animation:a3 16s linear infinite}
-@keyframes a4 { 0% { opacity:0 } 2.5% { opacity:0 } 4% { opacity:1 } 40% { opacity:1 } 41.5% { opacity:0 } 100% { opacity:0 } }
-.a4{animation:a4 16s linear infinite}
-@keyframes a5 { 0% { opacity:0 } 48.5% { opacity:0 } 50% { opacity:1 } 74% { opacity:1 } 75.5% { opacity:0 } 100% { opacity:0 } }
-.a5{animation:a5 16s linear infinite}
-@keyframes a6 { 0% { opacity:0 } 4% { opacity:0 } 6% { opacity:1 } 66% { opacity:1 } 68% { opacity:0 } 100% { opacity:0 } }
-.a6{animation:a6 16s linear infinite}
-@keyframes a7 { 0% { opacity:0 } 8% { opacity:0 } 10% { opacity:1 } 64% { opacity:1 } 66% { opacity:0 } 100% { opacity:0 } }
-.a7{animation:a7 16s linear infinite}
-@keyframes a8 { 0% { opacity:0 } 12% { opacity:0 } 14% { opacity:1 } 62% { opacity:1 } 64% { opacity:0 } 100% { opacity:0 } }
-.a8{animation:a8 16s linear infinite}
-@keyframes a9 { 0% { opacity:0 } 16% { opacity:0 } 18% { opacity:1 } 60% { opacity:1 } 62% { opacity:0 } 100% { opacity:0 } }
-.a9{animation:a9 16s linear infinite}
-@keyframes a10 { 0% { opacity:0 } 20% { opacity:0 } 22% { opacity:1 } 58% { opacity:1 } 60% { opacity:0 } 100% { opacity:0 } }
-.a10{animation:a10 16s linear infinite}
-@keyframes a11 { 0% { opacity:0 } 24% { opacity:0 } 26% { opacity:1 } 56% { opacity:1 } 58% { opacity:0 } 100% { opacity:0 } }
-.a11{animation:a11 16s linear infinite}
-@keyframes a12 { 0% { opacity:0 } 28% { opacity:0 } 30% { opacity:1 } 54% { opacity:1 } 56% { opacity:0 } 100% { opacity:0 } }
-.a12{animation:a12 16s linear infinite}
-@keyframes a13 { 0% { opacity:0 } 32% { opacity:0 } 34% { opacity:1 } 52% { opacity:1 } 54% { opacity:0 } 100% { opacity:0 } }
-.a13{animation:a13 16s linear infinite}
-@keyframes a14 { 0% { opacity:0 } 58.5% { opacity:0 } 60% { opacity:1 } 100% { opacity:1 } }
-.a14{animation:a14 16s linear infinite}
-@keyframes a15 { 0% { opacity:0 } 38.5% { opacity:0 } 40% { opacity:1 } 46% { opacity:1 } 47.5% { opacity:0 } 100% { opacity:0 } }
-.a15{animation:a15 16s linear infinite}
-@keyframes a16 { 0% { opacity:0 } 50.5% { opacity:0 } 52% { opacity:1 } 76% { opacity:1 } 77.5% { opacity:0 } 100% { opacity:0 } }
-.a16{animation:a16 16s linear infinite}
-@keyframes a17 { 0% { opacity:0 } 78.5% { opacity:0 } 80% { opacity:1 } 100% { opacity:1 } }
-.a17{animation:a17 16s linear infinite}
-</style>
-<rect width="900" height="320" rx="18" fill="#0F1626"/>
-<text x="30" y="36" class="sans" font-size="15" font-weight="700" fill="#EEF1F6" text-anchor="start">One script: build, remove, check</text>
-<text x="30" y="54" class="sans" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="start">iris.sh on Mac and Linux, iris.bat on Windows</text>
-<rect x="30" y="74" width="840" height="40" rx="10" fill="#0B111D" stroke="#2A3958"/>
-<text x="48" y="99" class="mono" font-size="14" font-weight="400" fill="#A7B2C6" text-anchor="start">$</text>
-<text x="66" y="99" class="mono a1" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="start">./iris.sh up</text>
-<text x="66" y="99" class="mono a2" font-size="14" font-weight="700" fill="#F59E42" text-anchor="start">./iris.sh down</text>
-<text x="66" y="99" class="mono a3" font-size="14" font-weight="700" fill="#4F8BE0" text-anchor="start">./iris.sh check</text>
-<text x="852" y="99" class="sans a4" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="end">about 10 minutes</text>
-<text x="852" y="99" class="sans a5" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="end">type yes, Enter keeps the database</text>
-<g class="a6"><rect x="30" y="132" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="110.0" y="161.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">Network</text></g>
-<rect x="30" y="132" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g class="a7"><rect x="202" y="132" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="282.0" y="161.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">CloudFront</text></g>
-<rect x="202" y="132" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g class="a8"><rect x="374" y="132" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="454.0" y="161.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">Load balancer</text></g>
-<rect x="374" y="132" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g class="a9"><rect x="546" y="132" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="626.0" y="161.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server A</text></g>
-<rect x="546" y="132" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g class="a10"><rect x="30" y="194" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="110.0" y="223.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server B</text></g>
-<rect x="30" y="194" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g class="a11"><rect x="202" y="194" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="282.0" y="223.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">ElastiCache</text></g>
-<rect x="202" y="194" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g class="a12"><rect x="374" y="194" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="454.0" y="223.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">Secrets</text></g>
-<rect x="374" y="194" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g class="a13"><rect x="546" y="194" width="160" height="48" rx="10" fill="#182238" stroke="#2A3958"/><text x="626.0" y="223.0" class="sans" font-size="13" font-weight="700" fill="#4CE0B3" text-anchor="middle">CloudWatch</text></g>
-<rect x="546" y="194" width="160" height="48" rx="10" fill="none" stroke="#2A3958" stroke-dasharray="4 4"/>
-<g><rect x="718" y="132" width="152" height="110" rx="10" fill="#182238" stroke="#2A3958"/><text x="794.0" y="187.0" class="sans" font-size="14" font-weight="700" fill="#8B79D6" text-anchor="middle">Database</text><text x="794.0" y="203.0" class="sans" font-size="10.5" fill="#A7B2C6" text-anchor="middle">RDS, made ahead</text></g>
-<text x="794" y="222" class="sans a14" font-size="10" font-weight="400" fill="#8B79D6" text-anchor="middle">stays on purpose</text>
-<text x="450" y="278" class="sans a15" font-size="12" font-weight="400" fill="#4CE0B3" text-anchor="middle">Done: the site and the dashboard open in the browser</text>
-<text x="450" y="278" class="sans a16" font-size="12" font-weight="400" fill="#F59E42" text-anchor="middle">terraform destroy removes everything it built</text>
-<g class="a17"><text x="450" y="272" class="mono" font-size="12" fill="#A7B2C6" text-anchor="middle">EC2 0 · NAT 0 · Elastic IPs 0 · Load balancers 0 · ElastiCache 0 · CloudFront 0 · RDS 1</text><text x="450" y="296" class="sans" font-size="12" font-weight="700" fill="#4CE0B3" text-anchor="middle">The app is gone. Only the database is left.</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 388" width="900" height="388" role="img" aria-labelledby="lifecycle-title">
+<title id="lifecycle-title">iris.sh up builds the database part, then the app part; iris.sh down removes the app and, on Enter, keeps the database; iris.sh check shows what is left</title>
+<style>.s{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.m{font-family:Consolas,Menlo,'Courier New',monospace}
+@keyframes k1{0.00%{opacity:0}1.94%{opacity:1}36.67%{opacity:1}38.61%{opacity:0}100.00%{opacity:0}}.k1{animation:k1 18s ease-in-out infinite}
+@keyframes k2{0.00%{opacity:0}38.89%{opacity:0}40.83%{opacity:1}68.89%{opacity:1}70.83%{opacity:0}100.00%{opacity:0}}.k2{animation:k2 18s ease-in-out infinite}
+@keyframes k3{0.00%{opacity:0}71.11%{opacity:0}73.06%{opacity:1}96.67%{opacity:1}98.61%{opacity:0}100.00%{opacity:0}}.k3{animation:k3 18s ease-in-out infinite}
+@keyframes k4{0.00%{opacity:0}58.89%{opacity:0}60.83%{opacity:1}96.67%{opacity:1}98.61%{opacity:0}100.00%{opacity:0}}.k4{animation:k4 18s ease-in-out infinite}
+@keyframes k5{0.00%{opacity:0}5.56%{opacity:0}7.50%{opacity:1}96.67%{opacity:1}98.61%{opacity:0}100.00%{opacity:0}}.k5{animation:k5 18s ease-in-out infinite}
+@keyframes k6{0.00%{opacity:0}7.78%{opacity:0}9.72%{opacity:1}96.67%{opacity:1}98.61%{opacity:0}100.00%{opacity:0}}.k6{animation:k6 18s ease-in-out infinite}
+@keyframes k7{0.00%{opacity:0}10.00%{opacity:0}11.94%{opacity:1}96.67%{opacity:1}98.61%{opacity:0}100.00%{opacity:0}}.k7{animation:k7 18s ease-in-out infinite}
+@keyframes k8{0.00%{opacity:0}13.33%{opacity:0}15.28%{opacity:1}53.06%{opacity:1}55.00%{opacity:0}100.00%{opacity:0}}.k8{animation:k8 18s ease-in-out infinite}
+@keyframes k9{0.00%{opacity:0}15.28%{opacity:0}17.22%{opacity:1}51.67%{opacity:1}53.61%{opacity:0}100.00%{opacity:0}}.k9{animation:k9 18s ease-in-out infinite}
+@keyframes k10{0.00%{opacity:0}17.22%{opacity:0}19.17%{opacity:1}50.28%{opacity:1}52.22%{opacity:0}100.00%{opacity:0}}.k10{animation:k10 18s ease-in-out infinite}
+@keyframes k11{0.00%{opacity:0}19.17%{opacity:0}21.11%{opacity:1}48.89%{opacity:1}50.83%{opacity:0}100.00%{opacity:0}}.k11{animation:k11 18s ease-in-out infinite}
+@keyframes k12{0.00%{opacity:0}21.11%{opacity:0}23.06%{opacity:1}47.50%{opacity:1}49.44%{opacity:0}100.00%{opacity:0}}.k12{animation:k12 18s ease-in-out infinite}
+@keyframes k13{0.00%{opacity:0}23.06%{opacity:0}25.00%{opacity:1}46.11%{opacity:1}48.06%{opacity:0}100.00%{opacity:0}}.k13{animation:k13 18s ease-in-out infinite}
+@keyframes k14{0.00%{opacity:0}25.00%{opacity:0}26.94%{opacity:1}44.72%{opacity:1}46.67%{opacity:0}100.00%{opacity:0}}.k14{animation:k14 18s ease-in-out infinite}
+@keyframes k15{0.00%{opacity:0}26.94%{opacity:0}28.89%{opacity:1}43.33%{opacity:1}45.28%{opacity:0}100.00%{opacity:0}}.k15{animation:k15 18s ease-in-out infinite}
+@keyframes k16{0.00%{opacity:0}1.67%{opacity:0}3.61%{opacity:1}5.56%{opacity:1}7.50%{opacity:0}100.00%{opacity:0}}.k16{animation:k16 18s ease-in-out infinite}
+@keyframes k17{0.00%{opacity:0}6.67%{opacity:0}8.61%{opacity:1}27.78%{opacity:1}29.72%{opacity:0}100.00%{opacity:0}}.k17{animation:k17 18s ease-in-out infinite}
+@keyframes k18{0.00%{opacity:0}28.89%{opacity:0}30.83%{opacity:1}36.67%{opacity:1}38.61%{opacity:0}100.00%{opacity:0}}.k18{animation:k18 18s ease-in-out infinite}
+@keyframes k19{0.00%{opacity:0}40.00%{opacity:0}41.94%{opacity:1}54.44%{opacity:1}56.39%{opacity:0}100.00%{opacity:0}}.k19{animation:k19 18s ease-in-out infinite}
+@keyframes k20{0.00%{opacity:0}55.56%{opacity:0}57.50%{opacity:1}58.33%{opacity:1}60.28%{opacity:0}100.00%{opacity:0}}.k20{animation:k20 18s ease-in-out infinite}
+@keyframes k21{0.00%{opacity:0}58.89%{opacity:0}60.83%{opacity:1}68.89%{opacity:1}70.83%{opacity:0}100.00%{opacity:0}}.k21{animation:k21 18s ease-in-out infinite}
+@keyframes k22{0.00%{opacity:0}73.33%{opacity:0}75.28%{opacity:1}96.67%{opacity:1}98.61%{opacity:0}100.00%{opacity:0}}.k22{animation:k22 18s ease-in-out infinite}</style>
+<defs></defs>
+<rect width="900" height="388" rx="18" fill="#0F1626"/>
+<rect x="30" y="30" width="840" height="42" rx="10" fill="#0B111D" stroke="#2A3958" stroke-width="1"/>
+<text x="48" y="56" class="m" font-size="14" font-weight="400" fill="#A7B2C6" text-anchor="start">$</text>
+<g class="k1"><text x="66" y="56" class="m" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="start">./iris.sh up</text></g>
+<g class="k2"><text x="66" y="56" class="m" font-size="14" font-weight="700" fill="#F59E42" text-anchor="start">./iris.sh down</text></g>
+<g class="k3"><text x="66" y="56" class="m" font-size="14" font-weight="700" fill="#4F8BE0" text-anchor="start">./iris.sh check</text></g>
+<text x="30" y="104" class="m" font-size="12" font-weight="700" fill="#8B79D6" text-anchor="start">1/2  aws/database</text>
+<text x="260" y="104" class="m" font-size="12" font-weight="700" fill="#4CE0B3" text-anchor="start">2/2  aws/app</text>
+<g class="k4"><text x="190" y="104" class="s" font-size="11" font-weight="700" fill="#8B79D6" text-anchor="start">kept</text></g>
+<rect x="30" y="118" width="200" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k5"><rect x="30" y="118" width="200" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="130.0" y="138.0" class="s" font-size="14" font-weight="700" fill="#8B79D6" text-anchor="middle">Network</text><text x="130.0" y="155.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">VPC</text></g>
+<rect x="30" y="174" width="200" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k6"><rect x="30" y="174" width="200" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="130.0" y="194.0" class="s" font-size="14" font-weight="700" fill="#8B79D6" text-anchor="middle">Database</text><text x="130.0" y="211.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">RDS · scan history</text></g>
+<rect x="30" y="230" width="200" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k7"><rect x="30" y="230" width="200" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="130.0" y="250.0" class="s" font-size="14" font-weight="700" fill="#8B79D6" text-anchor="middle">Alarm email</text><text x="130.0" y="267.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">SNS</text></g>
+<rect x="260" y="118" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k8"><rect x="260" y="118" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="331.0" y="138.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Subnets + NAT</text><text x="331.0" y="155.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">private servers</text></g>
+<rect x="416" y="118" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k9"><rect x="416" y="118" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="487.0" y="138.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">CloudFront</text><text x="487.0" y="155.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">HTTPS</text></g>
+<rect x="572" y="118" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k10"><rect x="572" y="118" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="643.0" y="138.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Load balancer</text><text x="643.0" y="155.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">two zones</text></g>
+<rect x="728" y="118" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k11"><rect x="728" y="118" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="799.0" y="138.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server A</text><text x="799.0" y="155.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">EC2</text></g>
+<rect x="260" y="174" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k12"><rect x="260" y="174" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="331.0" y="194.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">Server B</text><text x="331.0" y="211.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">EC2</text></g>
+<rect x="416" y="174" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k13"><rect x="416" y="174" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="487.0" y="194.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">ElastiCache</text><text x="487.0" y="211.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">shared memory</text></g>
+<rect x="572" y="174" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k14"><rect x="572" y="174" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="643.0" y="194.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">CloudWatch</text><text x="643.0" y="211.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">dashboard · alarms</text></g>
+<rect x="728" y="174" width="142" height="46" rx="10" fill="none" stroke="#2A3958" stroke-width="1" stroke-dasharray="4 4"/>
+<g class="k15"><rect x="728" y="174" width="142" height="46" rx="10" fill="#182238" stroke="#2A3958" stroke-width="1"/><text x="799.0" y="194.0" class="s" font-size="14" font-weight="700" fill="#4CE0B3" text-anchor="middle">EventBridge</text><text x="799.0" y="211.0" class="s" font-size="11" font-weight="400" fill="#A7B2C6" text-anchor="middle">server emails</text></g>
+<rect x="30" y="300" width="840" height="52" rx="10" fill="#0B111D" stroke="#2A3958" stroke-width="1"/>
+<g class="k16"><text x="48" y="331" class="m" font-size="13" font-weight="400" fill="#A7B2C6" text-anchor="start">Settings saved in Secrets Manager</text></g>
+<g class="k17"><text x="48" y="331" class="m" font-size="13" font-weight="400" fill="#A7B2C6" text-anchor="start">building...</text></g>
+<g class="k18"><text x="48" y="331" class="m" font-size="13" font-weight="400" fill="#4CE0B3" text-anchor="start">✓ IRIS is up: the site and the dashboard open in the browser</text></g>
+<g class="k19"><text x="48" y="331" class="m" font-size="13" font-weight="400" fill="#A7B2C6" text-anchor="start">Remove IRIS from AWS? Type yes</text></g>
+<g class="k20"><text x="48" y="331" class="m" font-size="13" font-weight="400" fill="#A7B2C6" text-anchor="start">Remove the database too? [y/N]   Enter</text></g>
+<g class="k21"><text x="48" y="331" class="m" font-size="13" font-weight="400" fill="#4CE0B3" text-anchor="start">✓ The app is gone. Only the database is left.</text></g>
+<g class="k22"><text x="48" y="331" class="m" font-size="13" font-weight="400" fill="#EEF1F6" text-anchor="start">EC2 0 · NAT 0 · Load balancers 0 · ElastiCache 0 · CloudFront 0 · RDS 1 (kept)</text></g>
+<text x="450" y="376" class="s" font-size="12" font-weight="400" fill="#5F6B80" text-anchor="middle">Enter keeps the database · y removes it too</text>
 </svg>
