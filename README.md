@@ -114,7 +114,7 @@ The servers have no public address. Each part accepts only the part in front of 
 
 | Asked | How IRIS does it |
 |---|---|
-| **Two EC2 instances behind an Application Load Balancer** | `iris-a` and `iris-b`, one in each availability zone, in private subnets. The load balancer checks `/health` every 10 seconds and stops sending to a server after 2 misses (about 25 seconds). |
+| **Two EC2 instances behind an Application Load Balancer** | `iris-a` and `iris-b`, one in each availability zone, in private subnets. The load balancer checks `/health` every 5 seconds and stops sending to a server after 2 misses (about 10 seconds). |
 | **Amazon RDS to store and retrieve data** | PostgreSQL keeps every scan. MEMO reads a sender's history from it, so what one server learned, the other knows. |
 | **Terraform** | `aws/app` is built with one `terraform apply`, run by `./iris.sh`. `aws/database` is made ahead of time, as the assignment allows. The state is in S3, so it runs the same from any computer. |
 | **AWS features, not self-made** | A managed service for each job: CloudFront, the load balancer, RDS, ElastiCache, Secrets Manager, Session Manager, CloudWatch, EventBridge, SNS. |
@@ -123,7 +123,7 @@ The servers have no public address. Each part accepts only the part in front of 
 
 | | How IRIS does it |
 |---|---|
-| **Availability** | 2 servers in 2 availability zones. If one stops, the other gets all the traffic (`./iris.sh stop-a` shows it). The Gmail add-on still works with AWS down: it scans inside Gmail. |
+| **Availability** | 2 servers in 2 availability zones. If one stops, the other gets all the traffic (`./iris.sh stop a` shows it). The Gmail add-on still works with AWS down: it scans inside Gmail. |
 | **Permissions** | No AWS keys on the servers. Their IAM role allows only what they need: their two secrets, logs and metrics. They download the code from GitHub at one fixed commit. No SSH port. |
 | **Security** | Only CloudFront is public. The load balancer lets in only CloudFront's addresses, and only with its secret header (403 otherwise). Disks, database and secrets are encrypted, and AWS makes the database password itself. |
 | **Reliability** | systemd restarts IRIS if it crashes. A slow cache, live check or database never stops a scan. New code means new, clean servers. |
@@ -134,7 +134,7 @@ The servers have no public address. Each part accepts only the part in front of 
 
 | The assignment asks | Where to see it |
 |---|---|
-| Are the EC2 instances healthy? | **Healthy servers**, and an email within seconds when a server stops or runs again (EventBridge) |
+| Are the EC2 instances healthy? | **Healthy servers**, an email within seconds when a server stops or runs again (EventBridge), and an email when a server is sick, the alarm `iris-unhealthy` |
 | How much CPU and system resources? | **Server CPU %**, and **Server memory and disk %** (CloudWatch agent) |
 | How many requests reach the load balancer? | **Requests and answers**: the request count |
 | Are requests succeeding or failing? | The same graph: 2XX, 4XX and 5XX, and the alarm `iris-5xx` |
@@ -166,8 +166,8 @@ It needs [Terraform](https://developer.hashicorp.com/terraform/install) and the
 ./iris.sh
 ```
 
-It opens a menu: **1** build, **2** remove, **3** check what is still on AWS, **4** stop server A, **5** start it again.
-To skip the menu: `./iris.sh up`, `./iris.sh down`, `./iris.sh check`, `./iris.sh stop-a`, `./iris.sh start-a`.
+It opens a menu: **1** build, **2** remove, **3** resource status, **4** servers: stop one, start it again, make it sick, heal it.
+To skip the menu: `./iris.sh up`, `down`, `status`, `stop a|b|both`, `start a|b|both`, `sick a|b|both`, `heal a|b|both`.
 
 <p align="center"><img src="docs/lifecycle.svg" width="100%" alt="iris.sh up builds every part one by one, iris.sh down removes them, and iris.sh check shows only the database is left, on purpose."></p>
 
@@ -178,6 +178,6 @@ To skip the menu: `./iris.sh up`, `./iris.sh down`, `./iris.sh check`, `./iris.s
 - **1. Build:** the first time it asks for your email, for the alerts, and saves it in Secrets Manager; AWS then emails you a link to confirm. At the end it prints the site and the dashboard.
 - **2. Remove:** type `yes`. It asks whether to remove the database too, then shows what is left.
 - **3. Check:** what is still on AWS. After removing only the app, the one database is left on purpose.
-- **4. Stop server A, 5. Start it again:** to see availability for real. Server B answers every scan, an email arrives within seconds (measured: 4 and 7 seconds), and the dashboard follows about 2 minutes later.
+- **4. Servers:** to see availability for real. Stop a server: the other one answers every scan, an email arrives within seconds (measured: 4 and 7 seconds), and the dashboard follows about 2 minutes later. Make it sick instead: IRIS stops but the machine runs, so EventBridge is quiet, and the alarm `iris-unhealthy` sends the email (measured: under 3 minutes).
 
 Terraform's state is in an S3 bucket that `./iris.sh` creates the first time, so any copy of the repo, on any computer, sees the same AWS.

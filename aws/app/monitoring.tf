@@ -120,6 +120,22 @@ resource "aws_cloudwatch_metric_alarm" "errors" {
   alarm_actions       = [local.base.alarms_topic_arn]
 }
 
+resource "aws_cloudwatch_metric_alarm" "unhealthy" {
+  alarm_name          = "iris-unhealthy"
+  alarm_description   = "Fewer than 2 healthy servers: one is sick or stopped, or both are down"
+  namespace           = "AWS/ApplicationELB"
+  metric_name         = "HealthyHostCount"
+  dimensions          = { TargetGroup = local.tg, LoadBalancer = local.lb }
+  statistic           = "Minimum"
+  period              = 60
+  evaluation_periods  = 1
+  comparison_operator = "LessThanThreshold"
+  threshold           = 2
+  treat_missing_data  = "breaching"
+  alarm_actions       = [local.base.alarms_topic_arn]
+  ok_actions          = [local.base.alarms_topic_arn]
+}
+
 # --- one dashboard with everything ---
 resource "aws_cloudwatch_dashboard" "main" {
   dashboard_name = "IRIS"
