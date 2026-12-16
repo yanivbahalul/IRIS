@@ -125,6 +125,8 @@ const CONFIG = {
   HISTORY_POINTS: 30, // caught once: SUSPICIOUS by itself
   HISTORY_REPEAT_POINTS: 50, // caught twice or more: PHISHING by itself
   HISTORY_DAYS: 90,
+  // senders MEMO ignores (your own test address): set outside the code, IRIS_MEMO_SKIP on a server, MEMO_SKIP in the add-on
+  MEMO_SKIP: [],
 };
 
 CONFIG.FILE_WORDS = `(?:${CONFIG.FILE_WORDS_EN}|${CONFIG.FILE_WORDS_HE})`;

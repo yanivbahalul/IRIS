@@ -37,6 +37,7 @@ DB_CA_FILE=/opt/iris/rds-ca.pem
 DB_SECRET_ARN=${db_secret_arn}
 GOOGLE_SECRET=${google_secret}
 CACHE_URL=${cache_url}
+IRIS_MEMO_SKIP=${memo_skip}
 ENV
 
 cat > /etc/systemd/system/iris.service <<'UNIT'

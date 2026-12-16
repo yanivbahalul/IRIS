@@ -75,6 +75,7 @@ resource "aws_instance" "app" {
     db_secret_arn = local.base.db_secret_arn
     google_secret = "iris/google_key"
     log_group     = aws_cloudwatch_log_group.app.name
+    memo_skip     = var.memo_skip
     cache_url     = "redis://${aws_elasticache_cluster.main.cache_nodes[0].address}:6379"
   })
 

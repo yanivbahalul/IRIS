@@ -112,6 +112,9 @@ function statusLine(onAws) {
     .setWrapText(true);
 }
 
+/** "a@x.com, b@y.com" -> ['a@x.com', 'b@y.com'] */
+const skipList = (s) => (s || '').toLowerCase().split(/[\s,]+/).filter(Boolean);
+
 /** The only entry point: Gmail calls it when an email is opened. */
 function onGmailMessage(e) {
   const id = e.gmail.messageId;
@@ -125,6 +128,7 @@ function onGmailMessage(e) {
   try { result = scanOnAws(message.getRawContent()); } catch (err) { result = null; }
   if (!result) {
     loadLists();
+    CONFIG.MEMO_SKIP = skipList(PropertiesService.getScriptProperties().getProperty('MEMO_SKIP'));
     const mail = readMessage(message);
     mail.id = id;
     const { verdict, score, findings } = buildScanner(History).scanEmail(mail);

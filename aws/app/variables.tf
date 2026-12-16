@@ -20,6 +20,12 @@ variable "node_version" {
   default     = "22.12.0"
 }
 
+variable "memo_skip" {
+  description = "Senders MEMO ignores, comma-separated (a test address). Empty: MEMO counts everyone."
+  type        = string
+  default     = ""
+}
+
 variable "app_repo" {
   description = "Where the servers download the IRIS code from"
   type        = string

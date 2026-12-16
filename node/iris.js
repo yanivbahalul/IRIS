@@ -12,6 +12,8 @@ globalThis.PLATFORM = {
   log: (msg) => console.error(msg),
 };
 for (const file of FILES) vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'src', file), 'utf8'), { filename: file });
+// senders MEMO ignores, from the environment: IRIS_MEMO_SKIP="a@x.com, b@y.com"
+vm.runInThisContext('CONFIG').MEMO_SKIP = (process.env.IRIS_MEMO_SKIP || '').toLowerCase().split(/[\s,]+/).filter(Boolean);
 const iris = vm.runInThisContext('({ CONFIG, buildScanner, parseEmail, report, toView, setLists, registered, hostOf, freeHosting, suffixOf, rank, LinksChecker })');
 
 function read(name) {
