@@ -18,8 +18,6 @@ class LinksChecker extends Checker {
     const cfg = this.config;
     const results = [];
     const used = new Set();
-    // an authenticated business sender's links on a short or unusual ending (macb.li) or a hosting service (images on S3) count for nothing
-    const trusted = trustedSender(mail, cfg.FREE_MAIL);
     const senderDomain = domainOfAddress(mail.sender);
     // each rule counts once per email
     const add = (rule, text, points = 0, critical = false) => {
@@ -43,7 +41,7 @@ class LinksChecker extends Checker {
       else if (shownHost !== host || /[^\x00-\x7f]/.test(host)) add('fake-letters', `Address uses foreign look-alike letters: ${shownHost}${where}`, cfg.FAKE_LETTERS_POINTS);
 
       const platform = freeHosting(host);
-      if (platform && !trusted) add('free-hosting', `Link to a free hosting site (${platform}), anyone can publish there: ${host}${where}`, cfg.FREE_HOSTING_POINTS);
+      if (platform) add('free-hosting', `Link to a free hosting site (${platform}), anyone can publish there: ${host}${where}`, cfg.FREE_HOSTING_POINTS);
       if (isIp(host)) add('ip', `Link goes to an IP address: ${host}${where}`, cfg.IP_POINTS);
       const shown = link.text.trim();
       if (shown.includes('.') && !shown.includes(' ')) {
@@ -57,9 +55,9 @@ class LinksChecker extends Checker {
         }
       }
       if (cfg.SHORTENERS.has(registered(host))) add('short', `Short link hides the address: ${host}${where}`, cfg.SHORTENER_POINTS);
-      if (!isIp(host) && !trusted && riskyTld(host)) add('tld', `Rare ending .${ending(host)}: ${host}${where}`, cfg.RARE_TLD_POINTS);
+      if (!isIp(host) && riskyTld(host)) add('tld', `Rare ending .${ending(host)}: ${host}${where}`, cfg.RARE_TLD_POINTS);
       // bait words in an unknown site's own name: freemoney.com, secure-login-verify.net
-      const unknownSite = !isIp(host) && !trusted && !rank(registered(host)) && registered(host) !== senderDomain;
+      const unknownSite = !isIp(host) && !rank(registered(host)) && registered(host) !== senderDomain;
       const bad = unknownSite ? cfg.HOST_BAD_WORDS.filter((w) => host.includes(w)) : [];
       const bait = unknownSite ? cfg.HOST_BAIT_WORDS.filter((w) => host.includes(w)) : [];
       if (bad.length) add('host-bait', `The site's name says it is bad (${bad[0]}): ${host}${where}`, cfg.HOST_BAD_POINTS);
@@ -83,7 +81,7 @@ class LinksChecker extends Checker {
     const sites = [...new Set(bodyLinks.map((l) => registered(hostOf(l.url) || '')).filter(Boolean))];
     const unrelated = sites.length && sites.every((d) => d !== senderDomain && !rank(d));
     const asksToAct = bodyLinks.find((l) => new RegExp(cfg.ACTION_WORDS, 'i').test(l.text));
-    if (unrelated && asksToAct && !trusted) {
+    if (unrelated && asksToAct) {
       add('unrelated', `'${asksToAct.text.slice(0, 40)}' leads to ${sites[0]}, a site unrelated to the sender`, cfg.UNRELATED_LINKS_POINTS);
     }
     return results;
