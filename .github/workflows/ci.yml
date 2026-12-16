@@ -26,3 +26,29 @@ jobs:
         run: terraform -chdir=aws/database init -backend=false && terraform -chdir=aws/database validate
       - name: Validate aws/app
         run: terraform -chdir=aws/app init -backend=false && terraform -chdir=aws/app validate
+
+  # every push to main updates the Gmail add-on in Apps Script (setup: README, Gmail add-on)
+  gmail-addon:
+    needs: javascript
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      CLASPRC: ${{ secrets.CLASPRC_JSON }}
+      SCRIPT_ID: ${{ secrets.GMAIL_SCRIPT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and push to Apps Script
+        run: |
+          if [ -z "$CLASPRC" ] || [ -z "$SCRIPT_ID" ]; then
+            echo "::notice::CLASPRC_JSON or GMAIL_SCRIPT_ID is not set: the add-on was not updated"
+            exit 0
+          fi
+          npm ci --no-audit --no-fund
+          node data/update_lists.js
+          node gmail/build.js
+          printf '%s' "$CLASPRC" > ~/.clasprc.json
+          printf '{"scriptId":"%s","rootDir":"gmail/dist"}' "$SCRIPT_ID" > .clasp.json
+          npx -y @google/clasp@2.4.2 push --force

@@ -85,6 +85,12 @@ and the history in RDS) or **Offline mode** (grey: the same `src/` code, inside 
 **Connected to AWS by itself:** at the end of `terraform apply`, Terraform sends the new address to the add-on
 (`aws/app/gmail.tf`), with a secret token only the add-on knows. No copying, no pasting.
 
+**Updated from GitHub by itself:** every push to `main` builds the add-on and pushes it to Apps Script with
+[clasp](https://github.com/google/clasp) (`.github/workflows/ci.yml`). Setup, once: turn on the Apps Script API
+(script.google.com/home/usersettings), run `npx @google/clasp@2.4.2 login`, and add two repository secrets:
+`CLASPRC_JSON` (the contents of `~/.clasprc.json`) and `GMAIL_SCRIPT_ID` (Apps Script → Project settings → Script ID).
+Without them the step is skipped.
+
 ## No brand names in the code
 
 Who is real and who is a copy is learned from public lists (`data/update_lists.js`): **Phishing.Database**
